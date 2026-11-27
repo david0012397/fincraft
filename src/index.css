@@ -1,0 +1,102 @@
+/* Hallmark stamp: v2.0.0-fincraft-luxury-light */
+/* critique: bespoke light luxury editorial fintech marketplace pairing Plus Jakarta Sans and Instrument Serif with alabaster surfaces, midnight navy anchors, champagne accents and emerald verification */
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --color-midnight: #0B132B;
+  --color-midnight-soft: #131E3A;
+  --color-midnight-muted: #1E294B;
+  --color-alabaster: #F8F9FA;
+  --color-alabaster-pure: #FAFBFD;
+  --color-alabaster-card: #FFFFFF;
+  --color-slate: #334155;
+  --color-slate-muted: #64748B;
+  --color-champagne: #C5A059;
+  --color-champagne-light: #F8F4EB;
+  --color-champagne-border: #EADCB8;
+  --color-emerald: #059669;
+  --color-emerald-light: #ECFDF5;
+  --color-border: #E2E8F0;
+  --color-divider: #EDF2F7;
+  
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-serif: "Instrument Serif", Georgia, serif;
+}
+
+/* Floor 4: overflow-x: clip on both html and body. Never hidden, never 100vw. */
+html, body {
+  overflow-x: clip;
+  background-color: var(--color-alabaster);
+  color: var(--color-slate);
+  font-family: var(--font-sans);
+  scroll-behavior: smooth;
+  margin: 0;
+  padding: 0;
+}
+
+/* Floor 6: Every interactive element has :focus-visible, appearing instantly */
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible,
+[tabindex]:focus-visible {
+  outline: 2px solid var(--color-midnight);
+  outline-offset: 2px;
+}
+
+/* Floor 7: prefers-reduced-motion fallback */
+@media (prefers-reduced-motion: reduce) {
+  *, ::before, ::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Floor 5: Image-bearing grid tracks minmax(0, 1fr); display heads overflow-wrap */
+h1, h2, h3, h4, .display-head {
+  overflow-wrap: break-word;
+  min-width: 0;
+}
+
+/* Modern Web Guidance: dialog containment */
+dialog:modal {
+  overscroll-behavior: contain;
+}
+dialog::backdrop {
+  overflow: hidden;
+  overscroll-behavior: contain;
+}
+
+/* Custom refined scrollbar */
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+::-webkit-scrollbar-track {
+  background: #F1F4F8;
+}
+::-webkit-scrollbar-thumb {
+  background: #CBD5E1;
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #94A3B8;
+}
+
+/* Fine hairline utility */
+.fine-border {
+  border: 1px solid var(--color-border);
+}
+
+.champagne-gradient-border {
+  border: 1px solid rgba(197, 160, 89, 0.35);
+}
+
+.serif-display {
+  font-family: var(--font-serif);
+}

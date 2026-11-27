@@ -1,0 +1,164 @@
+export type CertificationId = 
+  | 'US CPA'
+  | 'Australian CPA'
+  | 'Canadian CPA'
+  | 'CFA'
+  | 'US CMA';
+
+export type LearningStyleId = 
+  | 'real-world'
+  | 'fundamentals'
+  | 'exam-focused'
+  | 'visual';
+
+export interface LearningStyle {
+  id: LearningStyleId;
+  title: string;
+  shortDesc: string;
+  fullDesc: string;
+  iconName: string;
+  sessionBenefit: string;
+}
+
+export interface Chapter {
+  id: string;
+  name: string;
+  certification: CertificationId;
+  difficulty: 'Moderate' | 'Challenging' | 'High Failure Rate';
+  typicalExamWeight: string;
+  category: string;
+}
+
+export interface Review {
+  id: string;
+  studentName: string;
+  targetExam: string;
+  rating: number;
+  date: string;
+  comment: string;
+  scoreImprovement?: string;
+  isDemo: true;
+}
+
+export interface LessonStep {
+  step: number;
+  title: string;
+  duration: string;
+  description: string;
+}
+
+export interface Specialist {
+  id: string;
+  name: string;
+  title: string;
+  credentials: string[];
+  certifications: CertificationId[];
+  signatureChapter: string;
+  learningStyles: string[];
+  rating: number;
+  reviewCount: number;
+  completedSessions: number;
+  feePerSession: number; // in INR
+  sessionDurationMins: number;
+  promise: string;
+  bio: string;
+  teachingPhilosophy: string;
+  experienceYears: number;
+  currentRole: string;
+  firmBackground: string;
+  avatarInitials: string;
+  avatarColor: string;
+  nextAvailableSlot: string;
+  demoBadge: string;
+  supportedCurriculum: string[];
+  lessonPlan: LessonStep[];
+  reviews: Review[];
+  availableSlots: {
+    date: string;
+    dayLabel: string;
+    slots: string[];
+  }[];
+}
+
+export interface Booking {
+  id: string;
+  reference: string;
+  specialistId: string;
+  specialistName: string;
+  specialistTitle: string;
+  specialistCredentials: string[];
+  chapter: string;
+  certification: CertificationId;
+  learningStyle: LearningStyleId;
+  date: string;
+  timeSlot: string;
+  timezone: string;
+  durationMinutes: number;
+  feeAmount: number;
+  status: 'confirmed' | 'rescheduled' | 'cancelled';
+  createdAt: string;
+  studentNote?: string;
+  meetingLinkPlaceholder: string;
+  isDemo: true;
+}
+
+export interface DiagnosticQuestion {
+  id: number;
+  title: string;
+  subtitle: string;
+  field: 'certification' | 'chapter' | 'confidence' | 'learningStyle' | 'schedule';
+  options: {
+    id: string;
+    label: string;
+    description?: string;
+    badge?: string;
+  }[];
+}
+
+export interface DiagnosticResult {
+  id: string;
+  completedAt: string;
+  certification: CertificationId;
+  targetChapter: string;
+  confidenceScore: number; // 1 to 5
+  confidenceLabel: string;
+  preferredStyle: LearningStyleId;
+  preferredTiming: string;
+  diagnosisSummary: string;
+  recommendedPedagogy: string;
+  suggestedSpecialistId: string;
+}
+
+export interface EducatorApplication {
+  id: string;
+  reference: string;
+  fullName: string;
+  email: string;
+  phone: string;
+  city: string;
+  qualification: string;
+  yearsExperience: number;
+  credentials: string;
+  linkedinUrl: string;
+  professionalRole: string;
+  targetCertifications: CertificationId[];
+  strongestChapters: string[]; // max 2
+  teachingPhilosophy: string;
+  preferredDays: string[];
+  preferredHours: string;
+  expectedRate: number;
+  submittedAt: string;
+  status: 'verification_pending';
+  isDemo: true;
+}
+
+export type MasteryStatus = 'not_started' | 'learning' | 'needs_revision' | 'confident';
+
+export interface ChapterMasteryRecord {
+  chapterId: string;
+  chapterName: string;
+  certification: CertificationId;
+  status: MasteryStatus;
+  confidencePercent: number;
+  lastUpdated: string;
+}
