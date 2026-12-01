@@ -1,7 +1,12 @@
 import React from 'react';
 import { ArrowRight, CheckCircle2, Clock, Sparkles, Building2, GraduationCap, Briefcase } from 'lucide-react';
+import { PageRoute } from '../../types';
 
-export const Ecosystem: React.FC = () => {
+interface EcosystemProps {
+  onNavigate?: (page: PageRoute) => void;
+}
+
+export const Ecosystem: React.FC<EcosystemProps> = ({ onNavigate }) => {
   return (
     <section id="ecosystem" className="py-20 md:py-28 bg-alabaster border-b border-divider">
       <div className="max-w-container mx-auto px-4 sm:px-6 lg:px-8">
@@ -63,8 +68,18 @@ export const Ecosystem: React.FC = () => {
               </div>
             </div>
 
-            <div className="mt-6 pt-4 border-t border-divider text-[11px] font-bold text-midnight uppercase tracking-wider">
-              Primary Active Focus
+            <div className="mt-6 pt-4 border-t border-divider flex items-center justify-between text-[11px]">
+              <span className="font-bold text-midnight uppercase tracking-wider">Primary Active Focus</span>
+              {onNavigate && (
+                <button
+                  type="button"
+                  onClick={() => onNavigate('trainings')}
+                  className="font-bold text-champagne-dark hover:text-midnight flex items-center gap-1"
+                >
+                  <span>Student Trainings</span>
+                  <ArrowRight className="w-3 h-3" />
+                </button>
+              )}
             </div>
           </div>
 
@@ -108,8 +123,18 @@ export const Ecosystem: React.FC = () => {
               </div>
             </div>
 
-            <div className="mt-6 pt-4 border-t border-divider text-[11px] font-medium text-slate-muted">
-              Roadmap Feature &bull; Beta In Development
+            <div className="mt-6 pt-4 border-t border-divider flex items-center justify-between text-[11px]">
+              <span className="font-medium text-slate-muted">Roadmap Feature &bull; Beta In Development</span>
+              {onNavigate && (
+                <button
+                  type="button"
+                  onClick={() => onNavigate('placements')}
+                  className="font-bold text-midnight hover:text-champagne-dark flex items-center gap-1"
+                >
+                  <span>Placements</span>
+                  <ArrowRight className="w-3 h-3" />
+                </button>
+              )}
             </div>
           </div>
 
@@ -153,8 +178,18 @@ export const Ecosystem: React.FC = () => {
               </div>
             </div>
 
-            <div className="mt-6 pt-4 border-t border-divider text-[11px] font-medium text-slate-muted">
-              Long-Term Horizon &bull; Enterprise Architecture
+            <div className="mt-6 pt-4 border-t border-divider flex items-center justify-between text-[11px]">
+              <span className="font-medium text-slate-muted">Long-Term Horizon &bull; Enterprise Architecture</span>
+              {onNavigate && (
+                <button
+                  type="button"
+                  onClick={() => onNavigate('partnerships')}
+                  className="font-bold text-midnight hover:text-champagne-dark flex items-center gap-1"
+                >
+                  <span>Partnerships</span>
+                  <ArrowRight className="w-3 h-3" />
+                </button>
+              )}
             </div>
           </div>
 

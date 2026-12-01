@@ -1,3 +1,5 @@
+export type PageRoute = 'home' | 'trainings' | 'placements' | 'partnerships';
+
 export type CertificationId = 
   | 'US CPA'
   | 'Australian CPA'
@@ -161,4 +163,92 @@ export interface ChapterMasteryRecord {
   status: MasteryStatus;
   confidencePercent: number;
   lastUpdated: string;
+}
+
+export type TrainingCategory =
+  | 'All'
+  | 'Financial Modeling & Excel'
+  | 'Audit & Tax Practice'
+  | 'Tech & Analytics'
+  | 'Certification Mastery';
+
+export interface TrainingTrack {
+  id: string;
+  title: string;
+  category: Exclude<TrainingCategory, 'All'>;
+  alignedCertifications: CertificationId[];
+  duration: string;
+  format: string;
+  level: string;
+  feeEstimate: string;
+  summary: string;
+  deliverables: string[];
+  modules: string[];
+}
+
+export interface TrainingInquiry {
+  id: string;
+  reference: string;
+  trackId: string;
+  trackTitle: string;
+  studentName: string;
+  email: string;
+  certificationGoal: string;
+  preferredFormat: string;
+  submittedAt: string;
+  isDemo: true;
+}
+
+export interface HiringEcosystem {
+  id: string;
+  sector: string;
+  partnerExamples: string;
+  targetRoles: string[];
+  coreCompetencies: string[];
+  timelineStatus: string;
+}
+
+export interface InterviewSampleQuestion {
+  id: string;
+  track: 'Technical Accounting' | 'Excel & Modeling' | 'Case & Credit' | 'FP&A Defense';
+  difficulty: 'Associate' | 'Senior Analyst';
+  prompt: string;
+  hint: string;
+  modelAnswer: string;
+}
+
+export interface PlacementSubmission {
+  id: string;
+  reference: string;
+  submissionType: 'candidate' | 'recruiter';
+  fullName: string;
+  email: string;
+  organizationOrExam: string;
+  targetRole: string;
+  notes: string;
+  submittedAt: string;
+  isDemo: true;
+}
+
+export interface PartnershipProgram {
+  id: 'university' | 'corporate' | 'institutional';
+  title: string;
+  subtitle: string;
+  audience: string;
+  summary: string;
+  keyDeliverables: string[];
+  platformArchitecture: string[];
+}
+
+export interface PartnershipInquiry {
+  id: string;
+  reference: string;
+  programType: 'university' | 'corporate' | 'institutional';
+  organizationName: string;
+  contactName: string;
+  email: string;
+  cohortSize: string;
+  goals: string;
+  submittedAt: string;
+  isDemo: true;
 }

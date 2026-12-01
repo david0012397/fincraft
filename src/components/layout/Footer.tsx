@@ -1,37 +1,31 @@
 import React from 'react';
-import { Sparkles } from 'lucide-react';
-import { CertificationId } from '../../types';
+import { CertificationId, PageRoute } from '../../types';
 
 interface FooterProps {
+  onNavigate: (page: PageRoute, sectionId?: string) => void;
   onOpenDiagnostic: () => void;
-  onOpenEducator: () => void;
+  onOpenExpertModal: () => void;
   onOpenDashboard: () => void;
   onSelectCertification: (cert: CertificationId) => void;
 }
 
 export const Footer: React.FC<FooterProps> = ({
+  onNavigate,
   onOpenDiagnostic,
-  onOpenEducator,
+  onOpenExpertModal,
   onOpenDashboard,
   onSelectCertification
 }) => {
-  const scrollTo = (id: string) => {
-    const el = document.getElementById(id);
-    if (el) el.scrollIntoView({ behavior: 'smooth' });
-  };
-
   return (
     <footer className="bg-alabaster-pure border-t border-divider text-slate pt-16 pb-12">
       <div className="max-w-container mx-auto px-4 sm:px-6 lg:px-8">
-        
         {/* Top Grid */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-10 pb-12 border-b border-divider">
-          
           {/* Col 1: Brand & Tagline */}
           <div className="lg:col-span-2 space-y-4">
             <div className="flex items-center gap-3">
               <div className="w-9 h-9 rounded-lg bg-midnight flex items-center justify-center border border-midnight-soft">
-                <svg className="w-5 h-5" viewBox="0 0 24 24" fill="none">
+                <svg className="w-5 h-5" viewBox="0 0 24 24" fill="none" aria-hidden="true">
                   <line x1="6" y1="4" x2="6" y2="20" stroke="#C5A059" strokeWidth="2.5" strokeLinecap="round" />
                   <rect x="10" y="5" width="8" height="3" rx="1" fill="#FFFFFF" />
                   <rect x="10" y="10.5" width="6" height="3" rx="1" fill="#C5A059" />
@@ -46,7 +40,7 @@ export const Footer: React.FC<FooterProps> = ({
             <p className="text-xs text-slate-muted max-w-sm leading-relaxed">
               "Learn From Those Who Master It."
               <br />
-              A category-defining premium finance talent marketplace connecting serious candidates with practicing chapter specialists across India.
+              A category-defining premium finance talent marketplace connecting serious candidates with practicing chapter experts across India.
             </p>
 
             <div className="pt-2">
@@ -62,20 +56,30 @@ export const Footer: React.FC<FooterProps> = ({
             </div>
           </div>
 
-          {/* Col 2: Platform */}
+          {/* Col 2: Programs & Pages */}
           <div>
             <h4 className="text-xs font-bold uppercase tracking-wider text-midnight mb-3.5">
-              Platform
+              Programs & Pages
             </h4>
             <ul className="space-y-2 text-xs text-slate-muted font-medium">
               <li>
-                <button onClick={() => scrollTo('marketplace')} className="hover:text-midnight transition-colors">
-                  Find a Specialist
+                <button onClick={() => onNavigate('home', 'marketplace')} className="hover:text-midnight transition-colors">
+                  Chapter Experts Marketplace
                 </button>
               </li>
               <li>
-                <button onClick={() => scrollTo('how-it-works')} className="hover:text-midnight transition-colors">
-                  How It Works
+                <button onClick={() => onNavigate('trainings')} className="hover:text-midnight transition-colors">
+                  Trainings for Students
+                </button>
+              </li>
+              <li>
+                <button onClick={() => onNavigate('placements')} className="hover:text-midnight transition-colors">
+                  Placements & Interview Prep
+                </button>
+              </li>
+              <li>
+                <button onClick={() => onNavigate('partnerships')} className="hover:text-midnight transition-colors">
+                  Partnership Programs
                 </button>
               </li>
               <li>
@@ -91,25 +95,30 @@ export const Footer: React.FC<FooterProps> = ({
             </ul>
           </div>
 
-          {/* Col 3: For Professionals */}
+          {/* Col 3: For Experts */}
           <div>
             <h4 className="text-xs font-bold uppercase tracking-wider text-midnight mb-3.5">
-              For Professionals
+              For Experts
             </h4>
             <ul className="space-y-2 text-xs text-slate-muted font-medium">
               <li>
-                <button onClick={onOpenEducator} className="hover:text-midnight transition-colors">
-                  Teach on FinCraft
+                <button onClick={onOpenExpertModal} className="hover:text-midnight transition-colors">
+                  Join FinCraft as an Expert
                 </button>
               </li>
               <li>
-                <button onClick={() => scrollTo('founder')} className="hover:text-midnight transition-colors">
-                  Specialist Standards
+                <button onClick={() => onNavigate('home', 'experts')} className="hover:text-midnight transition-colors">
+                  Why Teach With FinCraft
                 </button>
               </li>
               <li>
-                <button onClick={() => scrollTo('ecosystem')} className="hover:text-midnight transition-colors">
-                  Corporate Talent
+                <button onClick={() => onNavigate('home', 'founder')} className="hover:text-midnight transition-colors">
+                  Expert Vetting Standards
+                </button>
+              </li>
+              <li>
+                <button onClick={() => onNavigate('partnerships')} className="hover:text-midnight transition-colors">
+                  Institutional Collaborations
                 </button>
               </li>
             </ul>
@@ -122,33 +131,62 @@ export const Footer: React.FC<FooterProps> = ({
             </h4>
             <ul className="space-y-2 text-xs text-slate-muted font-medium">
               <li>
-                <button onClick={() => { onSelectCertification('US CPA'); scrollTo('marketplace'); }} className="hover:text-midnight transition-colors">
+                <button
+                  onClick={() => {
+                    onSelectCertification('US CPA');
+                    onNavigate('home', 'marketplace');
+                  }}
+                  className="hover:text-midnight transition-colors"
+                >
                   US CPA
                 </button>
               </li>
               <li>
-                <button onClick={() => { onSelectCertification('Australian CPA'); scrollTo('marketplace'); }} className="hover:text-midnight transition-colors">
+                <button
+                  onClick={() => {
+                    onSelectCertification('Australian CPA');
+                    onNavigate('home', 'marketplace');
+                  }}
+                  className="hover:text-midnight transition-colors"
+                >
                   Australian CPA
                 </button>
               </li>
               <li>
-                <button onClick={() => { onSelectCertification('Canadian CPA'); scrollTo('marketplace'); }} className="hover:text-midnight transition-colors">
+                <button
+                  onClick={() => {
+                    onSelectCertification('Canadian CPA');
+                    onNavigate('home', 'marketplace');
+                  }}
+                  className="hover:text-midnight transition-colors"
+                >
                   Canadian CPA
                 </button>
               </li>
               <li>
-                <button onClick={() => { onSelectCertification('CFA'); scrollTo('marketplace'); }} className="hover:text-midnight transition-colors">
+                <button
+                  onClick={() => {
+                    onSelectCertification('CFA');
+                    onNavigate('home', 'marketplace');
+                  }}
+                  className="hover:text-midnight transition-colors"
+                >
                   CFA
                 </button>
               </li>
               <li>
-                <button onClick={() => { onSelectCertification('US CMA'); scrollTo('marketplace'); }} className="hover:text-midnight transition-colors">
+                <button
+                  onClick={() => {
+                    onSelectCertification('US CMA');
+                    onNavigate('home', 'marketplace');
+                  }}
+                  className="hover:text-midnight transition-colors"
+                >
                   US CMA
                 </button>
               </li>
             </ul>
           </div>
-
         </div>
 
         {/* Bottom Bar & Legal Disclaimer */}
@@ -161,7 +199,6 @@ export const Footer: React.FC<FooterProps> = ({
             FinCraft is an independent education marketplace. CPA, CFA, CMA, and other certification trademarks are the property of AICPA, CFA Institute, CPA Australia, CPA Canada, and IMA respectively. FinCraft is not affiliated with or endorsed by these bodies. All profiles and bookings on this site represent demonstrative prototype content.
           </div>
         </div>
-
       </div>
     </footer>
   );

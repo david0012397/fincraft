@@ -140,14 +140,14 @@ export const EducatorApplicationModal: React.FC<EducatorApplicationModalProps> =
           <div>
             <div className="flex items-center gap-2">
               <span className="text-[10px] font-bold uppercase tracking-wider text-champagne-dark">
-                Educator Supply-Side Onboarding
+                Expert Onboarding
               </span>
               <span className="px-2 py-0.5 rounded bg-midnight text-white text-[10px] font-bold">
                 {step < 5 ? `Step ${step} of 4` : 'Submission Complete'}
               </span>
             </div>
             <h2 id="educator-app-title" className="text-base font-bold text-midnight mt-0.5">
-              {step < 5 ? 'Apply to Teach Your Signature Chapters' : 'Application Received — Verification Pending'}
+              {step < 5 ? 'Apply to Teach as a FinCraft Expert' : 'Application Received — Verification Pending'}
             </h2>
           </div>
 
@@ -554,7 +554,7 @@ export const EducatorApplicationModal: React.FC<EducatorApplicationModalProps> =
                 className="px-6 py-2 text-xs font-bold text-white bg-midnight hover:bg-midnight-soft rounded-lg shadow-subtle flex items-center gap-1.5"
               >
                 <ShieldCheck className="w-3.5 h-3.5 text-champagne" />
-                <span>Submit Educator Application</span>
+                <span>Submit Expert Application</span>
               </button>
             )}
           </div>

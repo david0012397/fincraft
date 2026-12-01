@@ -87,14 +87,14 @@ export const Hero: React.FC<HeroProps> = ({
               </button>
             </div>
 
-            {/* Tertiary Educator Link */}
+            {/* Tertiary Expert Link */}
             <div className="mb-10 text-xs text-slate-muted">
-              Are you a finance professional?{' '}
+              Are you a practicing finance expert?{' '}
               <button
                 onClick={onOpenEducator}
                 className="font-semibold text-midnight hover:text-champagne-dark underline decoration-champagne underline-offset-4 transition-colors"
               >
-                Teach on FinCraft &rarr;
+                Join FinCraft as an Expert &rarr;
               </button>
             </div>
 

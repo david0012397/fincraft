@@ -20,7 +20,7 @@ export const EducatorSection: React.FC<EducatorSectionProps> = ({
   onOpenApplication
 }) => {
   return (
-    <section id="educators" className="py-20 md:py-28 bg-midnight text-white relative overflow-hidden">
+    <section id="experts" className="py-20 md:py-28 bg-midnight text-white relative overflow-hidden">
       {/* Ambient background glows */}
       <div 
         aria-hidden="true" 
@@ -38,7 +38,7 @@ export const EducatorSection: React.FC<EducatorSectionProps> = ({
           <div className="lg:col-span-7 flex flex-col items-start text-left">
             <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-midnight-soft border border-champagne/30 text-xs font-semibold text-champagne tracking-wider uppercase mb-6">
               <GraduationCap className="w-3.5 h-3.5 text-champagne" />
-              <span>For Practicing Finance Professionals</span>
+              <span>For Practicing Finance Experts</span>
             </div>
 
             <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-white leading-tight mb-6">
@@ -91,7 +91,7 @@ export const EducatorSection: React.FC<EducatorSectionProps> = ({
               onClick={onOpenApplication}
               className="px-8 py-4 text-sm font-bold text-midnight bg-champagne hover:bg-champagne/90 active:scale-[0.99] rounded-xl transition-all shadow-glow-champagne flex items-center gap-2 group"
             >
-              <span>Become a FinCraft Specialist</span>
+              <span>Become a FinCraft Expert</span>
               <ArrowRight className="w-4 h-4 text-midnight transition-transform group-hover:translate-x-1" />
             </button>
             <span className="text-[11px] text-slate-400 mt-2">
@@ -104,11 +104,11 @@ export const EducatorSection: React.FC<EducatorSectionProps> = ({
             <div className="bg-midnight-soft rounded-2xl border border-midnight-muted p-6 sm:p-7 shadow-floating relative">
               <div className="flex items-center justify-between pb-4 border-b border-midnight-muted mb-4">
                 <div className="text-xs font-bold uppercase tracking-wider text-champagne">
-                  Specialist Instructor Snapshot
+                  Chapter Expert Snapshot
                 </div>
                 <div className="flex items-center gap-1.5 px-2.5 py-1 rounded bg-midnight border border-champagne/30 text-[11px] text-champagne font-bold">
                   <ShieldCheck className="w-3.5 h-3.5 text-champagne" />
-                  <span>Verified Mentor Status</span>
+                  <span>Verified Expert Status</span>
                 </div>
               </div>
 
@@ -157,7 +157,7 @@ export const EducatorSection: React.FC<EducatorSectionProps> = ({
                 onClick={onOpenApplication}
                 className="mt-6 w-full py-2.5 text-xs font-bold text-midnight bg-white hover:bg-slate-100 rounded-lg transition-colors text-center"
               >
-                Apply as a Chapter Specialist &rarr;
+                Apply as a FinCraft Expert &rarr;
               </button>
             </div>
           </div>

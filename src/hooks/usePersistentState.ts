@@ -1,5 +1,13 @@
 import { useState, useEffect } from 'react';
-import { Booking, ChapterMasteryRecord, EducatorApplication, DiagnosticResult } from '../types';
+import {
+  Booking,
+  ChapterMasteryRecord,
+  EducatorApplication,
+  DiagnosticResult,
+  TrainingInquiry,
+  PlacementSubmission,
+  PartnershipInquiry
+} from '../types';
 
 const INITIAL_BOOKINGS: Booking[] = [
   {
@@ -229,4 +237,73 @@ export function usePersistentDiagnostic() {
   }, [lastResult]);
 
   return { lastResult, setLastResult };
+}
+
+export function usePersistentTrainingInquiries() {
+  const [inquiries, setInquiries] = useState<TrainingInquiry[]>(() => {
+    try {
+      const stored = localStorage.getItem('fincraft_training_inquiries');
+      if (stored) return JSON.parse(stored);
+    } catch (e) {
+      console.warn('Could not read training inquiries', e);
+    }
+    return [];
+  });
+
+  useEffect(() => {
+    try {
+      localStorage.setItem('fincraft_training_inquiries', JSON.stringify(inquiries));
+    } catch (e) {
+      console.warn('Could not write training inquiries', e);
+    }
+  }, [inquiries]);
+
+  const addInquiry = (item: TrainingInquiry) => setInquiries((prev) => [item, ...prev]);
+  return { inquiries, addInquiry };
+}
+
+export function usePersistentPlacementSubmissions() {
+  const [submissions, setSubmissions] = useState<PlacementSubmission[]>(() => {
+    try {
+      const stored = localStorage.getItem('fincraft_placement_submissions');
+      if (stored) return JSON.parse(stored);
+    } catch (e) {
+      console.warn('Could not read placement submissions', e);
+    }
+    return [];
+  });
+
+  useEffect(() => {
+    try {
+      localStorage.setItem('fincraft_placement_submissions', JSON.stringify(submissions));
+    } catch (e) {
+      console.warn('Could not write placement submissions', e);
+    }
+  }, [submissions]);
+
+  const addSubmission = (item: PlacementSubmission) => setSubmissions((prev) => [item, ...prev]);
+  return { submissions, addSubmission };
+}
+
+export function usePersistentPartnershipInquiries() {
+  const [inquiries, setInquiries] = useState<PartnershipInquiry[]>(() => {
+    try {
+      const stored = localStorage.getItem('fincraft_partnership_inquiries');
+      if (stored) return JSON.parse(stored);
+    } catch (e) {
+      console.warn('Could not read partnership inquiries', e);
+    }
+    return [];
+  });
+
+  useEffect(() => {
+    try {
+      localStorage.setItem('fincraft_partnership_inquiries', JSON.stringify(inquiries));
+    } catch (e) {
+      console.warn('Could not write partnership inquiries', e);
+    }
+  }, [inquiries]);
+
+  const addInquiry = (item: PartnershipInquiry) => setInquiries((prev) => [item, ...prev]);
+  return { inquiries, addInquiry };
 }
