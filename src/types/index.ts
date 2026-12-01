@@ -1,4 +1,4 @@
-export type PageRoute = 'home' | 'trainings' | 'placements' | 'partnerships';
+export type PageRoute = 'home' | 'students' | 'trainings' | 'placements' | 'partnerships';
 
 export type CertificationId = 
   | 'US CPA'
@@ -251,4 +251,32 @@ export interface PartnershipInquiry {
   goals: string;
   submittedAt: string;
   isDemo: true;
+}
+
+export type LectureAttendanceStatus = 'attended' | 'upcoming' | 'missed';
+
+export type LectureAlignmentStatus = 'aligned' | 'reschedule_needed' | 'self_paced';
+
+export interface StudentLectureItem {
+  id: string;
+  lectureNumber: number;
+  title: string;
+  chapter: string;
+  expertName: string;
+  scheduledDate: string;
+  scheduledTime: string;
+  durationMins: number;
+  attendance: LectureAttendanceStatus;
+  alignment: LectureAlignmentStatus;
+  assignmentCompleted: boolean;
+  notes: string;
+}
+
+export interface StudentCourseRecord {
+  id: string;
+  title: string;
+  certification: CertificationId;
+  targetExamDate: string;
+  cohortFormat: string;
+  lectures: StudentLectureItem[];
 }

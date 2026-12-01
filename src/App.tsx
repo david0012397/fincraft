@@ -13,6 +13,7 @@ import { FAQ } from './components/sections/FAQ';
 import { Footer } from './components/layout/Footer';
 
 // Dedicated Pages
+import { StudentsPage } from './components/pages/StudentsPage';
 import { TrainingsPage } from './components/pages/TrainingsPage';
 import { PlacementsPage } from './components/pages/PlacementsPage';
 import { PartnershipsPage } from './components/pages/PartnershipsPage';
@@ -32,7 +33,8 @@ import {
   usePersistentDiagnostic,
   usePersistentTrainingInquiries,
   usePersistentPlacementSubmissions,
-  usePersistentPartnershipInquiries
+  usePersistentPartnershipInquiries,
+  usePersistentStudentCourses
 } from './hooks/usePersistentState';
 import { SPECIALISTS_DATA } from './data/specialists';
 import {
@@ -50,6 +52,7 @@ import { Sparkles } from 'lucide-react';
 
 function resolveRouteFromHash(): PageRoute {
   const hash = window.location.hash.replace(/^#\/?/, '').toLowerCase();
+  if (hash.startsWith('students')) return 'students';
   if (hash.startsWith('trainings')) return 'trainings';
   if (hash.startsWith('placements')) return 'placements';
   if (hash.startsWith('partnerships')) return 'partnerships';
@@ -68,6 +71,12 @@ export function App() {
   const { inquiries: trainingInquiries, addInquiry: addTrainingInquiry } = usePersistentTrainingInquiries();
   const { submissions: placementSubmissions, addSubmission: addPlacementSubmission } = usePersistentPlacementSubmissions();
   const { inquiries: partnershipInquiries, addInquiry: addPartnershipInquiry } = usePersistentPartnershipInquiries();
+  const {
+    courses: studentCourses,
+    updateLecture: updateStudentLecture,
+    addLectureToCourse: addStudentLecture,
+    addCourse: addStudentCourse
+  } = usePersistentStudentCourses();
 
   // Active UI modal & drawer state
   const [bookingSpecialist, setBookingSpecialist] = useState<Specialist | null>(null);
@@ -242,6 +251,24 @@ export function App() {
           </>
         )}
 
+        {activePage === 'students' && (
+          <StudentsPage
+            courses={studentCourses}
+            onUpdateLecture={updateStudentLecture}
+            onAddLecture={addStudentLecture}
+            onAddCourse={addStudentCourse}
+            bookings={bookings}
+            onCancelBooking={handleCancelBooking}
+            savedSpecialistIds={savedIds}
+            masteryRecords={mastery}
+            onUpdateMastery={handleMasteryUpdated}
+            onBookSpecialist={(spec) => setBookingSpecialist(spec)}
+            onOpenDiagnostic={() => setIsDiagnosticOpen(true)}
+            onNavigateMarketplace={() => handleNavigate('home', 'marketplace')}
+            onNavigateTrainings={() => handleNavigate('trainings')}
+          />
+        )}
+
         {activePage === 'trainings' && (
           <TrainingsPage
             inquiries={trainingInquiries}
@@ -320,6 +347,7 @@ export function App() {
           setIsDashboardOpen(false);
           setBookingSpecialist(spec);
         }}
+        onOpenFullStudentsPortal={() => handleNavigate('students')}
       />
     </div>
   );

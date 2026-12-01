@@ -92,7 +92,7 @@ export const Navbar: React.FC<NavbarProps> = ({
         </a>
 
         {/* Desktop Navigation Links */}
-        <nav aria-label="Primary" className="hidden lg:flex items-center gap-4 xl:gap-5 text-xs xl:text-sm font-medium text-slate shrink-0">
+        <nav aria-label="Primary" className="hidden lg:flex items-center gap-3.5 xl:gap-5 text-xs xl:text-sm font-medium text-slate shrink-0">
           <a
             href="#/marketplace"
             onClick={(e) => {
@@ -103,6 +103,17 @@ export const Navbar: React.FC<NavbarProps> = ({
             className={navLinkClass(activePage === 'home')}
           >
             Experts
+          </a>
+          <a
+            href="#/students"
+            onClick={(e) => {
+              e.preventDefault();
+              handleNavClick('students');
+            }}
+            aria-current={activePage === 'students' ? 'page' : undefined}
+            className={navLinkClass(activePage === 'students')}
+          >
+            Students
           </a>
           <a
             href="#/trainings"
@@ -225,6 +236,14 @@ export const Navbar: React.FC<NavbarProps> = ({
               className="text-left py-1 text-slate hover:text-midnight font-medium"
             >
               Find an Expert
+            </button>
+            <button
+              type="button"
+              onClick={() => handleNavClick('students')}
+              aria-current={activePage === 'students' ? 'page' : undefined}
+              className={`text-left py-1 font-medium ${activePage === 'students' ? 'text-midnight font-bold' : 'text-slate hover:text-midnight'}`}
+            >
+              Students Section (Lecture &amp; Course Tracker)
             </button>
             <button
               type="button"

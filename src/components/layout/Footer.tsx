@@ -68,6 +68,11 @@ export const Footer: React.FC<FooterProps> = ({
                 </button>
               </li>
               <li>
+                <button onClick={() => onNavigate('students')} className="hover:text-midnight transition-colors">
+                  Students Hub &amp; Lecture Tracker
+                </button>
+              </li>
+              <li>
                 <button onClick={() => onNavigate('trainings')} className="hover:text-midnight transition-colors">
                   Trainings for Students
                 </button>

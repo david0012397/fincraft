@@ -6,7 +6,11 @@ import {
   DiagnosticResult,
   TrainingInquiry,
   PlacementSubmission,
-  PartnershipInquiry
+  PartnershipInquiry,
+  StudentCourseRecord,
+  StudentLectureItem,
+  LectureAttendanceStatus,
+  LectureAlignmentStatus
 } from '../types';
 
 const INITIAL_BOOKINGS: Booking[] = [
@@ -306,4 +310,253 @@ export function usePersistentPartnershipInquiries() {
 
   const addInquiry = (item: PartnershipInquiry) => setInquiries((prev) => [item, ...prev]);
   return { inquiries, addInquiry };
+}
+
+const INITIAL_STUDENT_COURSES: StudentCourseRecord[] = [
+  {
+    id: 'course-us-cpa-far',
+    title: 'US CPA — Financial Accounting & Reporting (FAR)',
+    certification: 'US CPA',
+    targetExamDate: '2026-12-20',
+    cohortFormat: 'Chapter-Expert 1-on-1 + Weekly Labs',
+    lectures: [
+      {
+        id: 'lec-far-1',
+        lectureNumber: 1,
+        title: 'Indirect Cash Flow Operating Plumbing (ASC 230)',
+        chapter: 'Cash Flow Statements',
+        expertName: 'Ananya Mehta (CA, US CPA)',
+        scheduledDate: '2026-11-24',
+        scheduledTime: '06:00 PM IST',
+        durationMins: 60,
+        attendance: 'attended',
+        alignment: 'aligned',
+        assignmentCompleted: true,
+        notes: 'Reviewed working capital sign reversals and non-cash SBC add-backs.'
+      },
+      {
+        id: 'lec-far-2',
+        lectureNumber: 2,
+        title: 'ASC 842 Finance vs. Operating Lease Schedules',
+        chapter: 'US GAAP Leases & Deferred Taxes',
+        expertName: 'Arjun Kapoor (CA, US CPA)',
+        scheduledDate: '2026-11-26',
+        scheduledTime: '08:30 PM IST',
+        durationMins: 60,
+        attendance: 'attended',
+        alignment: 'aligned',
+        assignmentCompleted: true,
+        notes: 'Completed ROU asset amortization table; re-check partial-year commencement trap.'
+      },
+      {
+        id: 'lec-far-3',
+        lectureNumber: 3,
+        title: 'ASC 740 Deferred Tax Assets, Valuation Allowance & NOLs',
+        chapter: 'US GAAP Leases & Deferred Taxes',
+        expertName: 'Arjun Kapoor (CA, US CPA)',
+        scheduledDate: '2026-12-03',
+        scheduledTime: '07:00 PM IST',
+        durationMins: 60,
+        attendance: 'upcoming',
+        alignment: 'aligned',
+        assignmentCompleted: false,
+        notes: 'Bring 2 Task-Based Simulations on temporary vs. permanent differences.'
+      },
+      {
+        id: 'lec-far-4',
+        lectureNumber: 4,
+        title: 'Direct Method Reconciliation & Non-Cash Disclosures',
+        chapter: 'Cash Flow Statements',
+        expertName: 'Ananya Mehta (CA, US CPA)',
+        scheduledDate: '2026-12-06',
+        scheduledTime: '05:30 PM IST',
+        durationMins: 60,
+        attendance: 'upcoming',
+        alignment: 'reschedule_needed',
+        assignmentCompleted: false,
+        notes: 'Confirm weekend slot shift to 11:00 AM IST if work audit overlaps.'
+      }
+    ]
+  },
+  {
+    id: 'course-cfa-l2',
+    title: 'CFA Level II — Derivatives & Fixed Income Clinic',
+    certification: 'CFA',
+    targetExamDate: '2027-02-15',
+    cohortFormat: 'No-Arbitrage Concept Sessions',
+    lectures: [
+      {
+        id: 'lec-cfa-1',
+        lectureNumber: 1,
+        title: 'Forward Commitments, FRAs & No-Arbitrage Pricing',
+        chapter: 'Derivatives & Fixed Income',
+        expertName: 'Priya Nair (CFA Charterholder)',
+        scheduledDate: '2026-11-28',
+        scheduledTime: '07:00 PM IST',
+        durationMins: 60,
+        attendance: 'attended',
+        alignment: 'aligned',
+        assignmentCompleted: true,
+        notes: 'Derived synthetic forward replication tree.'
+      },
+      {
+        id: 'lec-cfa-2',
+        lectureNumber: 2,
+        title: 'Interest Rate Swap Valuation & Off-Market Dates',
+        chapter: 'Derivatives & Fixed Income',
+        expertName: 'Priya Nair (CFA Charterholder)',
+        scheduledDate: '2026-12-04',
+        scheduledTime: '07:30 PM IST',
+        durationMins: 60,
+        attendance: 'upcoming',
+        alignment: 'aligned',
+        assignmentCompleted: false,
+        notes: 'Practice 3 CFA Level II vignette items with BA II Plus shortcuts.'
+      },
+      {
+        id: 'lec-cfa-3',
+        lectureNumber: 3,
+        title: 'Binomial Option Trees & Black-Scholes Intuition',
+        chapter: 'Derivatives & Fixed Income',
+        expertName: 'Priya Nair (CFA Charterholder)',
+        scheduledDate: '2026-12-09',
+        scheduledTime: '08:00 PM IST',
+        durationMins: 60,
+        attendance: 'upcoming',
+        alignment: 'self_paced',
+        assignmentCompleted: false,
+        notes: 'Pre-watch 20-min concept primer before live drill.'
+      }
+    ]
+  },
+  {
+    id: 'course-modeling-lab',
+    title: 'Applied 3-Statement Modeling & Excel Readiness Lab',
+    certification: 'US CMA',
+    targetExamDate: '2027-01-18',
+    cohortFormat: 'Weekend Practical Studio',
+    lectures: [
+      {
+        id: 'lec-mod-1',
+        lectureNumber: 1,
+        title: '3-Way & 4-Way Overhead Variance Matrix Setup',
+        chapter: 'Performance Management & Variance Analysis',
+        expertName: 'Sneha Iyer (CA, US CMA)',
+        scheduledDate: '2026-11-29',
+        scheduledTime: '11:00 AM IST',
+        durationMins: 60,
+        attendance: 'missed',
+        alignment: 'self_paced',
+        assignmentCompleted: false,
+        notes: 'Missed live slot due to month-end close; recording queued for Friday evening.'
+      },
+      {
+        id: 'lec-mod-2',
+        lectureNumber: 2,
+        title: 'Working Capital Schedules & Cash Flow Interlinking',
+        chapter: 'Financial Modeling & Excel',
+        expertName: 'Sneha Iyer (CA, US CMA)',
+        scheduledDate: '2026-12-05',
+        scheduledTime: '11:00 AM IST',
+        durationMins: 75,
+        attendance: 'upcoming',
+        alignment: 'aligned',
+        assignmentCompleted: false,
+        notes: 'Bring starter 10-K Excel workbook.'
+      }
+    ]
+  }
+];
+
+export function usePersistentStudentCourses() {
+  const [courses, setCourses] = useState<StudentCourseRecord[]>(() => {
+    try {
+      const stored = localStorage.getItem('fincraft_student_courses');
+      if (stored) {
+        return JSON.parse(stored) as StudentCourseRecord[];
+      }
+    } catch (e) {
+      console.warn('Could not read student courses from localStorage', e);
+    }
+    return INITIAL_STUDENT_COURSES;
+  });
+
+  useEffect(() => {
+    try {
+      localStorage.setItem('fincraft_student_courses', JSON.stringify(courses));
+    } catch (e) {
+      console.warn('Could not write student courses to localStorage', e);
+    }
+  }, [courses]);
+
+  const updateLecture = (
+    courseId: string,
+    lectureId: string,
+    patch: Partial<Pick<StudentLectureItem, 'attendance' | 'alignment' | 'assignmentCompleted' | 'notes'>>
+  ) => {
+    setCourses((prev) =>
+      prev.map((course) =>
+        course.id !== courseId
+          ? course
+          : {
+              ...course,
+              lectures: course.lectures.map((lec) =>
+                lec.id === lectureId ? { ...lec, ...patch } : lec
+              )
+            }
+      )
+    );
+  };
+
+  const addLectureToCourse = (
+    courseId: string,
+    newLecture: Omit<StudentLectureItem, 'id' | 'lectureNumber'>
+  ) => {
+    setCourses((prev) =>
+      prev.map((course) => {
+        if (course.id !== courseId) return course;
+        const nextNumber =
+          course.lectures.reduce((max, l) => Math.max(max, l.lectureNumber), 0) + 1;
+        return {
+          ...course,
+          lectures: [
+            ...course.lectures,
+            {
+              ...newLecture,
+              id: `lec-${Date.now()}`,
+              lectureNumber: nextNumber
+            }
+          ]
+        };
+      })
+    );
+  };
+
+  const addCourse = (newCourse: Omit<StudentCourseRecord, 'id' | 'lectures'>) => {
+    setCourses((prev) => [
+      ...prev,
+      {
+        ...newCourse,
+        id: `course-${Date.now()}`,
+        lectures: []
+      }
+    ]);
+  };
+
+  const setLectureStatusesBulk = (
+    courseId: string,
+    lectureId: string,
+    attendance: LectureAttendanceStatus,
+    alignment: LectureAlignmentStatus
+  ) => {
+    updateLecture(courseId, lectureId, { attendance, alignment });
+  };
+
+  return {
+    courses,
+    updateLecture,
+    addLectureToCourse,
+    addCourse,
+    setLectureStatusesBulk
+  };
 }

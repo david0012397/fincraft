@@ -26,6 +26,7 @@ interface StudentDashboardModalProps {
   masteryRecords: ChapterMasteryRecord[];
   onUpdateMastery: (chapterId: string, status: MasteryStatus, confidence: number) => void;
   onBookSpecialist: (specialist: Specialist) => void;
+  onOpenFullStudentsPortal?: () => void;
 }
 
 export const StudentDashboardModal: React.FC<StudentDashboardModalProps> = ({
@@ -36,7 +37,8 @@ export const StudentDashboardModal: React.FC<StudentDashboardModalProps> = ({
   savedSpecialistIds,
   masteryRecords,
   onUpdateMastery,
-  onBookSpecialist
+  onBookSpecialist,
+  onOpenFullStudentsPortal
 }) => {
   const dialogRef = useRef<HTMLDialogElement>(null);
   const [activeTab, setActiveTab] = useState<'overview' | 'bookings' | 'mastery'>('overview');
@@ -443,15 +445,29 @@ export const StudentDashboardModal: React.FC<StudentDashboardModalProps> = ({
         </div>
 
         {/* Footer */}
-        <div className="p-4 border-t border-divider bg-alabaster flex items-center justify-between text-xs">
+        <div className="p-4 border-t border-divider bg-alabaster flex flex-wrap items-center justify-between gap-2 text-xs">
           <span className="text-slate-muted">FinCraft Continuous Mastery Architecture</span>
-          <button
-            type="button"
-            onClick={onClose}
-            className="px-5 py-2 rounded-xl bg-midnight text-white font-bold hover:bg-midnight-soft transition-colors"
-          >
-            Close Dashboard
-          </button>
+          <div className="flex items-center gap-2">
+            {onOpenFullStudentsPortal && (
+              <button
+                type="button"
+                onClick={() => {
+                  onClose();
+                  onOpenFullStudentsPortal();
+                }}
+                className="px-4 py-2 rounded-xl bg-champagne-light border border-champagne-border text-midnight font-bold hover:bg-champagne-light/80 transition-colors"
+              >
+                Open Course &amp; Lecture Tracker &rarr;
+              </button>
+            )}
+            <button
+              type="button"
+              onClick={onClose}
+              className="px-5 py-2 rounded-xl bg-midnight text-white font-bold hover:bg-midnight-soft transition-colors"
+            >
+              Close Dashboard
+            </button>
+          </div>
         </div>
 
       </div>
