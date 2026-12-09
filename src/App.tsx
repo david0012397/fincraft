@@ -18,6 +18,9 @@ import { TrainingsPage } from './components/pages/TrainingsPage';
 import { PlacementsPage } from './components/pages/PlacementsPage';
 import { PartnershipsPage } from './components/pages/PartnershipsPage';
 import { LoginPage } from './components/pages/LoginPage';
+import { CourseExplorerSection } from './components/courses/CourseExplorerSection';
+import { QualificationDetailPage } from './components/pages/QualificationDetailPage';
+import { LearningPlanBuilder, LearningPlanPrefill } from './components/courses/LearningPlanBuilder';
 
 // Modals and Drawers
 import { BookingDrawer } from './components/booking/BookingDrawer';
@@ -52,18 +55,28 @@ import {
 } from './types';
 import { Sparkles } from 'lucide-react';
 
-function resolveRouteFromHash(): PageRoute {
+function resolveRouteFromHash(): { page: PageRoute; qualSlug?: string } {
   const hash = window.location.hash.replace(/^#\/?/, '').toLowerCase();
-  if (hash.startsWith('students')) return 'students';
-  if (hash.startsWith('trainings')) return 'trainings';
-  if (hash.startsWith('placements')) return 'placements';
-  if (hash.startsWith('partnerships')) return 'partnerships';
-  if (hash.startsWith('login')) return 'login';
-  return 'home';
+  if (hash.startsWith('courses/')) {
+    const slug = hash.slice('courses/'.length).split('?')[0].replace(/\/$/, '');
+    if (slug) return { page: 'qualification', qualSlug: slug };
+  }
+  if (hash === 'courses' || hash.startsWith('courses?')) return { page: 'courses' };
+  if (hash.startsWith('learning-plan')) return { page: 'learning-plan' };
+  if (hash.startsWith('students')) return { page: 'students' };
+  if (hash.startsWith('trainings')) return { page: 'trainings' };
+  if (hash.startsWith('placements')) return { page: 'placements' };
+  if (hash.startsWith('partnerships')) return { page: 'partnerships' };
+  if (hash.startsWith('login')) return { page: 'login' };
+  return { page: 'home' };
 }
 
 export function App() {
-  const [activePage, setActivePage] = useState<PageRoute>(() => resolveRouteFromHash());
+  const initialRoute = resolveRouteFromHash();
+  const [activePage, setActivePage] = useState<PageRoute>(initialRoute.page);
+  const [activeQualSlug, setActiveQualSlug] = useState<string>(initialRoute.qualSlug || 'us-cpa');
+  const [qualSubjectPrefill, setQualSubjectPrefill] = useState<string | undefined>(undefined);
+  const [learningPlanPrefill, setLearningPlanPrefill] = useState<LearningPlanPrefill | null>(null);
 
   // Persistent stores
   const { bookings, addBooking, cancelBooking } = usePersistentBookings();
@@ -138,11 +151,28 @@ export function App() {
 
   useEffect(() => {
     const onHashChange = () => {
-      setActivePage(resolveRouteFromHash());
+      const next = resolveRouteFromHash();
+      setActivePage(next.page);
+      if (next.qualSlug) setActiveQualSlug(next.qualSlug);
     };
     window.addEventListener('hashchange', onHashChange);
     return () => window.removeEventListener('hashchange', onHashChange);
   }, []);
+
+  const openQualificationPage = (slug: string, subjectId?: string) => {
+    setActiveQualSlug(slug);
+    setQualSubjectPrefill(subjectId);
+    setActivePage('qualification');
+    window.location.hash = `#/courses/${slug}`;
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
+  const openLearningPlanPage = (prefill?: LearningPlanPrefill) => {
+    setLearningPlanPrefill(prefill || null);
+    setActivePage('learning-plan');
+    window.location.hash = '#/learning-plan';
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
 
   const handleNavigate = (page: PageRoute, sectionId?: string) => {
     setActivePage(page);
@@ -254,6 +284,12 @@ export function App() {
 
             <TrustStrip />
 
+            <CourseExplorerSection
+              onSelectQualification={openQualificationPage}
+              onOpenLearningPlan={openLearningPlanPage}
+              onRequestGuidance={() => openLearningPlanPage({ guidanceMode: true })}
+            />
+
             <InstantMatch
               onFilterChange={(filters) => setMarketplaceFilters(filters)}
               onOpenDiagnostic={() => setIsDiagnosticOpen(true)}
@@ -281,6 +317,33 @@ export function App() {
 
             <FAQ />
           </>
+        )}
+
+        {activePage === 'courses' && (
+          <CourseExplorerSection
+            onSelectQualification={openQualificationPage}
+            onOpenLearningPlan={openLearningPlanPage}
+            onRequestGuidance={() => openLearningPlanPage({ guidanceMode: true })}
+          />
+        )}
+
+        {activePage === 'qualification' && (
+          <QualificationDetailPage
+            slug={activeQualSlug}
+            initialSubjectId={qualSubjectPrefill}
+            onBackToCourses={() => handleNavigate('courses')}
+            onBookClass={(prefill) => openLearningPlanPage(prefill)}
+          />
+        )}
+
+        {activePage === 'learning-plan' && (
+          <section className="bg-alabaster min-h-[75vh]">
+            <LearningPlanBuilder
+              prefill={learningPlanPrefill}
+              onBack={() => handleNavigate('courses')}
+              onEnquirySaved={(ref) => showToast(`Learning Plan Enquiry saved (Ref: ${ref})`)}
+            />
+          </section>
         )}
 
         {activePage === 'login' && (

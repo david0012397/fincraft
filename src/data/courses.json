@@ -1,0 +1,3254 @@
+{
+  "catalogueTitle": "CRK1 Master Course Catalogue – Course Details",
+  "copy": {
+    "headline": "Your Qualification. Your Pace. Your Learning Journey.",
+    "subline": "Professional education, delivered through personalised one-to-one learning.",
+    "highlight": "You don't have to enrol for an entire course. Learn exactly what you need, even one chapter.",
+    "pricingDisclaimer": "Final hours and fee confirmed after syllabus review."
+  },
+  "learningFormats": [
+    {
+      "id": "complete-course-programme",
+      "number": 1,
+      "name": "Complete Course Programme",
+      "description": "Full preparation from fundamentals to advanced questions.",
+      "durationNote": "Customised multi-module schedule",
+      "syllabusVersion": "All Active Syllabuses",
+      "available": true
+    },
+    {
+      "id": "complete-subject-programme",
+      "number": 2,
+      "name": "Complete Subject Programme",
+      "description": "One full subject/paper with all chapters and practice.",
+      "durationNote": "Structured paper-level plan",
+      "syllabusVersion": "All Active Syllabuses",
+      "available": true
+    },
+    {
+      "id": "chapter-mastery",
+      "number": 3,
+      "name": "Chapter Mastery",
+      "description": "One or more chapters: explanation, illustrations, exam-style questions, revision.",
+      "durationNote": "One or more focused sessions",
+      "syllabusVersion": "All Active Syllabuses",
+      "available": true
+    },
+    {
+      "id": "concept-clarity-session",
+      "number": 4,
+      "name": "Concept Clarity Session",
+      "description": "Focused session on one doubt/concept/problem (30–60 min).",
+      "durationNote": "30–60 min",
+      "syllabusVersion": "All Active Syllabuses",
+      "available": true
+    },
+    {
+      "id": "question-practice-lab",
+      "number": 5,
+      "name": "Question Practice Lab",
+      "description": "MCQs, simulations, case studies, past papers (60–90 min).",
+      "durationNote": "60–90 min",
+      "syllabusVersion": "All Active Syllabuses",
+      "available": true
+    },
+    {
+      "id": "revision-exam-readiness",
+      "number": 6,
+      "name": "Revision & Exam Readiness",
+      "description": "Revision, important questions, weak-area analysis, mock tests.",
+      "durationNote": "Customised revision sprints",
+      "syllabusVersion": "All Active Syllabuses",
+      "available": true
+    }
+  ],
+  "qualifications": [
+    {
+      "id": "us-cma",
+      "slug": "us-cma",
+      "code": "US CMA",
+      "monogram": "CMA",
+      "accentColor": "#0B132B",
+      "name": "US CMA – Certified Management Accountant",
+      "tagline": "Institute of Management Accountants (IMA). Two exam parts. Six areas per part, weights specified by IMA.",
+      "description": "Institute of Management Accountants (IMA). Two exam parts. Six areas per part, weights specified by IMA.",
+      "syllabusVersion": "IMA US CMA Current",
+      "available": true,
+      "has2027Update": false,
+      "levelsSummaryLabel": "2 Exam Parts • 12 Areas",
+      "versions": [
+        {
+          "id": "us-cma-current",
+          "name": "IMA US CMA (Part 1 & Part 2)",
+          "description": "Two exam parts with six areas per part, weights specified by IMA.",
+          "syllabusVersion": "IMA Current",
+          "available": true,
+          "is2027Update": false,
+          "levels": [
+            {
+              "id": "us-cma-part-1",
+              "name": "Part 1 – Financial Planning, Performance and Analytics",
+              "description": "Six core areas covering financial reporting, planning, performance, cost management, controls, and analytics.",
+              "syllabusVersion": "IMA Current",
+              "available": true,
+              "groups": [
+                {
+                  "id": "us-cma-p1-areas",
+                  "name": "Part 1 Areas",
+                  "description": "All six areas tested in Part 1.",
+                  "syllabusVersion": "IMA Current",
+                  "available": true,
+                  "selectionRule": "compulsory",
+                  "subjects": [
+                    {
+                      "id": "us-cma-p1-s1",
+                      "code": "Part 1 • Area 1",
+                      "name": "External Financial Reporting Decisions",
+                      "description": "Financial statements, recognition, measurement, valuation, revenue recognition, consolidation, and reporting standards.",
+                      "syllabusVersion": "IMA Current",
+                      "available": true,
+                      "isCompulsory": true,
+                      "chapters": [
+                        {
+                          "id": "us-cma-p1-s1-c1",
+                          "name": "External Financial Reporting Decisions",
+                          "description": "Complete IMA Part 1 Area 1 coverage.",
+                          "syllabusVersion": "IMA Current",
+                          "available": true,
+                          "subtopics": [
+                            "financial statements and components",
+                            "recognition, measurement, valuation",
+                            "revenue recognition",
+                            "consolidation accounting",
+                            "financial reporting standards"
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "id": "us-cma-p1-s2",
+                      "code": "Part 1 • Area 2",
+                      "name": "Planning, Budgeting and Forecasting",
+                      "description": "Strategic planning, budgeting concepts, forecasting techniques, flexible budgets, and annual profit plans.",
+                      "syllabusVersion": "IMA Current",
+                      "available": true,
+                      "isCompulsory": true,
+                      "chapters": [
+                        {
+                          "id": "us-cma-p1-s2-c1",
+                          "name": "Planning, Budgeting and Forecasting",
+                          "description": "Complete IMA Part 1 Area 2 coverage.",
+                          "syllabusVersion": "IMA Current",
+                          "available": true,
+                          "subtopics": [
+                            "strategic planning",
+                            "budgeting concepts",
+                            "types of budgets",
+                            "forecasting techniques",
+                            "budget development",
+                            "flexible budgets",
+                            "annual profit plans",
+                            "top-down and bottom-up planning"
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "id": "us-cma-p1-s3",
+                      "code": "Part 1 • Area 3",
+                      "name": "Performance Management",
+                      "description": "Cost and revenue variances, standard costing, responsibility centres, KPIs, and balanced scorecard.",
+                      "syllabusVersion": "IMA Current",
+                      "available": true,
+                      "isCompulsory": true,
+                      "chapters": [
+                        {
+                          "id": "us-cma-p1-s3-c1",
+                          "name": "Performance Management",
+                          "description": "Complete IMA Part 1 Area 3 coverage.",
+                          "syllabusVersion": "IMA Current",
+                          "available": true,
+                          "subtopics": [
+                            "cost and revenue variances",
+                            "standard costing",
+                            "responsibility centres",
+                            "performance measurement",
+                            "KPIs",
+                            "balanced scorecard"
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "id": "us-cma-p1-s4",
+                      "code": "Part 1 • Area 4",
+                      "name": "Cost Management",
+                      "description": "Cost measurement, job and process costing, ABC, overhead allocation, inventory, supply chain, and process improvement.",
+                      "syllabusVersion": "IMA Current",
+                      "available": true,
+                      "isCompulsory": true,
+                      "chapters": [
+                        {
+                          "id": "us-cma-p1-s4-c1",
+                          "name": "Cost Management",
+                          "description": "Complete IMA Part 1 Area 4 coverage.",
+                          "syllabusVersion": "IMA Current",
+                          "available": true,
+                          "subtopics": [
+                            "cost measurement concepts",
+                            "costing systems",
+                            "job and process costing",
+                            "activity-based costing",
+                            "overhead allocation",
+                            "inventory management",
+                            "supply chain management",
+                            "business process improvement"
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "id": "us-cma-p1-s5",
+                      "code": "Part 1 • Area 5",
+                      "name": "Internal Controls",
+                      "description": "Control frameworks, risk assessment, control environment, monitoring, limitations, and internal audit.",
+                      "syllabusVersion": "IMA Current",
+                      "available": true,
+                      "isCompulsory": true,
+                      "chapters": [
+                        {
+                          "id": "us-cma-p1-s5-c1",
+                          "name": "Internal Controls",
+                          "description": "Complete IMA Part 1 Area 5 coverage.",
+                          "syllabusVersion": "IMA Current",
+                          "available": true,
+                          "subtopics": [
+                            "control frameworks",
+                            "risk assessment",
+                            "control environment",
+                            "control activities",
+                            "monitoring",
+                            "limitations",
+                            "internal audit"
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "id": "us-cma-p1-s6",
+                      "code": "Part 1 • Area 6",
+                      "name": "Technology and Analytics",
+                      "description": "Information systems, data governance, analytics, visualisation, AI, and cybersecurity.",
+                      "syllabusVersion": "IMA Current",
+                      "available": true,
+                      "isCompulsory": true,
+                      "chapters": [
+                        {
+                          "id": "us-cma-p1-s6-c1",
+                          "name": "Technology and Analytics",
+                          "description": "Complete IMA Part 1 Area 6 coverage.",
+                          "syllabusVersion": "IMA Current",
+                          "available": true,
+                          "subtopics": [
+                            "information systems",
+                            "data governance",
+                            "data management",
+                            "data analytics",
+                            "data visualisation",
+                            "AI and emerging technology",
+                            "cybersecurity and information security"
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "us-cma-part-2",
+              "name": "Part 2 – Strategic Financial Management",
+              "description": "Six areas covering financial statement analysis, corporate finance, decision analysis, ERM, capital investment, and ethics.",
+              "syllabusVersion": "IMA Current",
+              "available": true,
+              "groups": [
+                {
+                  "id": "us-cma-p2-areas",
+                  "name": "Part 2 Areas",
+                  "description": "All six areas tested in Part 2.",
+                  "syllabusVersion": "IMA Current",
+                  "available": true,
+                  "selectionRule": "compulsory",
+                  "subjects": [
+                    {
+                      "id": "us-cma-p2-s1",
+                      "code": "Part 2 • Area 1",
+                      "name": "Financial Statement Analysis",
+                      "description": "Financial ratios, profitability, liquidity, solvency, market valuation, common-size statements, and earnings quality.",
+                      "syllabusVersion": "IMA Current",
+                      "available": true,
+                      "isCompulsory": true,
+                      "chapters": [
+                        {
+                          "id": "us-cma-p2-s1-c1",
+                          "name": "Financial Statement Analysis",
+                          "description": "Complete IMA Part 2 Area 1 coverage.",
+                          "syllabusVersion": "IMA Current",
+                          "available": true,
+                          "subtopics": [
+                            "financial ratios",
+                            "profitability, liquidity, solvency analysis",
+                            "market valuation",
+                            "common-size statements",
+                            "trend analysis",
+                            "earnings quality"
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "id": "us-cma-p2-s2",
+                      "code": "Part 2 • Area 2",
+                      "name": "Corporate Finance",
+                      "description": "Financial markets, instruments, cost of capital, capital structure, working capital, dividend policy, and restructuring.",
+                      "syllabusVersion": "IMA Current",
+                      "available": true,
+                      "isCompulsory": true,
+                      "chapters": [
+                        {
+                          "id": "us-cma-p2-s2-c1",
+                          "name": "Corporate Finance",
+                          "description": "Complete IMA Part 2 Area 2 coverage.",
+                          "syllabusVersion": "IMA Current",
+                          "available": true,
+                          "subtopics": [
+                            "financial markets",
+                            "financial instruments",
+                            "cost of capital",
+                            "capital structure",
+                            "working capital management",
+                            "dividend policy",
+                            "corporate restructuring"
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "id": "us-cma-p2-s3",
+                      "code": "Part 2 • Area 3",
+                      "name": "Business Decision Analysis",
+                      "description": "Relevant costing, marginal and CVP analysis, break-even, pricing, make-or-buy, product mix, transfer pricing, and sensitivity.",
+                      "syllabusVersion": "IMA Current",
+                      "available": true,
+                      "isCompulsory": true,
+                      "chapters": [
+                        {
+                          "id": "us-cma-p2-s3-c1",
+                          "name": "Business Decision Analysis",
+                          "description": "Complete IMA Part 2 Area 3 coverage.",
+                          "syllabusVersion": "IMA Current",
+                          "available": true,
+                          "subtopics": [
+                            "relevant costing",
+                            "marginal analysis",
+                            "CVP analysis",
+                            "break-even analysis",
+                            "pricing decisions",
+                            "make-or-buy",
+                            "product mix",
+                            "transfer pricing",
+                            "sensitivity analysis"
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "id": "us-cma-p2-s4",
+                      "code": "Part 2 • Area 4",
+                      "name": "Enterprise Risk Management",
+                      "description": "Risk identification, assessment, measurement, response, enterprise risk frameworks, and business continuity.",
+                      "syllabusVersion": "IMA Current",
+                      "available": true,
+                      "isCompulsory": true,
+                      "chapters": [
+                        {
+                          "id": "us-cma-p2-s4-c1",
+                          "name": "Enterprise Risk Management",
+                          "description": "Complete IMA Part 2 Area 4 coverage.",
+                          "syllabusVersion": "IMA Current",
+                          "available": true,
+                          "subtopics": [
+                            "risk identification, assessment, measurement, response",
+                            "enterprise risk frameworks",
+                            "business continuity"
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "id": "us-cma-p2-s5",
+                      "code": "Part 2 • Area 5",
+                      "name": "Capital Investment Decisions",
+                      "description": "Capital budgeting, NPV, IRR, payback period, accounting rate of return, cash flow estimation, and risk analysis.",
+                      "syllabusVersion": "IMA Current",
+                      "available": true,
+                      "isCompulsory": true,
+                      "chapters": [
+                        {
+                          "id": "us-cma-p2-s5-c1",
+                          "name": "Capital Investment Decisions",
+                          "description": "Complete IMA Part 2 Area 5 coverage.",
+                          "syllabusVersion": "IMA Current",
+                          "available": true,
+                          "subtopics": [
+                            "capital budgeting",
+                            "NPV",
+                            "IRR",
+                            "payback period",
+                            "accounting rate of return",
+                            "cash flow estimation",
+                            "investment risk analysis"
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "id": "us-cma-p2-s6",
+                      "code": "Part 2 • Area 6",
+                      "name": "Professional Ethics",
+                      "description": "Ethical considerations, ethical decision-making, IMA Statement of Ethical Professional Practice, and organisational ethics.",
+                      "syllabusVersion": "IMA Current",
+                      "available": true,
+                      "isCompulsory": true,
+                      "chapters": [
+                        {
+                          "id": "us-cma-p2-s6-c1",
+                          "name": "Professional Ethics",
+                          "description": "Complete IMA Part 2 Area 6 coverage.",
+                          "syllabusVersion": "IMA Current",
+                          "available": true,
+                          "subtopics": [
+                            "ethical considerations",
+                            "ethical decision-making",
+                            "IMA Statement of Ethical Professional Practice",
+                            "professional conduct",
+                            "organisational ethics"
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "us-cpa",
+      "slug": "us-cpa",
+      "code": "US CPA",
+      "monogram": "CPA",
+      "accentColor": "#1E3A5F",
+      "name": "US CPA – Certified Public Accountant",
+      "tagline": "AICPA / NASBA Uniform CPA Examination. 3 Core sections + 1 Discipline (choose ONE). Reference: AICPA 2027 Blueprints.",
+      "description": "AICPA / NASBA Uniform CPA Examination. 3 Core sections + 1 Discipline (student chooses ONE; do not show all three as compulsory). No Foundation/Intermediate/Final levels. Reference: AICPA 2027 Blueprints (students appearing from January 2027); AICPA publishes Area, Group and Topic-level specifications, not a fixed textbook chapter list.",
+      "syllabusVersion": "AICPA 2027 Blueprints",
+      "available": true,
+      "has2027Update": true,
+      "levelsSummaryLabel": "Core (3) + Discipline (Choose 1 of 3)",
+      "versions": [
+        {
+          "id": "us-cpa-2027",
+          "name": "AICPA 2027 Blueprints",
+          "description": "Students appearing from January 2027; Area, Group and Topic-level specifications.",
+          "syllabusVersion": "AICPA 2027 Blueprints",
+          "available": true,
+          "is2027Update": true,
+          "levels": [
+            {
+              "id": "us-cpa-core",
+              "name": "Core Papers",
+              "description": "Three compulsory Core sections: FAR, AUD, and REG.",
+              "syllabusVersion": "AICPA 2027 Blueprints",
+              "available": true,
+              "groups": [
+                {
+                  "id": "us-cpa-core-group",
+                  "name": "Compulsory Core Sections",
+                  "description": "All three Core papers are compulsory.",
+                  "syllabusVersion": "AICPA 2027 Blueprints",
+                  "available": true,
+                  "selectionRule": "compulsory",
+                  "subjects": [
+                    {
+                      "id": "us-cpa-far",
+                      "code": "Paper 1 – FAR",
+                      "name": "FAR (Financial Accounting and Reporting)",
+                      "description": "US GAAP framework, financial statements, assets, liabilities, equity, leases, revenue, governmental & NFP accounting.",
+                      "syllabusVersion": "AICPA 2027 Blueprints",
+                      "available": true,
+                      "isCompulsory": true,
+                      "chapters": [
+                        {
+                          "id": "us-cpa-far-ch1",
+                          "name": "Conceptual Framework and Standard Setting",
+                          "description": "AICPA FAR Blueprint Area.",
+                          "syllabusVersion": "AICPA 2027 Blueprints",
+                          "available": true,
+                          "subtopics": ["US GAAP framework"]
+                        },
+                        {
+                          "id": "us-cpa-far-ch2",
+                          "name": "Financial Reporting",
+                          "description": "AICPA FAR Blueprint Area.",
+                          "syllabusVersion": "AICPA 2027 Blueprints",
+                          "available": true,
+                          "subtopics": ["financial statements", "consolidations"]
+                        },
+                        {
+                          "id": "us-cpa-far-ch3",
+                          "name": "Select Financial Statement Accounts",
+                          "description": "AICPA FAR Blueprint Area.",
+                          "syllabusVersion": "AICPA 2027 Blueprints",
+                          "available": true,
+                          "subtopics": ["cash and receivables", "inventory"]
+                        },
+                        {
+                          "id": "us-cpa-far-ch4",
+                          "name": "Assets",
+                          "description": "AICPA FAR Blueprint Area.",
+                          "syllabusVersion": "AICPA 2027 Blueprints",
+                          "available": true,
+                          "subtopics": ["PP&E", "intangible assets", "investments"]
+                        },
+                        {
+                          "id": "us-cpa-far-ch5",
+                          "name": "Liabilities",
+                          "description": "AICPA FAR Blueprint Area.",
+                          "syllabusVersion": "AICPA 2027 Blueprints",
+                          "available": true,
+                          "subtopics": ["bonds and debt", "income taxes", "pensions and post-retirement benefits"]
+                        },
+                        {
+                          "id": "us-cpa-far-ch6",
+                          "name": "Equity",
+                          "description": "AICPA FAR Blueprint Area.",
+                          "syllabusVersion": "AICPA 2027 Blueprints",
+                          "available": true,
+                          "subtopics": ["stockholders' equity"]
+                        },
+                        {
+                          "id": "us-cpa-far-ch7",
+                          "name": "Revenue Recognition",
+                          "description": "AICPA FAR Blueprint Area.",
+                          "syllabusVersion": "AICPA 2027 Blueprints",
+                          "available": true,
+                          "subtopics": ["revenue from contracts"]
+                        },
+                        {
+                          "id": "us-cpa-far-ch8",
+                          "name": "Leases",
+                          "description": "AICPA FAR Blueprint Area.",
+                          "syllabusVersion": "AICPA 2027 Blueprints",
+                          "available": true,
+                          "subtopics": ["leases"]
+                        },
+                        {
+                          "id": "us-cpa-far-ch9",
+                          "name": "Accounting Changes and Error Corrections",
+                          "description": "AICPA FAR Blueprint Area.",
+                          "syllabusVersion": "AICPA 2027 Blueprints",
+                          "available": true,
+                          "subtopics": ["accounting changes and error corrections"]
+                        },
+                        {
+                          "id": "us-cpa-far-ch10",
+                          "name": "Statement of Cash Flows",
+                          "description": "AICPA FAR Blueprint Area.",
+                          "syllabusVersion": "AICPA 2027 Blueprints",
+                          "available": true,
+                          "subtopics": ["statement of cash flows"]
+                        },
+                        {
+                          "id": "us-cpa-far-ch11",
+                          "name": "Governmental Accounting",
+                          "description": "AICPA FAR Blueprint Area.",
+                          "syllabusVersion": "AICPA 2027 Blueprints",
+                          "available": true,
+                          "subtopics": ["government-wide and fund financial statements"]
+                        },
+                        {
+                          "id": "us-cpa-far-ch12",
+                          "name": "Not-for-Profit Accounting",
+                          "description": "AICPA FAR Blueprint Area.",
+                          "syllabusVersion": "AICPA 2027 Blueprints",
+                          "available": true,
+                          "subtopics": ["not-for-profit reporting"]
+                        }
+                      ]
+                    },
+                    {
+                      "id": "us-cpa-aud",
+                      "code": "Paper 2 – AUD",
+                      "name": "AUD (Auditing and Attestation)",
+                      "description": "AICPA Code of Professional Conduct, audit planning, risk, internal controls, evidence, sampling, reporting, and attestation.",
+                      "syllabusVersion": "AICPA 2027 Blueprints",
+                      "available": true,
+                      "isCompulsory": true,
+                      "chapters": [
+                        {
+                          "id": "us-cpa-aud-ch1",
+                          "name": "Ethics and Professional Responsibilities",
+                          "description": "AICPA AUD Blueprint Area.",
+                          "syllabusVersion": "AICPA 2027 Blueprints",
+                          "available": true,
+                          "subtopics": ["AICPA Code of Professional Conduct", "independence"]
+                        },
+                        {
+                          "id": "us-cpa-aud-ch2",
+                          "name": "Engagement Acceptance and Continuance",
+                          "description": "AICPA AUD Blueprint Area.",
+                          "syllabusVersion": "AICPA 2027 Blueprints",
+                          "available": true,
+                          "subtopics": ["engagement letters"]
+                        },
+                        {
+                          "id": "us-cpa-aud-ch3",
+                          "name": "Audit Planning",
+                          "description": "AICPA AUD Blueprint Area.",
+                          "syllabusVersion": "AICPA 2027 Blueprints",
+                          "available": true,
+                          "subtopics": ["audit strategy", "materiality"]
+                        },
+                        {
+                          "id": "us-cpa-aud-ch4",
+                          "name": "Risk Assessment",
+                          "description": "AICPA AUD Blueprint Area.",
+                          "syllabusVersion": "AICPA 2027 Blueprints",
+                          "available": true,
+                          "subtopics": ["audit risk", "assertions", "fraud considerations"]
+                        },
+                        {
+                          "id": "us-cpa-aud-ch5",
+                          "name": "Internal Controls",
+                          "description": "AICPA AUD Blueprint Area.",
+                          "syllabusVersion": "AICPA 2027 Blueprints",
+                          "available": true,
+                          "subtopics": ["internal control testing"]
+                        },
+                        {
+                          "id": "us-cpa-aud-ch6",
+                          "name": "Audit Evidence",
+                          "description": "AICPA AUD Blueprint Area.",
+                          "syllabusVersion": "AICPA 2027 Blueprints",
+                          "available": true,
+                          "subtopics": ["analytical procedures", "confirmations", "subsequent events", "written representations"]
+                        },
+                        {
+                          "id": "us-cpa-aud-ch7",
+                          "name": "Audit Sampling",
+                          "description": "AICPA AUD Blueprint Area.",
+                          "syllabusVersion": "AICPA 2027 Blueprints",
+                          "available": true,
+                          "subtopics": ["audit sampling"]
+                        },
+                        {
+                          "id": "us-cpa-aud-ch8",
+                          "name": "Substantive Procedures",
+                          "description": "AICPA AUD Blueprint Area.",
+                          "syllabusVersion": "AICPA 2027 Blueprints",
+                          "available": true,
+                          "subtopics": ["substantive procedures"]
+                        },
+                        {
+                          "id": "us-cpa-aud-ch9",
+                          "name": "Tests of Controls",
+                          "description": "AICPA AUD Blueprint Area.",
+                          "syllabusVersion": "AICPA 2027 Blueprints",
+                          "available": true,
+                          "subtopics": ["tests of controls"]
+                        },
+                        {
+                          "id": "us-cpa-aud-ch10",
+                          "name": "Audit Documentation",
+                          "description": "AICPA AUD Blueprint Area.",
+                          "syllabusVersion": "AICPA 2027 Blueprints",
+                          "available": true,
+                          "subtopics": ["audit documentation"]
+                        },
+                        {
+                          "id": "us-cpa-aud-ch11",
+                          "name": "Audit Reporting",
+                          "description": "AICPA AUD Blueprint Area.",
+                          "syllabusVersion": "AICPA 2027 Blueprints",
+                          "available": true,
+                          "subtopics": ["audit opinions"]
+                        },
+                        {
+                          "id": "us-cpa-aud-ch12",
+                          "name": "Attestation Engagements",
+                          "description": "AICPA AUD Blueprint Area.",
+                          "syllabusVersion": "AICPA 2027 Blueprints",
+                          "available": true,
+                          "subtopics": ["SOC engagements", "examination and agreed-upon procedures"]
+                        },
+                        {
+                          "id": "us-cpa-aud-ch13",
+                          "name": "Review and Compilation Engagements",
+                          "description": "AICPA AUD Blueprint Area.",
+                          "syllabusVersion": "AICPA 2027 Blueprints",
+                          "available": true,
+                          "subtopics": ["review and compilation engagements"]
+                        },
+                        {
+                          "id": "us-cpa-aud-ch14",
+                          "name": "Other Engagements",
+                          "description": "AICPA AUD Blueprint Area.",
+                          "syllabusVersion": "AICPA 2027 Blueprints",
+                          "available": true,
+                          "subtopics": ["other engagements"]
+                        }
+                      ]
+                    },
+                    {
+                      "id": "us-cpa-reg",
+                      "code": "Paper 3 – REG",
+                      "name": "REG (Regulation)",
+                      "description": "Federal tax procedures, individual and entity taxation, property transactions, and business law.",
+                      "syllabusVersion": "AICPA 2027 Blueprints",
+                      "available": true,
+                      "isCompulsory": true,
+                      "chapters": [
+                        {
+                          "id": "us-cpa-reg-ch1",
+                          "name": "Ethics and Professional Responsibilities",
+                          "description": "AICPA REG Blueprint Area.",
+                          "syllabusVersion": "AICPA 2027 Blueprints",
+                          "available": true,
+                          "subtopics": ["tax administration", "taxpayer rights"]
+                        },
+                        {
+                          "id": "us-cpa-reg-ch2",
+                          "name": "Federal Tax Procedures",
+                          "description": "AICPA REG Blueprint Area.",
+                          "syllabusVersion": "AICPA 2027 Blueprints",
+                          "available": true,
+                          "subtopics": ["filing requirements"]
+                        },
+                        {
+                          "id": "us-cpa-reg-ch3",
+                          "name": "Individual Taxation",
+                          "description": "AICPA REG Blueprint Area.",
+                          "syllabusVersion": "AICPA 2027 Blueprints",
+                          "available": true,
+                          "subtopics": ["adjusted gross income"]
+                        },
+                        {
+                          "id": "us-cpa-reg-ch4",
+                          "name": "Gross Income",
+                          "description": "AICPA REG Blueprint Area.",
+                          "syllabusVersion": "AICPA 2027 Blueprints",
+                          "available": true,
+                          "subtopics": ["gross income inclusions/exclusions"]
+                        },
+                        {
+                          "id": "us-cpa-reg-ch5",
+                          "name": "Adjustments and Deductions",
+                          "description": "AICPA REG Blueprint Area.",
+                          "syllabusVersion": "AICPA 2027 Blueprints",
+                          "available": true,
+                          "subtopics": ["itemised deductions", "standard deduction"]
+                        },
+                        {
+                          "id": "us-cpa-reg-ch6",
+                          "name": "Tax Credits",
+                          "description": "AICPA REG Blueprint Area.",
+                          "syllabusVersion": "AICPA 2027 Blueprints",
+                          "available": true,
+                          "subtopics": ["tax credits"]
+                        },
+                        {
+                          "id": "us-cpa-reg-ch7",
+                          "name": "Property Transactions",
+                          "description": "AICPA REG Blueprint Area.",
+                          "syllabusVersion": "AICPA 2027 Blueprints",
+                          "available": true,
+                          "subtopics": ["capital gains and losses", "basis calculations", "depreciation"]
+                        },
+                        {
+                          "id": "us-cpa-reg-ch8",
+                          "name": "Business Entities",
+                          "description": "AICPA REG Blueprint Area.",
+                          "syllabusVersion": "AICPA 2027 Blueprints",
+                          "available": true,
+                          "subtopics": ["gift and estate tax concepts"]
+                        },
+                        {
+                          "id": "us-cpa-reg-ch9",
+                          "name": "Partnerships",
+                          "description": "AICPA REG Blueprint Area.",
+                          "syllabusVersion": "AICPA 2027 Blueprints",
+                          "available": true,
+                          "subtopics": ["partnership taxation"]
+                        },
+                        {
+                          "id": "us-cpa-reg-ch10",
+                          "name": "S Corporations",
+                          "description": "AICPA REG Blueprint Area.",
+                          "syllabusVersion": "AICPA 2027 Blueprints",
+                          "available": true,
+                          "subtopics": ["S corporation taxation"]
+                        },
+                        {
+                          "id": "us-cpa-reg-ch11",
+                          "name": "C Corporations",
+                          "description": "AICPA REG Blueprint Area.",
+                          "syllabusVersion": "AICPA 2027 Blueprints",
+                          "available": true,
+                          "subtopics": ["corporate taxation"]
+                        },
+                        {
+                          "id": "us-cpa-reg-ch12",
+                          "name": "Business Law",
+                          "description": "AICPA REG Blueprint Area.",
+                          "syllabusVersion": "AICPA 2027 Blueprints",
+                          "available": true,
+                          "subtopics": ["agency law", "contracts", "debtor-creditor relationships", "federal securities regulation basics"]
+                        },
+                        {
+                          "id": "us-cpa-reg-ch13",
+                          "name": "Federal Tax Compliance",
+                          "description": "AICPA REG Blueprint Area.",
+                          "syllabusVersion": "AICPA 2027 Blueprints",
+                          "available": true,
+                          "subtopics": ["federal tax compliance"]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "us-cpa-discipline",
+              "name": "Discipline Papers (choose ONE)",
+              "description": "Student chooses ONE Discipline section (BAR, ISC, or TCP); never treat all three as compulsory.",
+              "syllabusVersion": "AICPA 2027 Blueprints",
+              "available": true,
+              "groups": [
+                {
+                  "id": "us-cpa-disc-group",
+                  "name": "Discipline Selection",
+                  "description": "Choose ONE Discipline section.",
+                  "syllabusVersion": "AICPA 2027 Blueprints",
+                  "available": true,
+                  "selectionRule": "choose-one",
+                  "selectionBadge": "Choose ONE",
+                  "minSelect": 1,
+                  "maxSelect": 1,
+                  "subjects": [
+                    {
+                      "id": "us-cpa-bar",
+                      "code": "Paper 4A – BAR",
+                      "name": "BAR (Business Analysis and Reporting)",
+                      "description": "Business analysis, technical accounting, consolidations, derivatives, FX, governmental & NFP reporting, and data analytics.",
+                      "syllabusVersion": "AICPA 2027 Blueprints",
+                      "available": true,
+                      "isCompulsory": false,
+                      "chapters": [
+                        {
+                          "id": "us-cpa-bar-ch1",
+                          "name": "BAR Core Topics",
+                          "description": "Complete BAR Discipline coverage.",
+                          "syllabusVersion": "AICPA 2027 Blueprints",
+                          "available": true,
+                          "subtopics": [
+                            "business analysis",
+                            "financial statement analysis",
+                            "financial risk management",
+                            "technical accounting",
+                            "business combinations",
+                            "consolidations",
+                            "derivatives and hedging",
+                            "foreign currency transactions",
+                            "governmental accounting and reporting",
+                            "not-for-profit reporting",
+                            "financial performance analysis",
+                            "data analytics and reporting"
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "id": "us-cpa-isc",
+                      "code": "Paper 4B – ISC",
+                      "name": "ISC (Information Systems and Controls)",
+                      "description": "IT governance, infrastructure, cybersecurity, data management, access controls, continuity, SOC, and IT audit.",
+                      "syllabusVersion": "AICPA 2027 Blueprints",
+                      "available": true,
+                      "isCompulsory": false,
+                      "chapters": [
+                        {
+                          "id": "us-cpa-isc-ch1",
+                          "name": "ISC Core Topics",
+                          "description": "Complete ISC Discipline coverage.",
+                          "syllabusVersion": "AICPA 2027 Blueprints",
+                          "available": true,
+                          "subtopics": [
+                            "information systems",
+                            "IT governance",
+                            "IT infrastructure",
+                            "systems development",
+                            "cybersecurity",
+                            "data management",
+                            "information security",
+                            "access controls",
+                            "network security",
+                            "business continuity",
+                            "disaster recovery",
+                            "SOC engagements",
+                            "IT audit and controls"
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "id": "us-cpa-tcp",
+                      "code": "Paper 4C – TCP",
+                      "name": "TCP (Tax Compliance and Planning)",
+                      "description": "Advanced individual & entity tax planning, partnerships, corporations, S corps, basis, incentives, and multijurisdictional tax.",
+                      "syllabusVersion": "AICPA 2027 Blueprints",
+                      "available": true,
+                      "isCompulsory": false,
+                      "chapters": [
+                        {
+                          "id": "us-cpa-tcp-ch1",
+                          "name": "TCP Core Topics",
+                          "description": "Complete TCP Discipline coverage.",
+                          "syllabusVersion": "AICPA 2027 Blueprints",
+                          "available": true,
+                          "subtopics": [
+                            "advanced individual taxation",
+                            "individual tax planning",
+                            "business entity taxation",
+                            "partnership tax compliance",
+                            "corporate tax compliance",
+                            "S corporation taxation",
+                            "property transactions",
+                            "tax basis and distributions",
+                            "tax credits and incentives",
+                            "multijurisdictional tax considerations",
+                            "tax planning strategies"
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cpa-australia",
+      "slug": "cpa-australia",
+      "code": "CPA Australia",
+      "monogram": "CPA-AU",
+      "accentColor": "#0F4C5C",
+      "name": "CPA Australia",
+      "tagline": "CPA Program: 4 compulsory + 2 electives. Prerequisite Foundation competencies depend on CPA Australia's assessment.",
+      "description": "CPA Program: 4 compulsory + 2 electives. Students may need prerequisite knowledge requirements depending on CPA Australia's assessment of prior qualifications (not a compulsory level for every candidate).",
+      "syllabusVersion": "CPA Australia Program",
+      "available": true,
+      "has2027Update": false,
+      "levelsSummaryLabel": "Foundation (if req.) • 4 Compulsory • 2 Electives",
+      "versions": [
+        {
+          "id": "cpa-au-current",
+          "name": "CPA Australia Program",
+          "description": "Foundation competencies (where required), 4 compulsory subjects, and 2 electives.",
+          "syllabusVersion": "CPA Australia Current",
+          "available": true,
+          "is2027Update": false,
+          "levels": [
+            {
+              "id": "cpa-au-l1",
+              "name": "Level 1 – Foundation Competencies (where required)",
+              "description": "Actual subjects required depend on CPA Australia's assessment of prior qualifications.",
+              "syllabusVersion": "CPA Australia Current",
+              "available": true,
+              "groups": [
+                {
+                  "id": "cpa-au-l1-grp",
+                  "name": "Foundation Competency Areas",
+                  "description": "Prerequisite knowledge areas (only if required by assessment).",
+                  "syllabusVersion": "CPA Australia Current",
+                  "available": true,
+                  "selectionRule": "optional-any",
+                  "selectionBadge": "Where Required",
+                  "subjects": [
+                    {
+                      "id": "cpa-au-f1",
+                      "name": "Accounting Systems and Processes",
+                      "description": "Foundation competency subject.",
+                      "syllabusVersion": "CPA Australia Current",
+                      "available": true,
+                      "chapters": [{ "id": "cpa-au-f1-c1", "name": "Accounting Systems and Processes", "description": "Core syllabus.", "syllabusVersion": "CPA Australia Current", "available": true, "subtopics": ["Accounting Systems and Processes"] }]
+                    },
+                    {
+                      "id": "cpa-au-f2",
+                      "name": "Financial Accounting",
+                      "description": "Foundation competency subject.",
+                      "syllabusVersion": "CPA Australia Current",
+                      "available": true,
+                      "chapters": [{ "id": "cpa-au-f2-c1", "name": "Financial Accounting", "description": "Core syllabus.", "syllabusVersion": "CPA Australia Current", "available": true, "subtopics": ["Financial Accounting"] }]
+                    },
+                    {
+                      "id": "cpa-au-f3",
+                      "name": "Management Accounting",
+                      "description": "Foundation competency subject.",
+                      "syllabusVersion": "CPA Australia Current",
+                      "available": true,
+                      "chapters": [{ "id": "cpa-au-f3-c1", "name": "Management Accounting", "description": "Core syllabus.", "syllabusVersion": "CPA Australia Current", "available": true, "subtopics": ["Management Accounting"] }]
+                    },
+                    {
+                      "id": "cpa-au-f4",
+                      "name": "Finance",
+                      "description": "Foundation competency subject.",
+                      "syllabusVersion": "CPA Australia Current",
+                      "available": true,
+                      "chapters": [{ "id": "cpa-au-f4-c1", "name": "Finance", "description": "Core syllabus.", "syllabusVersion": "CPA Australia Current", "available": true, "subtopics": ["Finance"] }]
+                    },
+                    {
+                      "id": "cpa-au-f5",
+                      "name": "Business Law",
+                      "description": "Foundation competency subject.",
+                      "syllabusVersion": "CPA Australia Current",
+                      "available": true,
+                      "chapters": [{ "id": "cpa-au-f5-c1", "name": "Business Law", "description": "Core syllabus.", "syllabusVersion": "CPA Australia Current", "available": true, "subtopics": ["Business Law"] }]
+                    },
+                    {
+                      "id": "cpa-au-f6",
+                      "name": "Economics",
+                      "description": "Foundation competency subject.",
+                      "syllabusVersion": "CPA Australia Current",
+                      "available": true,
+                      "chapters": [{ "id": "cpa-au-f6-c1", "name": "Economics", "description": "Core syllabus.", "syllabusVersion": "CPA Australia Current", "available": true, "subtopics": ["Economics"] }]
+                    },
+                    {
+                      "id": "cpa-au-f7",
+                      "name": "Quantitative Methods",
+                      "description": "Foundation competency subject.",
+                      "syllabusVersion": "CPA Australia Current",
+                      "available": true,
+                      "chapters": [{ "id": "cpa-au-f7-c1", "name": "Quantitative Methods", "description": "Core syllabus.", "syllabusVersion": "CPA Australia Current", "available": true, "subtopics": ["Quantitative Methods"] }]
+                    },
+                    {
+                      "id": "cpa-au-f8",
+                      "name": "Information Technology",
+                      "description": "Foundation competency subject.",
+                      "syllabusVersion": "CPA Australia Current",
+                      "available": true,
+                      "chapters": [{ "id": "cpa-au-f8-c1", "name": "Information Technology", "description": "Core syllabus.", "syllabusVersion": "CPA Australia Current", "available": true, "subtopics": ["Information Technology"] }]
+                    },
+                    {
+                      "id": "cpa-au-f9",
+                      "name": "Taxation",
+                      "description": "Foundation competency subject.",
+                      "syllabusVersion": "CPA Australia Current",
+                      "available": true,
+                      "chapters": [{ "id": "cpa-au-f9-c1", "name": "Taxation", "description": "Core syllabus.", "syllabusVersion": "CPA Australia Current", "available": true, "subtopics": ["Taxation"] }]
+                    },
+                    {
+                      "id": "cpa-au-f10",
+                      "name": "Auditing",
+                      "description": "Foundation competency subject.",
+                      "syllabusVersion": "CPA Australia Current",
+                      "available": true,
+                      "chapters": [{ "id": "cpa-au-f10-c1", "name": "Auditing", "description": "Core syllabus.", "syllabusVersion": "CPA Australia Current", "available": true, "subtopics": ["Auditing"] }]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "cpa-au-l2",
+              "name": "Level 2 – Compulsory Subjects",
+              "description": "Four compulsory CPA Program subjects.",
+              "syllabusVersion": "CPA Australia Current",
+              "available": true,
+              "groups": [
+                {
+                  "id": "cpa-au-l2-grp",
+                  "name": "Compulsory Subjects (4)",
+                  "description": "All four subjects are compulsory in the CPA Program.",
+                  "syllabusVersion": "CPA Australia Current",
+                  "available": true,
+                  "selectionRule": "compulsory",
+                  "subjects": [
+                    {
+                      "id": "cpa-au-eg",
+                      "code": "Compulsory 1",
+                      "name": "Ethics and Governance",
+                      "description": "Ethics, professional values, corporate governance, board structures, directors' duties, and accountability.",
+                      "syllabusVersion": "CPA Australia Current",
+                      "available": true,
+                      "isCompulsory": true,
+                      "chapters": [
+                        {
+                          "id": "cpa-au-eg-c1",
+                          "name": "Ethics and Governance",
+                          "description": "Complete subject topics.",
+                          "syllabusVersion": "CPA Australia Current",
+                          "available": true,
+                          "subtopics": [
+                            "ethics and business",
+                            "professional values",
+                            "ethical decision-making",
+                            "corporate governance",
+                            "governance frameworks",
+                            "board structures",
+                            "directors' duties",
+                            "risk management",
+                            "corporate accountability",
+                            "regulatory frameworks"
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "id": "cpa-au-fr",
+                      "code": "Compulsory 2",
+                      "name": "Financial Reporting",
+                      "description": "Reporting framework, standards, revenue, PPE, intangibles, leases, financial instruments, taxes, and consolidations.",
+                      "syllabusVersion": "CPA Australia Current",
+                      "available": true,
+                      "isCompulsory": true,
+                      "chapters": [
+                        {
+                          "id": "cpa-au-fr-c1",
+                          "name": "Financial Reporting",
+                          "description": "Complete subject topics.",
+                          "syllabusVersion": "CPA Australia Current",
+                          "available": true,
+                          "subtopics": [
+                            "reporting framework",
+                            "accounting standards",
+                            "conceptual framework",
+                            "recognition and measurement",
+                            "revenue",
+                            "PPE",
+                            "intangible assets",
+                            "leases",
+                            "financial instruments",
+                            "provisions and contingencies",
+                            "employee benefits",
+                            "income taxes",
+                            "group accounting",
+                            "consolidated financial statements",
+                            "financial statement analysis"
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "id": "cpa-au-sma",
+                      "code": "Compulsory 3",
+                      "name": "Strategic Management Accounting",
+                      "description": "Cost management, ABC, budgeting, variance analysis, pricing, transfer pricing, balanced scorecard, and strategic planning.",
+                      "syllabusVersion": "CPA Australia Current",
+                      "available": true,
+                      "isCompulsory": true,
+                      "chapters": [
+                        {
+                          "id": "cpa-au-sma-c1",
+                          "name": "Strategic Management Accounting",
+                          "description": "Complete subject topics.",
+                          "syllabusVersion": "CPA Australia Current",
+                          "available": true,
+                          "subtopics": [
+                            "management accounting fundamentals",
+                            "cost management",
+                            "ABC",
+                            "budgeting",
+                            "forecasting",
+                            "performance measurement",
+                            "variance analysis",
+                            "strategic cost management",
+                            "decision-making",
+                            "pricing",
+                            "transfer pricing",
+                            "risk and uncertainty",
+                            "balanced scorecard",
+                            "strategic planning"
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "id": "cpa-au-gsl",
+                      "code": "Compulsory 4",
+                      "name": "Global Strategy and Leadership",
+                      "description": "Global business environment, competitive strategy, leadership, change management, governance, and strategy implementation.",
+                      "syllabusVersion": "CPA Australia Current",
+                      "available": true,
+                      "isCompulsory": true,
+                      "chapters": [
+                        {
+                          "id": "cpa-au-gsl-c1",
+                          "name": "Global Strategy and Leadership",
+                          "description": "Complete subject topics.",
+                          "syllabusVersion": "CPA Australia Current",
+                          "available": true,
+                          "subtopics": [
+                            "strategic management",
+                            "global business environment",
+                            "external and internal environment analysis",
+                            "competitive strategy",
+                            "corporate strategy",
+                            "international business",
+                            "strategic leadership",
+                            "organisational culture",
+                            "change management",
+                            "corporate governance",
+                            "business ethics",
+                            "strategy implementation",
+                            "performance evaluation"
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "cpa-au-l3",
+              "name": "Level 3 – Electives (choose two)",
+              "description": "Choose two, subject to recognised prior studies and compulsory audit/tax requirements. Regional tax electives are also available for certain members.",
+              "syllabusVersion": "CPA Australia Current",
+              "available": true,
+              "groups": [
+                {
+                  "id": "cpa-au-l3-grp",
+                  "name": "Electives",
+                  "description": "Choose two electives (regional tax electives also available for certain members).",
+                  "syllabusVersion": "CPA Australia Current",
+                  "available": true,
+                  "selectionRule": "choose-two",
+                  "selectionBadge": "Choose TWO",
+                  "minSelect": 2,
+                  "maxSelect": 2,
+                  "subjects": [
+                    {
+                      "id": "cpa-au-aaa",
+                      "name": "Advanced Audit and Assurance",
+                      "description": "Audit planning, risk, evidence, internal control, audit reporting, assurance engagements.",
+                      "syllabusVersion": "CPA Australia Current",
+                      "available": true,
+                      "chapters": [{ "id": "cpa-au-aaa-c1", "name": "Major Topic Areas", "description": "Elective syllabus.", "syllabusVersion": "CPA Australia Current", "available": true, "subtopics": ["Audit planning", "risk", "evidence", "internal control", "audit reporting", "assurance engagements"] }]
+                    },
+                    {
+                      "id": "cpa-au-cbi",
+                      "name": "Contemporary Business Issues",
+                      "description": "Global business trends, emerging technologies, sustainability, business transformation, contemporary professional challenges.",
+                      "syllabusVersion": "CPA Australia Current",
+                      "available": true,
+                      "chapters": [{ "id": "cpa-au-cbi-c1", "name": "Major Topic Areas", "description": "Elective syllabus.", "syllabusVersion": "CPA Australia Current", "available": true, "subtopics": ["Global business trends", "emerging technologies", "sustainability", "business transformation", "contemporary professional challenges"] }]
+                    },
+                    {
+                      "id": "cpa-au-frm",
+                      "name": "Financial Risk Management",
+                      "description": "Market, credit, operational, liquidity risk; derivatives; hedging.",
+                      "syllabusVersion": "CPA Australia Current",
+                      "available": true,
+                      "chapters": [{ "id": "cpa-au-frm-c1", "name": "Major Topic Areas", "description": "Elective syllabus.", "syllabusVersion": "CPA Australia Current", "available": true, "subtopics": ["Market, credit, operational, liquidity risk", "derivatives", "hedging"] }]
+                    },
+                    {
+                      "id": "cpa-au-df",
+                      "name": "Digital Finance",
+                      "description": "Digital transformation, fintech, data, automation, digital financial services.",
+                      "syllabusVersion": "CPA Australia Current",
+                      "available": true,
+                      "chapters": [{ "id": "cpa-au-df-c1", "name": "Major Topic Areas", "description": "Elective syllabus.", "syllabusVersion": "CPA Australia Current", "available": true, "subtopics": ["Digital transformation", "fintech", "data", "automation", "digital financial services"] }]
+                    },
+                    {
+                      "id": "cpa-au-tax",
+                      "name": "Australia Taxation",
+                      "description": "Income tax, assessable income, deductions, capital gains, tax compliance, GST.",
+                      "syllabusVersion": "CPA Australia Current",
+                      "available": true,
+                      "chapters": [{ "id": "cpa-au-tax-c1", "name": "Major Topic Areas", "description": "Elective syllabus.", "syllabusVersion": "CPA Australia Current", "available": true, "subtopics": ["Income tax", "assessable income", "deductions", "capital gains", "tax compliance", "GST"] }]
+                    },
+                    {
+                      "id": "cpa-au-tax-adv",
+                      "name": "Australia Taxation – Advanced",
+                      "description": "Advanced tax issues, corporate tax, complex transactions, tax planning.",
+                      "syllabusVersion": "CPA Australia Current",
+                      "available": true,
+                      "chapters": [{ "id": "cpa-au-tax-adv-c1", "name": "Major Topic Areas", "description": "Elective syllabus.", "syllabusVersion": "CPA Australia Current", "available": true, "subtopics": ["Advanced tax issues", "corporate tax", "complex transactions", "tax planning"] }]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "india-ca",
+      "slug": "india-ca",
+      "code": "India CA",
+      "monogram": "CA",
+      "accentColor": "#8C5E14",
+      "name": "India CA – Chartered Accountancy",
+      "tagline": "ICAI – New Scheme of Education and Training. Foundation + Intermediate + Final (+ SPOM). Updated Foundation Accounting material from May 2027.",
+      "description": "ICAI – New Scheme of Education and Training (use the new scheme, not the old syllabus). Foundation + Intermediate + Final (+ SPOM). Support syllabus versions by exam attempt; ICAI has published updated Foundation Accounting material applicable from May 2027. Income-tax and GST need annual amendment updates.",
+      "syllabusVersion": "ICAI New Scheme (incl. May 2027 updates)",
+      "available": true,
+      "has2027Update": true,
+      "levelsSummaryLabel": "Foundation • Intermediate • Final • SPOM",
+      "versions": [
+        {
+          "id": "india-ca-new-scheme",
+          "name": "ICAI New Scheme (May 2027 Foundation update & annual Tax/GST)",
+          "description": "New Scheme of Education and Training; supports attempt-wise updates including May 2027 Foundation Accounting and annual Income-tax & GST amendments.",
+          "syllabusVersion": "ICAI New Scheme 2026–2027",
+          "available": true,
+          "is2027Update": true,
+          "levels": [
+            {
+              "id": "india-ca-foundation",
+              "name": "Level 1 – CA Foundation",
+              "description": "Four papers under ICAI New Scheme (updated Foundation Accounting material applicable from May 2027).",
+              "syllabusVersion": "ICAI New Scheme",
+              "available": true,
+              "groups": [
+                {
+                  "id": "india-ca-fdn-grp",
+                  "name": "CA Foundation Papers",
+                  "description": "All four Foundation papers.",
+                  "syllabusVersion": "ICAI New Scheme",
+                  "available": true,
+                  "selectionRule": "compulsory",
+                  "subjects": [
+                    {
+                      "id": "india-ca-fdn-p1",
+                      "code": "Paper 1",
+                      "name": "Accounting",
+                      "description": "Note: ICAI has published updated Foundation Accounting material applicable from May 2027.",
+                      "syllabusVersion": "ICAI New Scheme (May 2027 update)",
+                      "available": true,
+                      "chapters": [
+                        {
+                          "id": "india-ca-fdn-p1-all",
+                          "name": "CA Foundation Accounting Chapters",
+                          "description": "All Foundation Paper 1 chapters.",
+                          "syllabusVersion": "ICAI New Scheme",
+                          "available": true,
+                          "subtopics": [
+                            "Theoretical Framework",
+                            "Accounting Process",
+                            "Bank Reconciliation Statement",
+                            "Inventories",
+                            "Depreciation and Amortisation",
+                            "Bills of Exchange and Promissory Notes",
+                            "Final Accounts of Sole Proprietors",
+                            "Financial Statements of Not-for-Profit Organisations",
+                            "Accounts from Incomplete Records",
+                            "Partnership and LLP Accounts",
+                            "Company Accounts"
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "id": "india-ca-fdn-p2",
+                      "code": "Paper 2",
+                      "name": "Business Laws",
+                      "description": "Indian legal framework and mercantile statutes.",
+                      "syllabusVersion": "ICAI New Scheme",
+                      "available": true,
+                      "chapters": [
+                        {
+                          "id": "india-ca-fdn-p2-all",
+                          "name": "Business Laws Chapters",
+                          "description": "All Foundation Paper 2 chapters.",
+                          "syllabusVersion": "ICAI New Scheme",
+                          "available": true,
+                          "subtopics": [
+                            "Indian Regulatory Framework",
+                            "Indian Contract Act, 1872",
+                            "Sale of Goods Act, 1930",
+                            "Indian Partnership Act, 1932",
+                            "LLP Act, 2008",
+                            "Companies Act, 2013",
+                            "Negotiable Instruments Act, 1881"
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "id": "india-ca-fdn-p3",
+                      "code": "Paper 3",
+                      "name": "Quantitative Aptitude",
+                      "description": "Section A Business Mathematics, Section B Logical Reasoning, and Section C Statistics.",
+                      "syllabusVersion": "ICAI New Scheme",
+                      "available": true,
+                          "chapters": [
+                        {
+                          "id": "india-ca-fdn-p3-sa",
+                          "name": "Section A Business Mathematics",
+                          "description": "Quantitative Aptitude Section A.",
+                          "syllabusVersion": "ICAI New Scheme",
+                          "available": true,
+                          "subtopics": [
+                            "Ratio and Proportion, Indices and Logarithms",
+                            "Equations",
+                            "Linear Inequalities",
+                            "Mathematics of Finance",
+                            "Permutations and Combinations",
+                            "Sequence and Series",
+                            "Sets, Relations and Functions",
+                            "Basic Differential and Integral Calculus"
+                          ]
+                        },
+                        {
+                          "id": "india-ca-fdn-p3-sb",
+                          "name": "Section B Logical Reasoning",
+                          "description": "Quantitative Aptitude Section B.",
+                          "syllabusVersion": "ICAI New Scheme",
+                          "available": true,
+                          "subtopics": [
+                            "Number Series",
+                            "Coding and Decoding",
+                            "Odd Man Out",
+                            "Direction Tests",
+                            "Seating Arrangements",
+                            "Blood Relations",
+                            "Syllogism and Logical Reasoning"
+                          ]
+                        },
+                        {
+                          "id": "india-ca-fdn-p3-sc",
+                          "name": "Section C Statistics",
+                          "description": "Quantitative Aptitude Section C.",
+                          "syllabusVersion": "ICAI New Scheme",
+                          "available": true,
+                          "subtopics": [
+                            "Statistical Representation of Data",
+                            "Central Tendency and Dispersion",
+                            "Probability",
+                            "Theoretical Distributions",
+                            "Correlation and Regression",
+                            "Index Numbers",
+                            "Time Series Analysis"
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "id": "india-ca-fdn-p4",
+                      "code": "Paper 4",
+                      "name": "Business Economics",
+                      "description": "Microeconomics, macroeconomics, public finance, money market, trade, and Indian economy.",
+                      "syllabusVersion": "ICAI New Scheme",
+                      "available": true,
+                      "chapters": [
+                        {
+                          "id": "india-ca-fdn-p4-all",
+                          "name": "Business Economics Chapters",
+                          "description": "All Foundation Paper 4 chapters.",
+                          "syllabusVersion": "ICAI New Scheme",
+                          "available": true,
+                          "subtopics": [
+                            "Nature and Scope of Business Economics",
+                            "Demand and Supply",
+                            "Production and Cost",
+                            "Price Determination in Different Markets",
+                            "Business Cycles",
+                            "National Income",
+                            "Public Finance",
+                            "Money Market",
+                            "International Trade",
+                            "Indian Economy"
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "india-ca-intermediate",
+              "name": "Level 2 – CA Intermediate (two groups, six papers)",
+              "description": "Group I (Papers 1–3) and Group II (Papers 4–6).",
+              "syllabusVersion": "ICAI New Scheme",
+              "available": true,
+              "groups": [
+                {
+                  "id": "india-ca-inter-g1",
+                  "name": "Group I",
+                  "description": "Papers 1, 2, and 3.",
+                  "syllabusVersion": "ICAI New Scheme",
+                  "available": true,
+                  "selectionRule": "compulsory",
+                  "subjects": [
+                    {
+                      "id": "india-ca-inter-p1",
+                      "code": "Paper 1",
+                      "name": "Advanced Accounting",
+                      "description": "Accounting Standards, financial statements, consolidations, and branch accounting.",
+                      "syllabusVersion": "ICAI New Scheme",
+                      "available": true,
+                      "chapters": [
+                        {
+                          "id": "india-ca-inter-p1-all",
+                          "name": "Advanced Accounting Chapters",
+                          "description": "All Paper 1 chapters.",
+                          "syllabusVersion": "ICAI New Scheme",
+                          "available": true,
+                          "subtopics": [
+                            "Introduction to Accounting Standards",
+                            "Framework for Financial Statements",
+                            "Accounting Policies",
+                            "Inventories",
+                            "Cash Flow Statements",
+                            "PPE",
+                            "Revenue Recognition",
+                            "Foreign Exchange Transactions",
+                            "Accounting for Investments",
+                            "Amalgamations",
+                            "Employee Benefits",
+                            "Borrowing Costs",
+                            "Segment Reporting",
+                            "Related Party Disclosures",
+                            "Leases",
+                            "EPS",
+                            "Consolidated Financial Statements",
+                            "Taxes on Income",
+                            "Investment in Associates",
+                            "Provisions and Contingencies",
+                            "Company Accounts",
+                            "Accounting for Branches"
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "id": "india-ca-inter-p2",
+                      "code": "Paper 2",
+                      "name": "Corporate and Other Laws",
+                      "description": "Part A Company Law and LLP Law; Part B Other Laws.",
+                      "syllabusVersion": "ICAI New Scheme",
+                      "available": true,
+                      "chapters": [
+                        {
+                          "id": "india-ca-inter-p2-pa",
+                          "name": "Part A Company Law and LLP Law",
+                          "description": "Corporate and LLP Law topics.",
+                          "syllabusVersion": "ICAI New Scheme",
+                          "available": true,
+                          "subtopics": [
+                            "Preliminary",
+                            "Incorporation of Company",
+                            "Prospectus and Allotment of Securities",
+                            "Share Capital and Debentures",
+                            "Acceptance of Deposits",
+                            "Registration of Charges",
+                            "Management and Administration",
+                            "Declaration and Payment of Dividend",
+                            "Accounts of Companies",
+                            "Audit and Auditors",
+                            "Companies Incorporated Outside India",
+                            "LLP Law"
+                          ]
+                        },
+                        {
+                          "id": "india-ca-inter-p2-pb",
+                          "name": "Part B Other Laws",
+                          "description": "Statutory interpretation and FEMA.",
+                          "syllabusVersion": "ICAI New Scheme",
+                          "available": true,
+                          "subtopics": [
+                            "General Clauses Act",
+                            "Interpretation of Statutes",
+                            "FEMA"
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "id": "india-ca-inter-p3",
+                      "code": "Paper 3",
+                      "name": "Taxation",
+                      "description": "Section A Income-tax Law and Section B GST (annual amendment updates apply).",
+                      "syllabusVersion": "ICAI New Scheme (Annual Tax/GST updates)",
+                      "available": true,
+                      "chapters": [
+                        {
+                          "id": "india-ca-inter-p3-sa",
+                          "name": "Section A Income-tax Law",
+                          "description": "Direct taxation at Intermediate level.",
+                          "syllabusVersion": "ICAI New Scheme",
+                          "available": true,
+                          "subtopics": [
+                            "Basic Concepts",
+                            "Residential Status and Scope of Total Income",
+                            "Heads of Income (Salary, House Property, Profits and Gains of Business or Profession, Capital Gains, Other Sources)",
+                            "Clubbing of Income",
+                            "Set-off and Carry Forward of Losses",
+                            "Deductions from Gross Total Income",
+                            "Advance Tax, TDS and TCS",
+                            "Return Filing and Self-assessment",
+                            "Computation of Tax Liability"
+                          ]
+                        },
+                        {
+                          "id": "india-ca-inter-p3-sb",
+                          "name": "Section B GST",
+                          "description": "Goods and Services Tax at Intermediate level.",
+                          "syllabusVersion": "ICAI New Scheme",
+                          "available": true,
+                          "subtopics": [
+                            "Introduction",
+                            "Levy and Collection of CGST and IGST",
+                            "Supply of Goods and Services",
+                            "Exemptions",
+                            "Composition Levy",
+                            "Classification of Supply",
+                            "Place, Time and Value of Supply",
+                            "Input Tax Credit",
+                            "Computation of GST Liability",
+                            "Registration",
+                            "Tax Invoices, Credit and Debit Notes",
+                            "E-way Bills",
+                            "Accounts and Records",
+                            "Returns",
+                            "Payment of Tax"
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "id": "india-ca-inter-g2",
+                  "name": "Group II",
+                  "description": "Papers 4, 5, and 6.",
+                  "syllabusVersion": "ICAI New Scheme",
+                  "available": true,
+                  "selectionRule": "compulsory",
+                  "subjects": [
+                    {
+                      "id": "india-ca-inter-p4",
+                      "code": "Paper 4",
+                      "name": "Cost and Management Accounting",
+                      "description": "Cost concepts, elements of cost, methods of costing, standard & marginal costing, CVP, and budgetary control.",
+                      "syllabusVersion": "ICAI New Scheme",
+                      "available": true,
+                      "chapters": [
+                        {
+                          "id": "india-ca-inter-p4-all",
+                          "name": "Cost and Management Accounting Chapters",
+                          "description": "All Paper 4 chapters.",
+                          "syllabusVersion": "ICAI New Scheme",
+                          "available": true,
+                          "subtopics": [
+                            "Introduction",
+                            "Cost Concepts and Classification",
+                            "Material Cost",
+                            "Employee Cost",
+                            "Direct Expenses",
+                            "Overheads",
+                            "Cost Sheet Preparation",
+                            "Cost Accounting Systems",
+                            "Methods of Costing (Unit, Job, Batch, Process, Service)",
+                            "Standard Costing",
+                            "Marginal Costing",
+                            "CVP Analysis",
+                            "Budget and Budgetary Control"
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "id": "india-ca-inter-p5",
+                      "code": "Paper 5",
+                      "name": "Auditing and Ethics",
+                      "description": "Audit scope, planning, evidence, internal control, sampling, entity audits, reports, and professional conduct.",
+                      "syllabusVersion": "ICAI New Scheme",
+                      "available": true,
+                      "chapters": [
+                        {
+                          "id": "india-ca-inter-p5-all",
+                          "name": "Auditing and Ethics Chapters",
+                          "description": "All Paper 5 chapters.",
+                          "syllabusVersion": "ICAI New Scheme",
+                          "available": true,
+                          "subtopics": [
+                            "Nature, Objective and Scope of Audit",
+                            "Audit Strategy, Planning and Programme",
+                            "Audit Documentation and Working Papers",
+                            "Audit Evidence",
+                            "Risk Assessment and Internal Control",
+                            "Fraud and Error",
+                            "Audit Sampling",
+                            "Analytical Procedures",
+                            "Audit of Items of Financial Statements",
+                            "Audit of Different Types of Entities",
+                            "Audit Report",
+                            "Ethics and Professional Conduct"
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "id": "india-ca-inter-p6",
+                      "code": "Paper 6",
+                      "name": "Financial Management and Strategic Management",
+                      "description": "Section A Financial Management and Section B Strategic Management.",
+                      "syllabusVersion": "ICAI New Scheme",
+                      "available": true,
+                      "chapters": [
+                        {
+                          "id": "india-ca-inter-p6-sa",
+                          "name": "Section A Financial Management",
+                          "description": "Financial Management chapters.",
+                          "syllabusVersion": "ICAI New Scheme",
+                          "available": true,
+                          "subtopics": [
+                            "Scope and Objectives",
+                            "Types of Financing",
+                            "Financial Analysis and Planning",
+                            "Cost of Capital",
+                            "Financing Decisions",
+                            "Capital Structure",
+                            "Leverage",
+                            "Investment Decisions",
+                            "Dividend Decisions",
+                            "Working Capital Management"
+                          ]
+                        },
+                        {
+                          "id": "india-ca-inter-p6-sb",
+                          "name": "Section B Strategic Management",
+                          "description": "Strategic Management chapters.",
+                          "syllabusVersion": "ICAI New Scheme",
+                          "available": true,
+                          "subtopics": [
+                            "Introduction",
+                            "Strategic Analysis",
+                            "Strategic Choices",
+                            "Strategy Implementation and Evaluation"
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "india-ca-final",
+              "name": "Level 3 – CA Final (two groups, six papers)",
+              "description": "Group I (Papers 1–3) and Group II (Papers 4–6).",
+              "syllabusVersion": "ICAI New Scheme",
+              "available": true,
+              "groups": [
+                {
+                  "id": "india-ca-final-g1",
+                  "name": "Group I",
+                  "description": "Papers 1, 2, and 3.",
+                  "syllabusVersion": "ICAI New Scheme",
+                  "available": true,
+                  "selectionRule": "compulsory",
+                  "subjects": [
+                    {
+                      "id": "india-ca-final-p1",
+                      "code": "Paper 1",
+                      "name": "Financial Reporting",
+                      "description": "Ind AS, business combinations, consolidated statements, financial instruments, and integrated reporting.",
+                      "syllabusVersion": "ICAI New Scheme",
+                      "available": true,
+                      "chapters": [
+                        {
+                          "id": "india-ca-final-p1-all",
+                          "name": "Financial Reporting Chapters",
+                          "description": "All Final Paper 1 chapters.",
+                          "syllabusVersion": "ICAI New Scheme",
+                          "available": true,
+                          "subtopics": [
+                            "Framework for Financial Reporting",
+                            "Application of Accounting Standards",
+                            "Ind AS",
+                            "Business Combinations",
+                            "Consolidated Financial Statements",
+                            "Financial Instruments",
+                            "Revenue Recognition",
+                            "Leases",
+                            "Employee Benefits",
+                            "Share-based Payments",
+                            "Foreign Currency Transactions",
+                            "Related Party Disclosures",
+                            "Segment Reporting",
+                            "EPS",
+                            "Integrated Financial Reporting Topics"
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "id": "india-ca-final-p2",
+                      "code": "Paper 2",
+                      "name": "Advanced Financial Management",
+                      "description": "Portfolio management, derivatives, forex, interest rate risk, valuation, M&A, restructuring, and treasury.",
+                      "syllabusVersion": "ICAI New Scheme",
+                      "available": true,
+                      "chapters": [
+                        {
+                          "id": "india-ca-final-p2-all",
+                          "name": "Advanced Financial Management Chapters",
+                          "description": "All Final Paper 2 chapters.",
+                          "syllabusVersion": "ICAI New Scheme",
+                          "available": true,
+                          "subtopics": [
+                            "Financial Policy and Corporate Strategy",
+                            "Risk Management",
+                            "Security Analysis and Portfolio Management",
+                            "Mutual Funds",
+                            "Derivatives",
+                            "Foreign Exchange Exposure and Risk Management",
+                            "International Financial Management",
+                            "Interest Rate Risk Management",
+                            "Business Valuation",
+                            "Mergers and Acquisitions",
+                            "Corporate Restructuring",
+                            "Startup Finance",
+                            "Financial Services",
+                            "Treasury and Working Capital Management"
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "id": "india-ca-final-p3",
+                      "code": "Paper 3",
+                      "name": "Advanced Auditing, Assurance and Professional Ethics",
+                      "description": "Quality management, specialised entity audits, group audits, forensic audit, due diligence, and professional ethics.",
+                      "syllabusVersion": "ICAI New Scheme",
+                      "available": true,
+                      "chapters": [
+                        {
+                          "id": "india-ca-final-p3-all",
+                          "name": "Advanced Auditing Chapters",
+                          "description": "All Final Paper 3 chapters.",
+                          "syllabusVersion": "ICAI New Scheme",
+                          "available": true,
+                          "subtopics": [
+                            "Quality Control and Quality Management",
+                            "Audit Planning and Strategy",
+                            "Risk Assessment and Internal Control",
+                            "Audit Evidence and Documentation",
+                            "Company Audit",
+                            "Audit of Banks, Insurance Companies, NBFCs, Government Entities, Specialised Entities",
+                            "Group Audits",
+                            "Due Diligence",
+                            "Forensic Audit",
+                            "Internal Audit",
+                            "Review of Financial Information",
+                            "Other Assurance Services",
+                            "Professional Ethics"
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "id": "india-ca-final-g2",
+                  "name": "Group II",
+                  "description": "Papers 4, 5, and 6.",
+                  "syllabusVersion": "ICAI New Scheme",
+                  "available": true,
+                  "selectionRule": "compulsory",
+                  "subjects": [
+                    {
+                      "id": "india-ca-final-p4",
+                      "code": "Paper 4",
+                      "name": "Direct Tax Laws and International Taxation",
+                      "description": "Corporate & entity taxation, transfer pricing, DTAA, non-resident taxation, and dispute resolution.",
+                      "syllabusVersion": "ICAI New Scheme (Annual amendments)",
+                      "available": true,
+                      "chapters": [
+                        {
+                          "id": "india-ca-final-p4-all",
+                          "name": "Direct Tax & International Taxation Chapters",
+                          "description": "All Final Paper 4 chapters.",
+                          "syllabusVersion": "ICAI New Scheme",
+                          "available": true,
+                          "subtopics": [
+                            "Basic Concepts and Framework",
+                            "Taxation of Individuals, Companies, Other Entities",
+                            "Income from Different Heads",
+                            "Deductions and Exemptions",
+                            "Assessment Procedures",
+                            "Tax Planning and Management",
+                            "Transfer Pricing",
+                            "International Taxation",
+                            "DTAA",
+                            "Non-resident Taxation",
+                            "Tax Treaties",
+                            "Advance Rulings and Dispute Resolution",
+                            "Tax Administration and Compliance"
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "id": "india-ca-final-p5",
+                      "code": "Paper 5",
+                      "name": "Indirect Tax Laws",
+                      "description": "Section A GST and Section B Customs Law (annual amendment updates apply).",
+                      "syllabusVersion": "ICAI New Scheme (Annual amendments)",
+                      "available": true,
+                      "chapters": [
+                        {
+                          "id": "india-ca-final-p5-sa",
+                          "name": "Section A GST",
+                          "description": "Advanced GST topics.",
+                          "syllabusVersion": "ICAI New Scheme",
+                          "available": true,
+                          "subtopics": [
+                            "Constitutional Framework",
+                            "Levy and Collection",
+                            "Supply of Goods and Services",
+                            "Place, Time and Value of Supply",
+                            "Input Tax Credit",
+                            "Registration",
+                            "Tax Invoices",
+                            "Returns",
+                            "Payment of Tax",
+                            "Refunds",
+                            "Assessment and Audit",
+                            "Demand and Recovery",
+                            "Appeals and Revisions",
+                            "E-commerce Transactions",
+                            "Special GST Provisions"
+                          ]
+                        },
+                        {
+                          "id": "india-ca-final-p5-sb",
+                          "name": "Section B Customs Law",
+                          "description": "Customs Duty and Foreign Trade Policy.",
+                          "syllabusVersion": "ICAI New Scheme",
+                          "available": true,
+                          "subtopics": [
+                            "Introduction",
+                            "Levy and Collection of Customs Duty",
+                            "Classification of Goods",
+                            "Valuation of Imported and Exported Goods",
+                            "Import and Export Procedures",
+                            "Baggage and Special Provisions",
+                            "Customs Duty Exemptions",
+                            "Foreign Trade Policy"
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "id": "india-ca-final-p6",
+                      "code": "Paper 6",
+                      "name": "Integrated Business Solutions",
+                      "description": "Multidisciplinary case-study paper integrating all core CA Final domains.",
+                      "syllabusVersion": "ICAI New Scheme",
+                      "available": true,
+                      "chapters": [
+                        {
+                          "id": "india-ca-final-p6-all",
+                          "name": "Integrated Business Solutions Domains",
+                          "description": "Multidisciplinary case-study coverage.",
+                          "syllabusVersion": "ICAI New Scheme",
+                          "available": true,
+                          "subtopics": [
+                            "Financial Reporting",
+                            "Strategic Financial Management",
+                            "Advanced Auditing",
+                            "Direct Taxation",
+                            "Indirect Taxation",
+                            "Strategic Cost Management",
+                            "Corporate Laws",
+                            "Business Strategy",
+                            "Risk Management",
+                            "Business Valuation",
+                            "Corporate Restructuring",
+                            "Integrated Case Studies and Decision-making"
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "india-ca-spom",
+              "name": "Level 4 – Self-Paced Online Modules (SPOM)",
+              "description": "Expandable SPOM sub-category (separate from the six CA Final examination papers). Set C and D have their own subject choices and competency coverage.",
+              "syllabusVersion": "ICAI New Scheme",
+              "available": true,
+              "isExpandableSubcategory": true,
+              "groups": [
+                {
+                  "id": "india-ca-spom-grp",
+                  "name": "SPOM Modules (Sets A–D)",
+                  "description": "Expandable sub-category; not additional CA Final papers.",
+                  "syllabusVersion": "ICAI New Scheme",
+                  "available": true,
+                  "selectionRule": "expandable",
+                  "selectionBadge": "Expandable SPOM",
+                  "subjects": [
+                    {
+                      "id": "india-ca-spom-a",
+                      "code": "Set A",
+                      "name": "Corporate and Economic Laws",
+                      "description": "Self-Paced Online Module Set A.",
+                      "syllabusVersion": "ICAI New Scheme",
+                      "available": true,
+                      "chapters": [{ "id": "india-ca-spom-a-c1", "name": "Set A – Corporate and Economic Laws", "description": "SPOM Set A coverage.", "syllabusVersion": "ICAI New Scheme", "available": true, "subtopics": ["Corporate and Economic Laws"] }]
+                    },
+                    {
+                      "id": "india-ca-spom-b",
+                      "code": "Set B",
+                      "name": "Strategic Cost and Performance Management",
+                      "description": "Self-Paced Online Module Set B.",
+                      "syllabusVersion": "ICAI New Scheme",
+                      "available": true,
+                      "chapters": [{ "id": "india-ca-spom-b-c1", "name": "Set B – Strategic Cost and Performance Management", "description": "SPOM Set B coverage.", "syllabusVersion": "ICAI New Scheme", "available": true, "subtopics": ["Strategic Cost and Performance Management"] }]
+                    },
+                    {
+                      "id": "india-ca-spom-c",
+                      "code": "Set C",
+                      "name": "Optional Subjects",
+                      "description": "Expandable subcategory with its own subject choices and competency coverage.",
+                      "syllabusVersion": "ICAI New Scheme",
+                      "available": true,
+                      "chapters": [{ "id": "india-ca-spom-c-c1", "name": "Set C – Optional Subjects (Expandable)", "description": "SPOM Set C subject choices.", "syllabusVersion": "ICAI New Scheme", "available": true, "subtopics": ["Subject choices and competency coverage per ICAI Set C list"] }]
+                    },
+                    {
+                      "id": "india-ca-spom-d",
+                      "code": "Set D",
+                      "name": "Multidisciplinary Case Studies",
+                      "description": "Expandable subcategory with its own subject choices and competency coverage.",
+                      "syllabusVersion": "ICAI New Scheme",
+                      "available": true,
+                      "chapters": [{ "id": "india-ca-spom-d-c1", "name": "Set D – Multidisciplinary Case Studies (Expandable)", "description": "SPOM Set D competency coverage.", "syllabusVersion": "ICAI New Scheme", "available": true, "subtopics": ["Multidisciplinary case studies and competency coverage"] }]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "canada-cpa",
+      "slug": "canada-cpa",
+      "code": "Canada CPA",
+      "monogram": "CPA-CA",
+      "accentColor": "#7C2D12",
+      "name": "Canada CPA",
+      "tagline": "Canadian CPA Professional Program – new 2027 programme (4 modules, 3 final exams) + separate Legacy PEP pathway.",
+      "description": "Canadian CPA Professional Program – new programme launching 2027. Make the new 2027 programme the primary catalogue; keep the old PEP as a separate legacy pathway. The new programme has four modules and three final exams (not the old six-module PEP + CFE). PEP transition runs through 2028.",
+      "syllabusVersion": "2027 Professional Program & Legacy PEP",
+      "available": true,
+      "has2027Update": true,
+      "levelsSummaryLabel": "Knowledge Essentials • 2027 Program (4 Modules) • Legacy PEP",
+      "versions": [
+        {
+          "id": "canada-cpa-2027",
+          "name": "CPA Professional Program (2027 Primary)",
+          "description": "New programme launching 2027: Academic Prerequisites / Knowledge Essentials + 4 modules and 3 final exams.",
+          "syllabusVersion": "2027 Professional Program",
+          "available": true,
+          "is2027Update": true,
+          "levels": [
+            {
+              "id": "canada-cpa-l1",
+              "name": "Level 1 – Academic Prerequisites / Knowledge Essentials",
+              "description": "Foundational knowledge areas prior to the Professional Program.",
+              "syllabusVersion": "2027 Professional Program",
+              "available": true,
+              "groups": [
+                {
+                  "id": "canada-cpa-l1-grp",
+                  "name": "Knowledge Essentials",
+                  "description": "Eight prerequisite knowledge subjects.",
+                  "syllabusVersion": "2027 Professional Program",
+                  "available": true,
+                  "selectionRule": "optional-any",
+                  "subjects": [
+                    {
+                      "id": "canada-cpa-ke",
+                      "name": "Academic Prerequisites / Knowledge Essentials",
+                      "description": "All eight Knowledge Essentials subject areas.",
+                      "syllabusVersion": "2027 Professional Program",
+                      "available": true,
+                      "chapters": [
+                        {
+                          "id": "canada-cpa-ke-c1",
+                          "name": "Knowledge Essentials Areas",
+                          "description": "Complete prerequisite list.",
+                          "syllabusVersion": "2027 Professional Program",
+                          "available": true,
+                          "subtopics": [
+                            "Business Foundations and Law",
+                            "Information Systems and Technology in Accounting",
+                            "Financial Accounting",
+                            "Management Accounting",
+                            "Finance Fundamentals",
+                            "Taxation and Compliance",
+                            "Audit and Assurance Services",
+                            "Strategy, Governance and Sustainability"
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "canada-cpa-l2",
+              "name": "Level 2 – CPA Professional Program (2027)",
+              "description": "Four modules and three final exams.",
+              "syllabusVersion": "2027 Professional Program",
+              "available": true,
+              "groups": [
+                {
+                  "id": "canada-cpa-l2-grp",
+                  "name": "2027 Professional Program Modules",
+                  "description": "Four sequential modules with Professional Final Exams.",
+                  "syllabusVersion": "2027 Professional Program",
+                  "available": true,
+                  "selectionRule": "compulsory",
+                  "subjects": [
+                    {
+                      "id": "canada-cpa-m1",
+                      "code": "Module 1",
+                      "name": "Foundational Development (16 learning units)",
+                      "description": "Followed by the Foundational Development Exam.",
+                      "syllabusVersion": "2027 Professional Program",
+                      "available": true,
+                      "chapters": [
+                        {
+                          "id": "canada-cpa-m1-c1",
+                          "name": "Module 1 – Foundational Development (16 learning units)",
+                          "description": "Followed by the Foundational Development Exam.",
+                          "syllabusVersion": "2027 Professional Program",
+                          "available": true,
+                          "subtopics": [
+                            "financial accounting foundations",
+                            "management accounting foundations",
+                            "finance foundations",
+                            "taxation foundations",
+                            "assurance foundations",
+                            "business law",
+                            "economics",
+                            "information systems",
+                            "data and analytics",
+                            "strategy and governance",
+                            "professional ethics",
+                            "communication and leadership",
+                            "professional competencies",
+                            "sustainability and emerging business issues"
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "id": "canada-cpa-m2",
+                      "code": "Module 2",
+                      "name": "CPA Core (followed by Professional Final Exam Part 1)",
+                      "description": "Includes A. CPA Core – Common (8 units) and B. CPA Core – Licensure (14 units).",
+                      "syllabusVersion": "2027 Professional Program",
+                      "available": true,
+                      "chapters": [
+                        {
+                          "id": "canada-cpa-m2-a",
+                          "name": "A. CPA Core – Common (8 units)",
+                          "description": "Common core depth.",
+                          "syllabusVersion": "2027 Professional Program",
+                          "available": true,
+                          "subtopics": [
+                            "financial reporting",
+                            "assurance and trust",
+                            "big data and analytics",
+                            "taxation",
+                            "professional competencies",
+                            "integrated technical problem-solving"
+                          ]
+                        },
+                        {
+                          "id": "canada-cpa-m2-b",
+                          "name": "B. CPA Core – Licensure (14 units)",
+                          "description": "Common content plus depth in advanced reporting, assurance, analytics, non-financial reporting, taxation, and public accounting licensure.",
+                          "syllabusVersion": "2027 Professional Program",
+                          "available": true,
+                          "subtopics": [
+                            "Common content plus depth in advanced financial reporting",
+                            "assurance and trust",
+                            "big data and analytics",
+                            "non-financial reporting",
+                            "taxation",
+                            "public accounting and licensure competencies"
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "id": "canada-cpa-m3",
+                      "code": "Module 3",
+                      "name": "CPA Leadership (10 learning units)",
+                      "description": "Followed by Professional Final Exam Part 2.",
+                      "syllabusVersion": "2027 Professional Program",
+                      "available": true,
+                      "chapters": [
+                        {
+                          "id": "canada-cpa-m3-c1",
+                          "name": "Module 3 – CPA Leadership (10 learning units)",
+                          "description": "Followed by Professional Final Exam Part 2.",
+                          "syllabusVersion": "2027 Professional Program",
+                          "available": true,
+                          "subtopics": [
+                            "strategic leadership",
+                            "strategic decision-making",
+                            "ethical mindset",
+                            "critical thinking",
+                            "integrated business cases",
+                            "organisational leadership",
+                            "business transformation",
+                            "risk and governance",
+                            "professional judgement",
+                            "advanced professional competencies"
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "id": "canada-cpa-m4",
+                      "code": "Module 4",
+                      "name": "CPA Professional Readiness (2 learning units)",
+                      "description": "Followed by Professional Final Exam Part 3.",
+                      "syllabusVersion": "2027 Professional Program",
+                      "available": true,
+                      "chapters": [
+                        {
+                          "id": "canada-cpa-m4-c1",
+                          "name": "Module 4 – CPA Professional Readiness (2 learning units)",
+                          "description": "Followed by Professional Final Exam Part 3.",
+                          "syllabusVersion": "2027 Professional Program",
+                          "available": true,
+                          "subtopics": [
+                            "professional identity",
+                            "CPA Code of Conduct",
+                            "professional ethics",
+                            "teamwork",
+                            "communication",
+                            "practical professional judgement",
+                            "emerging technology",
+                            "global business issues",
+                            "social responsibility",
+                            "case-based professional application"
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "canada-cpa-legacy-pep",
+          "name": "Legacy pathway – Existing CPA PEP (through 2028)",
+          "description": "Separate legacy PEP pathway (PEP transition runs through 2028). Public accounting candidates require Assurance and Taxation electives.",
+          "syllabusVersion": "Legacy CPA PEP",
+          "available": true,
+          "is2027Update": false,
+          "levels": [
+            {
+              "id": "canada-pep-stages",
+              "name": "Legacy CPA PEP Stages",
+              "description": "Public accounting candidates on the old PEP pathway require Assurance and Taxation electives.",
+              "syllabusVersion": "Legacy CPA PEP",
+              "available": true,
+              "groups": [
+                {
+                  "id": "canada-pep-grp",
+                  "name": "PEP Modules & CFE",
+                  "description": "Legacy six-module PEP + CFE structure.",
+                  "syllabusVersion": "Legacy CPA PEP",
+                  "available": true,
+                  "selectionRule": "optional-any",
+                  "subjects": [
+                    {
+                      "id": "canada-pep-core1",
+                      "code": "Core 1",
+                      "name": "Financial Reporting, Audit, Finance, Taxation",
+                      "description": "Legacy PEP Core 1.",
+                      "syllabusVersion": "Legacy CPA PEP",
+                      "available": true,
+                      "chapters": [{ "id": "canada-pep-core1-c1", "name": "Core 1 Modules", "description": "Legacy PEP Core 1.", "syllabusVersion": "Legacy CPA PEP", "available": true, "subtopics": ["Financial Reporting", "Audit", "Finance", "Taxation"] }]
+                    },
+                    {
+                      "id": "canada-pep-core2",
+                      "code": "Core 2",
+                      "name": "Management Accounting, Finance, Strategy and Governance",
+                      "description": "Legacy PEP Core 2.",
+                      "syllabusVersion": "Legacy CPA PEP",
+                      "available": true,
+                      "chapters": [{ "id": "canada-pep-core2-c1", "name": "Core 2 Modules", "description": "Legacy PEP Core 2.", "syllabusVersion": "Legacy CPA PEP", "available": true, "subtopics": ["Management Accounting", "Finance", "Strategy and Governance"] }]
+                    },
+                    {
+                      "id": "canada-pep-elec1",
+                      "code": "Elective 1",
+                      "name": "Assurance / Finance / Taxation / Performance Management",
+                      "description": "Public accounting candidates require Assurance and Taxation electives.",
+                      "syllabusVersion": "Legacy CPA PEP",
+                      "available": true,
+                      "chapters": [{ "id": "canada-pep-elec1-c1", "name": "Elective 1 Options", "description": "Choose applicable elective.", "syllabusVersion": "Legacy CPA PEP", "available": true, "subtopics": ["Assurance", "Finance", "Taxation", "Performance Management"] }]
+                    },
+                    {
+                      "id": "canada-pep-elec2",
+                      "code": "Elective 2",
+                      "name": "Assurance / Finance / Taxation / Performance Management",
+                      "description": "Public accounting candidates require Assurance and Taxation electives.",
+                      "syllabusVersion": "Legacy CPA PEP",
+                      "available": true,
+                      "chapters": [{ "id": "canada-pep-elec2-c1", "name": "Elective 2 Options", "description": "Choose applicable elective.", "syllabusVersion": "Legacy CPA PEP", "available": true, "subtopics": ["Assurance", "Finance", "Taxation", "Performance Management"] }]
+                    },
+                    {
+                      "id": "canada-pep-cap1",
+                      "code": "Capstone 1",
+                      "name": "Integrative Business Case",
+                      "description": "Legacy PEP Capstone 1.",
+                      "syllabusVersion": "Legacy CPA PEP",
+                      "available": true,
+                      "chapters": [{ "id": "canada-pep-cap1-c1", "name": "Integrative Business Case", "description": "Capstone 1.", "syllabusVersion": "Legacy CPA PEP", "available": true, "subtopics": ["Integrative Business Case"] }]
+                    },
+                    {
+                      "id": "canada-pep-cap2",
+                      "code": "Capstone 2",
+                      "name": "CFE Examination Preparation",
+                      "description": "Legacy PEP Capstone 2.",
+                      "syllabusVersion": "Legacy CPA PEP",
+                      "available": true,
+                      "chapters": [{ "id": "canada-pep-cap2-c1", "name": "CFE Examination Preparation", "description": "Capstone 2.", "syllabusVersion": "Legacy CPA PEP", "available": true, "subtopics": ["CFE Examination Preparation"] }]
+                    },
+                    {
+                      "id": "canada-pep-cfe",
+                      "code": "Final examination",
+                      "name": "Common Final Examination (CFE)",
+                      "description": "Legacy PEP Common Final Examination.",
+                      "syllabusVersion": "Legacy CPA PEP",
+                      "available": true,
+                      "chapters": [{ "id": "canada-pep-cfe-c1", "name": "Common Final Examination (CFE)", "description": "Final exam.", "syllabusVersion": "Legacy CPA PEP", "available": true, "subtopics": ["Common Final Examination (CFE)"] }]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cfa",
+      "slug": "cfa",
+      "code": "CFA",
+      "monogram": "CFA",
+      "accentColor": "#14532D",
+      "name": "CFA – Chartered Financial Analyst",
+      "tagline": "CFA Institute. Three levels, passed sequentially. Includes 2027 curriculum naming update & Level III pathways.",
+      "description": "CFA Institute. Three levels, passed sequentially. Map the catalogue to the exam year and official learning modules. 2027 curriculum naming update: Corporate Issuers → Corporate Finance; Equity Investments → Equities; Derivatives → Derivatives and Risk Management; Portfolio Management → Portfolio Construction. Level III keeps three pathways: Portfolio Management, Private Wealth, Private Markets.",
+      "syllabusVersion": "CFA 2026 & 2027 Curriculum",
+      "available": true,
+      "has2027Update": true,
+      "levelsSummaryLabel": "Level I • Level II • Level III (3 Pathways)",
+      "versions": [
+        {
+          "id": "cfa-2027",
+          "name": "CFA 2027 Curriculum (Updated Topic Names)",
+          "description": "2027 curriculum naming update: Corporate Finance, Equities, Derivatives and Risk Management, Portfolio Construction. Level III keeps three pathways.",
+          "syllabusVersion": "CFA 2027 Curriculum",
+          "available": true,
+          "is2027Update": true,
+          "levels": [
+            {
+              "id": "cfa-2027-l1",
+              "name": "Level I – Investment Tools (10 subjects)",
+              "description": "Ten foundational investment tool subjects with 2027 curriculum naming.",
+              "syllabusVersion": "CFA 2027 Curriculum",
+              "available": true,
+              "groups": [
+                {
+                  "id": "cfa-2027-l1-grp",
+                  "name": "Level I Subjects (2027 Naming)",
+                  "description": "All 10 Level I subjects.",
+                  "syllabusVersion": "CFA 2027 Curriculum",
+                  "available": true,
+                  "selectionRule": "compulsory",
+                  "subjects": [
+                    {
+                      "id": "cfa-27-l1-1",
+                      "code": "1",
+                      "name": "Ethical and Professional Standards",
+                      "description": "Ethics, Code of Ethics, Standards of Professional Conduct, and application.",
+                      "syllabusVersion": "CFA 2027 Curriculum",
+                      "available": true,
+                      "chapters": [{ "id": "cfa-27-l1-1-c1", "name": "Ethical and Professional Standards", "description": "Level I.", "syllabusVersion": "CFA 2027 Curriculum", "available": true, "subtopics": ["ethics and trust", "Code of Ethics", "Standards of Professional Conduct", "Guidance for Standards", "Application of the Standards"] }]
+                    },
+                    {
+                      "id": "cfa-27-l1-2",
+                      "code": "2",
+                      "name": "Quantitative Methods",
+                      "description": "Rates, TVM, probability, hypothesis testing, linear regression, and FinTech.",
+                      "syllabusVersion": "CFA 2027 Curriculum",
+                      "available": true,
+                      "chapters": [{ "id": "cfa-27-l1-2-c1", "name": "Quantitative Methods", "description": "Level I.", "syllabusVersion": "CFA 2027 Curriculum", "available": true, "subtopics": ["rates and returns", "time value of money", "statistical measures", "probability", "probability distributions", "sampling and estimation", "hypothesis testing", "introduction to linear regression", "big data and FinTech applications"] }]
+                    },
+                    {
+                      "id": "cfa-27-l1-3",
+                      "code": "3",
+                      "name": "Economics",
+                      "description": "Supply and demand, market structures, business cycles, monetary/fiscal policy, geopolitics, trade, and FX.",
+                      "syllabusVersion": "CFA 2027 Curriculum",
+                      "available": true,
+                      "chapters": [{ "id": "cfa-27-l1-3-c1", "name": "Economics", "description": "Level I.", "syllabusVersion": "CFA 2027 Curriculum", "available": true, "subtopics": ["supply and demand", "the firm and market structures", "business cycles", "monetary policy", "fiscal policy", "geopolitics", "international trade", "currency exchange rates"] }]
+                    },
+                    {
+                      "id": "cfa-27-l1-4",
+                      "code": "4",
+                      "name": "Financial Statement Analysis",
+                      "description": "Income statements, balance sheets, cash flows, inventories, taxes, debt, and reporting quality.",
+                      "syllabusVersion": "CFA 2027 Curriculum",
+                      "available": true,
+                      "chapters": [{ "id": "cfa-27-l1-4-c1", "name": "Financial Statement Analysis", "description": "Level I.", "syllabusVersion": "CFA 2027 Curriculum", "available": true, "subtopics": ["analysis framework", "income statements", "balance sheets", "cash flow statements", "inventories", "long-lived assets", "income taxes", "long-term liabilities", "financial reporting quality", "financial analysis techniques"] }]
+                    },
+                    {
+                      "id": "cfa-27-l1-5",
+                      "code": "5",
+                      "name": "Corporate Finance",
+                      "description": "2027 naming update (formerly Corporate Issuers).",
+                      "syllabusVersion": "CFA 2027 Curriculum",
+                      "available": true,
+                      "chapters": [{ "id": "cfa-27-l1-5-c1", "name": "Corporate Finance (formerly Corporate Issuers)", "description": "Level I.", "syllabusVersion": "CFA 2027 Curriculum", "available": true, "subtopics": ["organizational forms", "corporate governance", "capital budgeting", "cost of capital", "capital structure", "working capital management"] }]
+                    },
+                    {
+                      "id": "cfa-27-l1-6",
+                      "code": "6",
+                      "name": "Equities",
+                      "description": "2027 naming update (formerly Equity Investments).",
+                      "syllabusVersion": "CFA 2027 Curriculum",
+                      "available": true,
+                      "chapters": [{ "id": "cfa-27-l1-6-c1", "name": "Equities (formerly Equity Investments)", "description": "Level I.", "syllabusVersion": "CFA 2027 Curriculum", "available": true, "subtopics": ["market organisation and structure", "security market indexes", "market efficiency", "equity securities", "company analysis", "industry analysis", "equity valuation"] }]
+                    },
+                    {
+                      "id": "cfa-27-l1-7",
+                      "code": "7",
+                      "name": "Fixed Income",
+                      "description": "Bond features, valuation, yield measures, term structure, credit analysis, and markets.",
+                      "syllabusVersion": "CFA 2027 Curriculum",
+                      "available": true,
+                      "chapters": [{ "id": "cfa-27-l1-7-c1", "name": "Fixed Income", "description": "Level I.", "syllabusVersion": "CFA 2027 Curriculum", "available": true, "subtopics": ["bond features", "bond valuation", "yield measures", "term structure of interest rates", "credit analysis", "fixed income markets"] }]
+                    },
+                    {
+                      "id": "cfa-27-l1-8",
+                      "code": "8",
+                      "name": "Derivatives and Risk Management",
+                      "description": "2027 naming update (formerly Derivatives).",
+                      "syllabusVersion": "CFA 2027 Curriculum",
+                      "available": true,
+                      "chapters": [{ "id": "cfa-27-l1-8-c1", "name": "Derivatives and Risk Management (formerly Derivatives)", "description": "Level I.", "syllabusVersion": "CFA 2027 Curriculum", "available": true, "subtopics": ["derivative instruments", "forward commitments", "options", "swaps", "derivative valuation"] }]
+                    },
+                    {
+                      "id": "cfa-27-l1-9",
+                      "code": "9",
+                      "name": "Alternative Investments",
+                      "description": "Real estate, private equity, hedge funds, commodities, infrastructure, and digital assets.",
+                      "syllabusVersion": "CFA 2027 Curriculum",
+                      "available": true,
+                      "chapters": [{ "id": "cfa-27-l1-9-c1", "name": "Alternative Investments", "description": "Level I.", "syllabusVersion": "CFA 2027 Curriculum", "available": true, "subtopics": ["real estate", "private equity", "hedge funds", "commodities", "infrastructure", "digital assets"] }]
+                    },
+                    {
+                      "id": "cfa-27-l1-10",
+                      "code": "10",
+                      "name": "Portfolio Construction",
+                      "description": "2027 naming update (formerly Portfolio Management).",
+                      "syllabusVersion": "CFA 2027 Curriculum",
+                      "available": true,
+                      "chapters": [{ "id": "cfa-27-l1-10-c1", "name": "Portfolio Construction (formerly Portfolio Management)", "description": "Level I.", "syllabusVersion": "CFA 2027 Curriculum", "available": true, "subtopics": ["portfolio risk and return", "diversification", "investment policy statements", "behavioural finance", "introduction to portfolio construction"] }]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "cfa-2027-l2",
+              "name": "Level II – Investment Asset Valuation",
+              "description": "Same ten subject areas with greater analytical and valuation depth.",
+              "syllabusVersion": "CFA 2027 Curriculum",
+              "available": true,
+              "groups": [
+                {
+                  "id": "cfa-2027-l2-grp",
+                  "name": "Level II Valuation Areas",
+                  "description": "Important chapter areas across all 10 subject domains.",
+                  "syllabusVersion": "CFA 2027 Curriculum",
+                  "available": true,
+                  "selectionRule": "compulsory",
+                  "subjects": [
+                    {
+                      "id": "cfa-27-l2-all",
+                      "name": "Level II – Investment Asset Valuation (10 Subject Areas)",
+                      "description": "Greater analytical and valuation depth across the ten subject areas.",
+                      "syllabusVersion": "CFA 2027 Curriculum",
+                      "available": true,
+                      "chapters": [
+                        {
+                          "id": "cfa-27-l2-ch",
+                          "name": "Important Chapter Areas",
+                          "description": "Complete Level II valuation areas.",
+                          "syllabusVersion": "CFA 2027 Curriculum",
+                          "available": true,
+                          "subtopics": [
+                            "professional ethics and case-based applications",
+                            "multiple regression and machine learning applications",
+                            "economic growth and currency analysis",
+                            "financial reporting quality and complex financial statements",
+                            "corporate governance and capital allocation",
+                            "equity valuation models",
+                            "residual income valuation",
+                            "discounted cash flow valuation",
+                            "fixed-income valuation and credit analysis",
+                            "option valuation",
+                            "alternative investment valuation",
+                            "portfolio management and asset allocation"
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "cfa-2027-l3",
+              "name": "Level III – Portfolio Management and Wealth Planning",
+              "description": "Common core + Specialised pathway (student selects ONE).",
+              "syllabusVersion": "CFA 2027 Curriculum",
+              "available": true,
+              "groups": [
+                {
+                  "id": "cfa-2027-l3-core",
+                  "name": "Common Core",
+                  "description": "Compulsory Level III common core areas.",
+                  "syllabusVersion": "CFA 2027 Curriculum",
+                  "available": true,
+                  "selectionRule": "compulsory",
+                  "subjects": [
+                    {
+                      "id": "cfa-27-l3-common",
+                      "name": "Level III Common Core",
+                      "description": "Asset Allocation, Portfolio Construction, Performance Measurement, Risk Management, Ethics, Portfolio Management.",
+                      "syllabusVersion": "CFA 2027 Curriculum",
+                      "available": true,
+                      "isCompulsory": true,
+                      "chapters": [
+                        {
+                          "id": "cfa-27-l3-common-c1",
+                          "name": "Common Core Modules",
+                          "description": "Level III common core.",
+                          "syllabusVersion": "CFA 2027 Curriculum",
+                          "available": true,
+                          "subtopics": [
+                            "Asset Allocation",
+                            "Portfolio Construction",
+                            "Performance Measurement",
+                            "Risk Management",
+                            "Ethical and Professional Standards",
+                            "Portfolio Management"
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "id": "cfa-2027-l3-pathways",
+                  "name": "Specialised Pathways (student selects ONE)",
+                  "description": "Choose ONE specialised pathway.",
+                  "syllabusVersion": "CFA 2027 Curriculum",
+                  "available": true,
+                  "selectionRule": "choose-one",
+                  "selectionBadge": "Choose ONE",
+                  "minSelect": 1,
+                  "maxSelect": 1,
+                  "subjects": [
+                    {
+                      "id": "cfa-27-l3-pm",
+                      "code": "Pathway 1",
+                      "name": "Portfolio Management",
+                      "description": "Level III Specialised Pathway.",
+                      "syllabusVersion": "CFA 2027 Curriculum",
+                      "available": true,
+                      "chapters": [{ "id": "cfa-27-l3-pm-c1", "name": "Portfolio Management Pathway", "description": "Specialised pathway.", "syllabusVersion": "CFA 2027 Curriculum", "available": true, "subtopics": ["Portfolio Management"] }]
+                    },
+                    {
+                      "id": "cfa-27-l3-pw",
+                      "code": "Pathway 2",
+                      "name": "Private Wealth",
+                      "description": "Level III Specialised Pathway.",
+                      "syllabusVersion": "CFA 2027 Curriculum",
+                      "available": true,
+                      "chapters": [{ "id": "cfa-27-l3-pw-c1", "name": "Private Wealth Pathway", "description": "Specialised pathway.", "syllabusVersion": "CFA 2027 Curriculum", "available": true, "subtopics": ["Private Wealth"] }]
+                    },
+                    {
+                      "id": "cfa-27-l3-pmkt",
+                      "code": "Pathway 3",
+                      "name": "Private Markets",
+                      "description": "Level III Specialised Pathway.",
+                      "syllabusVersion": "CFA 2027 Curriculum",
+                      "available": true,
+                      "chapters": [{ "id": "cfa-27-l3-pmkt-c1", "name": "Private Markets Pathway", "description": "Specialised pathway.", "syllabusVersion": "CFA 2027 Curriculum", "available": true, "subtopics": ["Private Markets"] }]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "cfa-2026",
+          "name": "CFA Current Curriculum (Corporate Issuers / Equity Investments / Derivatives / Portfolio Management)",
+          "description": "Pre-2027 topic naming convention for 2026 exam sittings.",
+          "syllabusVersion": "CFA 2026 Curriculum",
+          "available": true,
+          "is2027Update": false,
+          "levels": [
+            {
+              "id": "cfa-2026-l1",
+              "name": "Level I – Investment Tools (10 subjects)",
+              "description": "Ten subjects under current naming.",
+              "syllabusVersion": "CFA 2026 Curriculum",
+              "available": true,
+              "groups": [
+                {
+                  "id": "cfa-2026-l1-grp",
+                  "name": "Level I Subjects",
+                  "description": "All 10 Level I subjects.",
+                  "syllabusVersion": "CFA 2026 Curriculum",
+                  "available": true,
+                  "selectionRule": "compulsory",
+                  "subjects": [
+                    {
+                      "id": "cfa-26-l1-1",
+                      "code": "1",
+                      "name": "Ethical and Professional Standards",
+                      "description": "Ethics, Code of Ethics, Standards of Professional Conduct, and application.",
+                      "syllabusVersion": "CFA 2026 Curriculum",
+                      "available": true,
+                      "chapters": [{ "id": "cfa-26-l1-1-c1", "name": "Ethical and Professional Standards", "description": "Level I.", "syllabusVersion": "CFA 2026 Curriculum", "available": true, "subtopics": ["ethics and trust", "Code of Ethics", "Standards of Professional Conduct", "Guidance for Standards", "Application of the Standards"] }]
+                    },
+                    {
+                      "id": "cfa-26-l1-2",
+                      "code": "2",
+                      "name": "Quantitative Methods",
+                      "description": "Rates, TVM, probability, hypothesis testing, linear regression, and FinTech.",
+                      "syllabusVersion": "CFA 2026 Curriculum",
+                      "available": true,
+                      "chapters": [{ "id": "cfa-26-l1-2-c1", "name": "Quantitative Methods", "description": "Level I.", "syllabusVersion": "CFA 2026 Curriculum", "available": true, "subtopics": ["rates and returns", "time value of money", "statistical measures", "probability", "probability distributions", "sampling and estimation", "hypothesis testing", "introduction to linear regression", "big data and FinTech applications"] }]
+                    },
+                    {
+                      "id": "cfa-26-l1-3",
+                      "code": "3",
+                      "name": "Economics",
+                      "description": "Supply and demand, market structures, business cycles, policy, geopolitics, trade, and FX.",
+                      "syllabusVersion": "CFA 2026 Curriculum",
+                      "available": true,
+                      "chapters": [{ "id": "cfa-26-l1-3-c1", "name": "Economics", "description": "Level I.", "syllabusVersion": "CFA 2026 Curriculum", "available": true, "subtopics": ["supply and demand", "the firm and market structures", "business cycles", "monetary policy", "fiscal policy", "geopolitics", "international trade", "currency exchange rates"] }]
+                    },
+                    {
+                      "id": "cfa-26-l1-4",
+                      "code": "4",
+                      "name": "Financial Statement Analysis",
+                      "description": "Income statements, balance sheets, cash flows, inventories, taxes, debt, and reporting quality.",
+                      "syllabusVersion": "CFA 2026 Curriculum",
+                      "available": true,
+                      "chapters": [{ "id": "cfa-26-l1-4-c1", "name": "Financial Statement Analysis", "description": "Level I.", "syllabusVersion": "CFA 2026 Curriculum", "available": true, "subtopics": ["analysis framework", "income statements", "balance sheets", "cash flow statements", "inventories", "long-lived assets", "income taxes", "long-term liabilities", "financial reporting quality", "financial analysis techniques"] }]
+                    },
+                    {
+                      "id": "cfa-26-l1-5",
+                      "code": "5",
+                      "name": "Corporate Issuers",
+                      "description": "Organizational forms, governance, capital budgeting, cost of capital, and working capital.",
+                      "syllabusVersion": "CFA 2026 Curriculum",
+                      "available": true,
+                      "chapters": [{ "id": "cfa-26-l1-5-c1", "name": "Corporate Issuers", "description": "Level I.", "syllabusVersion": "CFA 2026 Curriculum", "available": true, "subtopics": ["organizational forms", "corporate governance", "capital budgeting", "cost of capital", "capital structure", "working capital management"] }]
+                    },
+                    {
+                      "id": "cfa-26-l1-6",
+                      "code": "6",
+                      "name": "Equity Investments",
+                      "description": "Market organisation, indexes, efficiency, equity securities, company/industry analysis, and valuation.",
+                      "syllabusVersion": "CFA 2026 Curriculum",
+                      "available": true,
+                      "chapters": [{ "id": "cfa-26-l1-6-c1", "name": "Equity Investments", "description": "Level I.", "syllabusVersion": "CFA 2026 Curriculum", "available": true, "subtopics": ["market organisation and structure", "security market indexes", "market efficiency", "equity securities", "company analysis", "industry analysis", "equity valuation"] }]
+                    },
+                    {
+                      "id": "cfa-26-l1-7",
+                      "code": "7",
+                      "name": "Fixed Income",
+                      "description": "Bond features, valuation, yield measures, term structure, credit analysis, and markets.",
+                      "syllabusVersion": "CFA 2026 Curriculum",
+                      "available": true,
+                      "chapters": [{ "id": "cfa-26-l1-7-c1", "name": "Fixed Income", "description": "Level I.", "syllabusVersion": "CFA 2026 Curriculum", "available": true, "subtopics": ["bond features", "bond valuation", "yield measures", "term structure of interest rates", "credit analysis", "fixed income markets"] }]
+                    },
+                    {
+                      "id": "cfa-26-l1-8",
+                      "code": "8",
+                      "name": "Derivatives",
+                      "description": "Derivative instruments, forward commitments, options, swaps, and valuation.",
+                      "syllabusVersion": "CFA 2026 Curriculum",
+                      "available": true,
+                      "chapters": [{ "id": "cfa-26-l1-8-c1", "name": "Derivatives", "description": "Level I.", "syllabusVersion": "CFA 2026 Curriculum", "available": true, "subtopics": ["derivative instruments", "forward commitments", "options", "swaps", "derivative valuation"] }]
+                    },
+                    {
+                      "id": "cfa-26-l1-9",
+                      "code": "9",
+                      "name": "Alternative Investments",
+                      "description": "Real estate, private equity, hedge funds, commodities, infrastructure, and digital assets.",
+                      "syllabusVersion": "CFA 2026 Curriculum",
+                      "available": true,
+                      "chapters": [{ "id": "cfa-26-l1-9-c1", "name": "Alternative Investments", "description": "Level I.", "syllabusVersion": "CFA 2026 Curriculum", "available": true, "subtopics": ["real estate", "private equity", "hedge funds", "commodities", "infrastructure", "digital assets"] }]
+                    },
+                    {
+                      "id": "cfa-26-l1-10",
+                      "code": "10",
+                      "name": "Portfolio Management",
+                      "description": "Portfolio risk/return, diversification, IPS, behavioural finance, and portfolio construction.",
+                      "syllabusVersion": "CFA 2026 Curriculum",
+                      "available": true,
+                      "chapters": [{ "id": "cfa-26-l1-10-c1", "name": "Portfolio Management", "description": "Level I.", "syllabusVersion": "CFA 2026 Curriculum", "available": true, "subtopics": ["portfolio risk and return", "diversification", "investment policy statements", "behavioural finance", "introduction to portfolio construction"] }]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "cfa-2026-l2",
+              "name": "Level II – Investment Asset Valuation",
+              "description": "Same ten subject areas with greater analytical and valuation depth.",
+              "syllabusVersion": "CFA 2026 Curriculum",
+              "available": true,
+              "groups": [
+                {
+                  "id": "cfa-2026-l2-grp",
+                  "name": "Level II Valuation Areas",
+                  "description": "Important chapter areas.",
+                  "syllabusVersion": "CFA 2026 Curriculum",
+                  "available": true,
+                  "selectionRule": "compulsory",
+                  "subjects": [
+                    {
+                      "id": "cfa-26-l2-all",
+                      "name": "Level II – Investment Asset Valuation (10 Subject Areas)",
+                      "description": "Greater analytical and valuation depth across the ten subject areas.",
+                      "syllabusVersion": "CFA 2026 Curriculum",
+                      "available": true,
+                      "chapters": [
+                        {
+                          "id": "cfa-26-l2-ch",
+                          "name": "Important Chapter Areas",
+                          "description": "Complete Level II valuation areas.",
+                          "syllabusVersion": "CFA 2026 Curriculum",
+                          "available": true,
+                          "subtopics": [
+                            "professional ethics and case-based applications",
+                            "multiple regression and machine learning applications",
+                            "economic growth and currency analysis",
+                            "financial reporting quality and complex financial statements",
+                            "corporate governance and capital allocation",
+                            "equity valuation models",
+                            "residual income valuation",
+                            "discounted cash flow valuation",
+                            "fixed-income valuation and credit analysis",
+                            "option valuation",
+                            "alternative investment valuation",
+                            "portfolio management and asset allocation"
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "cfa-2026-l3",
+              "name": "Level III – Portfolio Management and Wealth Planning",
+              "description": "Common core + Specialised pathway (student selects ONE).",
+              "syllabusVersion": "CFA 2026 Curriculum",
+              "available": true,
+              "groups": [
+                {
+                  "id": "cfa-2026-l3-core",
+                  "name": "Common Core",
+                  "description": "Compulsory Level III common core areas.",
+                  "syllabusVersion": "CFA 2026 Curriculum",
+                  "available": true,
+                  "selectionRule": "compulsory",
+                  "subjects": [
+                    {
+                      "id": "cfa-26-l3-common",
+                      "name": "Level III Common Core",
+                      "description": "Asset Allocation, Portfolio Construction, Performance Measurement, Risk Management, Ethics, Portfolio Management.",
+                      "syllabusVersion": "CFA 2026 Curriculum",
+                      "available": true,
+                      "chapters": [
+                        {
+                          "id": "cfa-26-l3-common-c1",
+                          "name": "Common Core Modules",
+                          "description": "Level III common core.",
+                          "syllabusVersion": "CFA 2026 Curriculum",
+                          "available": true,
+                          "subtopics": [
+                            "Asset Allocation",
+                            "Portfolio Construction",
+                            "Performance Measurement",
+                            "Risk Management",
+                            "Ethical and Professional Standards",
+                            "Portfolio Management"
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "id": "cfa-2026-l3-pathways",
+                  "name": "Specialised Pathways (student selects ONE)",
+                  "description": "Choose ONE specialised pathway.",
+                  "syllabusVersion": "CFA 2026 Curriculum",
+                  "available": true,
+                  "selectionRule": "choose-one",
+                  "selectionBadge": "Choose ONE",
+                  "minSelect": 1,
+                  "maxSelect": 1,
+                  "subjects": [
+                    {
+                      "id": "cfa-26-l3-pm",
+                      "code": "Pathway 1",
+                      "name": "Portfolio Management",
+                      "description": "Level III Specialised Pathway.",
+                      "syllabusVersion": "CFA 2026 Curriculum",
+                      "available": true,
+                      "chapters": [{ "id": "cfa-26-l3-pm-c1", "name": "Portfolio Management Pathway", "description": "Specialised pathway.", "syllabusVersion": "CFA 2026 Curriculum", "available": true, "subtopics": ["Portfolio Management"] }]
+                    },
+                    {
+                      "id": "cfa-26-l3-pw",
+                      "code": "Pathway 2",
+                      "name": "Private Wealth",
+                      "description": "Level III Specialised Pathway.",
+                      "syllabusVersion": "CFA 2026 Curriculum",
+                      "available": true,
+                      "chapters": [{ "id": "cfa-26-l3-pw-c1", "name": "Private Wealth Pathway", "description": "Specialised pathway.", "syllabusVersion": "CFA 2026 Curriculum", "available": true, "subtopics": ["Private Wealth"] }]
+                    },
+                    {
+                      "id": "cfa-26-l3-pmkt",
+                      "code": "Pathway 3",
+                      "name": "Private Markets",
+                      "description": "Level III Specialised Pathway.",
+                      "syllabusVersion": "CFA 2026 Curriculum",
+                      "available": true,
+                      "chapters": [{ "id": "cfa-26-l3-pmkt-c1", "name": "Private Markets Pathway", "description": "Specialised pathway.", "syllabusVersion": "CFA 2026 Curriculum", "available": true, "subtopics": ["Private Markets"] }]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "acca",
+      "slug": "acca",
+      "code": "ACCA",
+      "monogram": "ACCA",
+      "accentColor": "#991B1B",
+      "name": "ACCA – Association of Chartered Certified Accountants",
+      "tagline": "Individual papers, chapters, or practice sessions. Separate selectable versions for Existing structure and New 2027 structure.",
+      "description": "Students can select individual papers, chapters or question-practice sessions. Keep the old structure and the new 2027 structure as separate selectable versions.",
+      "syllabusVersion": "Existing & New 2027 Structures",
+      "available": true,
+      "has2027Update": true,
+      "levelsSummaryLabel": "Existing Structure • New 2027 Structure",
+      "versions": [
+        {
+          "id": "acca-existing",
+          "name": "7A. Existing structure (Applied Knowledge / Applied Skills / Strategic Professional)",
+          "description": "Final Applied Skills and existing Strategic Professional sittings are in June 2027. Separate programme components (not exam papers): Ethics and Professional Skills Module (EPSM) and Practical Experience Requirement (PER).",
+          "syllabusVersion": "ACCA Existing Structure",
+          "available": true,
+          "is2027Update": false,
+          "additionalComponents": [
+            "Ethics and Professional Skills Module (EPSM)",
+            "Practical Experience Requirement (PER)"
+          ],
+          "levels": [
+            {
+              "id": "acca-old-l1",
+              "name": "Level 1 – Applied Knowledge (3 papers)",
+              "description": "Three Applied Knowledge papers.",
+              "syllabusVersion": "ACCA Existing Structure",
+              "available": true,
+              "groups": [
+                {
+                  "id": "acca-old-l1-grp",
+                  "name": "Applied Knowledge Papers",
+                  "description": "BT, MA, and FA.",
+                  "syllabusVersion": "ACCA Existing Structure",
+                  "available": true,
+                  "selectionRule": "compulsory",
+                  "subjects": [
+                    {
+                      "id": "acca-bt",
+                      "code": "BT",
+                      "name": "Business and Technology",
+                      "description": "Business organisations, environment, functions, governance, accounting/finance, leadership, and ethics.",
+                      "syllabusVersion": "ACCA Existing Structure",
+                      "available": true,
+                      "chapters": [{ "id": "acca-bt-c1", "name": "BT Syllabus Chapters", "description": "Complete BT coverage.", "syllabusVersion": "ACCA Existing Structure", "available": true, "subtopics": ["business organisations and structure", "business environment", "business functions", "organisation culture and governance", "accounting and finance functions", "leadership and management", "personal effectiveness", "professional ethics"] }]
+                    },
+                    {
+                      "id": "acca-ma",
+                      "code": "MA",
+                      "name": "Management Accounting",
+                      "description": "Management information, costing techniques, ABC, budgeting, standard costing, variance analysis, and performance.",
+                      "syllabusVersion": "ACCA Existing Structure",
+                      "available": true,
+                      "chapters": [{ "id": "acca-ma-c1", "name": "MA Syllabus Chapters", "description": "Complete MA coverage.", "syllabusVersion": "ACCA Existing Structure", "available": true, "subtopics": ["management information", "data analysis and statistical techniques", "cost accounting techniques", "cost classification", "absorption and marginal costing", "ABC", "budgeting", "standard costing", "variance analysis", "performance measurement"] }]
+                    },
+                    {
+                      "id": "acca-fa",
+                      "code": "FA",
+                      "name": "Financial Accounting",
+                      "description": "Accounting principles, double-entry, trial balance, inventory, non-current assets, reconciliations, and financial statements.",
+                      "syllabusVersion": "ACCA Existing Structure",
+                      "available": true,
+                      "chapters": [{ "id": "acca-fa-c1", "name": "FA Syllabus Chapters", "description": "Complete FA coverage.", "syllabusVersion": "ACCA Existing Structure", "available": true, "subtopics": ["accounting principles and concepts", "regulatory framework", "accounting systems", "double-entry bookkeeping", "trial balance", "accruals and prepayments", "inventory", "non-current assets", "depreciation", "receivables and payables", "bank reconciliation", "control accounts", "preparation of financial statements", "incomplete records"] }]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "acca-old-l2",
+              "name": "Level 2 – Applied Skills (6 papers)",
+              "description": "Six Applied Skills papers (TX is variant-specific: UK, India where available, and other ACCA jurisdictions).",
+              "syllabusVersion": "ACCA Existing Structure",
+              "available": true,
+              "groups": [
+                {
+                  "id": "acca-old-l2-grp",
+                  "name": "Applied Skills Papers",
+                  "description": "LW, PM, TX, FR, AA, and FM.",
+                  "syllabusVersion": "ACCA Existing Structure",
+                  "available": true,
+                  "selectionRule": "compulsory",
+                  "subjects": [
+                    {
+                      "id": "acca-lw",
+                      "code": "LW",
+                      "name": "Corporate and Business Law",
+                      "description": "Legal systems, international trade, company formation, capital, insolvency, and fraudulent behaviour.",
+                      "syllabusVersion": "ACCA Existing Structure",
+                      "available": true,
+                      "chapters": [{ "id": "acca-lw-c1", "name": "LW Syllabus Chapters", "description": "Complete LW coverage.", "syllabusVersion": "ACCA Existing Structure", "available": true, "subtopics": ["essential elements of legal systems", "international business transactions", "formation and constitution of business organisations", "capital and financing", "management and administration", "insolvency and administration", "fraudulent and criminal behaviour"] }]
+                    },
+                    {
+                      "id": "acca-pm",
+                      "code": "PM",
+                      "name": "Performance Management",
+                      "description": "MIS, specialist costing, decision-making, budgeting, variance analysis, performance control, and transfer pricing.",
+                      "syllabusVersion": "ACCA Existing Structure",
+                      "available": true,
+                      "chapters": [{ "id": "acca-pm-c1", "name": "PM Syllabus Chapters", "description": "Complete PM coverage.", "syllabusVersion": "ACCA Existing Structure", "available": true, "subtopics": ["management information systems", "specialist cost and management accounting techniques", "decision-making techniques", "budgeting and control", "standard costing and variance analysis", "performance measurement and control", "divisional performance and transfer pricing"] }]
+                    },
+                    {
+                      "id": "acca-tx",
+                      "code": "TX",
+                      "name": "Taxation",
+                      "description": "Tax papers are variant-specific: provide separate options for UK, India where available, and other ACCA tax jurisdictions.",
+                      "syllabusVersion": "ACCA Existing Structure",
+                      "available": true,
+                      "note": "Variant-specific: UK, India (where available), and other ACCA tax jurisdictions.",
+                      "chapters": [{ "id": "acca-tx-c1", "name": "TX Syllabus Chapters (UK / India / Other Variants)", "description": "Complete TX coverage.", "syllabusVersion": "ACCA Existing Structure", "available": true, "subtopics": ["tax system and administration", "income tax", "corporation tax", "capital gains tax", "inheritance tax", "national insurance contributions", "VAT", "tax computations", "tax planning and compliance"] }]
+                    },
+                    {
+                      "id": "acca-fr",
+                      "code": "FR",
+                      "name": "Financial Reporting",
+                      "description": "Framework, financial statements, consolidations, associates, ratio interpretation, revenue, leases, and instruments.",
+                      "syllabusVersion": "ACCA Existing Structure",
+                      "available": true,
+                      "chapters": [{ "id": "acca-fr-c1", "name": "FR Syllabus Chapters", "description": "Complete FR coverage.", "syllabusVersion": "ACCA Existing Structure", "available": true, "subtopics": ["conceptual and regulatory framework", "accounting for transactions", "preparation of financial statements", "statements of cash flows", "consolidated financial statements", "associates and joint arrangements", "interpretation of financial statements", "revenue recognition", "leases", "financial instruments"] }]
+                    },
+                    {
+                      "id": "acca-aa",
+                      "code": "AA",
+                      "name": "Audit and Assurance",
+                      "description": "Audit framework, risk assessment, internal control, evidence, sampling, documentation, reporting, and ethics.",
+                      "syllabusVersion": "ACCA Existing Structure",
+                      "available": true,
+                      "chapters": [{ "id": "acca-aa-c1", "name": "AA Syllabus Chapters", "description": "Complete AA coverage.", "syllabusVersion": "ACCA Existing Structure", "available": true, "subtopics": ["audit framework and regulation", "planning and risk assessment", "internal control", "audit evidence", "audit procedures", "audit sampling", "audit documentation", "audit reporting", "professional ethics"] }]
+                    },
+                    {
+                      "id": "acca-fm",
+                      "code": "FM",
+                      "name": "Financial Management",
+                      "description": "FM function, markets, investment appraisal, business finance, cost of capital, valuation, risk, and working capital.",
+                      "syllabusVersion": "ACCA Existing Structure",
+                      "available": true,
+                      "chapters": [{ "id": "acca-fm-c1", "name": "FM Syllabus Chapters", "description": "Complete FM coverage.", "syllabusVersion": "ACCA Existing Structure", "available": true, "subtopics": ["financial management function", "financial markets", "investment appraisal", "business finance", "cost of capital", "business valuation", "risk management", "working capital management", "dividend policy"] }]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "acca-old-l3",
+              "name": "Level 3 – Strategic Professional (2 compulsory + 2 optional)",
+              "description": "SBL & SBR are compulsory; choose TWO optional papers from AFM, APM, ATX, AAA.",
+              "syllabusVersion": "ACCA Existing Structure",
+              "available": true,
+              "groups": [
+                {
+                  "id": "acca-old-l3-comp",
+                  "name": "Compulsory Papers (2)",
+                  "description": "SBL and SBR are compulsory.",
+                  "syllabusVersion": "ACCA Existing Structure",
+                  "available": true,
+                  "selectionRule": "compulsory",
+                  "subjects": [
+                    {
+                      "id": "acca-sbl",
+                      "code": "SBL",
+                      "name": "Strategic Business Leader (compulsory)",
+                      "description": "Leadership, governance, strategy, risk, controls, technology/analytics, change, and integrated case studies.",
+                      "syllabusVersion": "ACCA Existing Structure",
+                      "available": true,
+                      "isCompulsory": true,
+                      "chapters": [{ "id": "acca-sbl-c1", "name": "SBL Syllabus Chapters", "description": "Complete SBL coverage.", "syllabusVersion": "ACCA Existing Structure", "available": true, "subtopics": ["leadership", "governance", "strategy", "risk management", "organisational control", "technology and data analytics", "organisational culture", "change management", "project management", "professional skills", "integrated case studies"] }]
+                    },
+                    {
+                      "id": "acca-sbr",
+                      "code": "SBR",
+                      "name": "Strategic Business Reporting (compulsory)",
+                      "description": "Ethical duties, IFRS framework, revenue, leases, instruments, employee benefits, group accounting, FX, and sustainability.",
+                      "syllabusVersion": "ACCA Existing Structure",
+                      "available": true,
+                      "isCompulsory": true,
+                      "chapters": [{ "id": "acca-sbr-c1", "name": "SBR Syllabus Chapters", "description": "Complete SBR coverage.", "syllabusVersion": "ACCA Existing Structure", "available": true, "subtopics": ["professional and ethical duties", "financial reporting framework", "revenue recognition", "non-current assets", "leases", "financial instruments", "employee benefits", "income taxes", "group accounting", "foreign currency transactions", "reporting performance", "sustainability and integrated reporting"] }]
+                    }
+                  ]
+                },
+                {
+                  "id": "acca-old-l3-opt",
+                  "name": "Optional Papers – choose TWO",
+                  "description": "Select TWO optional papers.",
+                  "syllabusVersion": "ACCA Existing Structure",
+                  "available": true,
+                  "selectionRule": "choose-two",
+                  "selectionBadge": "Choose TWO",
+                  "minSelect": 2,
+                  "maxSelect": 2,
+                  "subjects": [
+                    {
+                      "id": "acca-afm",
+                      "code": "AFM",
+                      "name": "Advanced Financial Management",
+                      "description": "Financial strategy, investment appraisal, M&A, reconstruction, treasury, risk, international FM, and valuation.",
+                      "syllabusVersion": "ACCA Existing Structure",
+                      "available": true,
+                      "chapters": [{ "id": "acca-afm-c1", "name": "AFM Syllabus Chapters", "description": "Complete AFM coverage.", "syllabusVersion": "ACCA Existing Structure", "available": true, "subtopics": ["financial strategy", "advanced investment appraisal", "acquisitions and mergers", "corporate reconstruction", "treasury management", "risk management", "international financial management", "business valuation"] }]
+                    },
+                    {
+                      "id": "acca-apm",
+                      "code": "APM",
+                      "name": "Advanced Performance Management",
+                      "description": "Strategic performance management, measurement systems, budgeting, divisional performance, transfer pricing, and evaluation.",
+                      "syllabusVersion": "ACCA Existing Structure",
+                      "available": true,
+                      "chapters": [{ "id": "acca-apm-c1", "name": "APM Syllabus Chapters", "description": "Complete APM coverage.", "syllabusVersion": "ACCA Existing Structure", "available": true, "subtopics": ["strategic performance management", "performance measurement systems", "strategic planning", "budgeting and control", "divisional performance", "transfer pricing", "performance evaluation", "emerging performance management issues"] }]
+                    },
+                    {
+                      "id": "acca-atx",
+                      "code": "ATX",
+                      "name": "Advanced Taxation",
+                      "description": "Advanced tax planning, income tax, corporation tax, capital gains, inheritance tax, international tax, and ethics.",
+                      "syllabusVersion": "ACCA Existing Structure",
+                      "available": true,
+                      "chapters": [{ "id": "acca-atx-c1", "name": "ATX Syllabus Chapters", "description": "Complete ATX coverage.", "syllabusVersion": "ACCA Existing Structure", "available": true, "subtopics": ["advanced tax planning", "income tax", "corporation tax", "capital gains tax", "inheritance tax", "international taxation", "tax administration", "tax compliance and ethics"] }]
+                    },
+                    {
+                      "id": "acca-aaa",
+                      "code": "AAA",
+                      "name": "Advanced Audit and Assurance",
+                      "description": "Regulatory environment, ethics, audit planning, risk, group audits, due diligence, forensic audits, and reporting.",
+                      "syllabusVersion": "ACCA Existing Structure",
+                      "available": true,
+                      "chapters": [{ "id": "acca-aaa-c1", "name": "AAA Syllabus Chapters", "description": "Complete AAA coverage.", "syllabusVersion": "ACCA Existing Structure", "available": true, "subtopics": ["regulatory environment", "professional ethics", "audit planning", "audit risk", "group audits", "due diligence", "forensic audits", "audit reporting", "assurance engagements", "professional judgement"] }]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "acca-2027",
+          "name": "7B. New 2027 structure (Knowledge / Expertise / Strategic Professional)",
+          "description": "Final Applied Skills and existing Strategic Professional sittings are in June 2027; first new Expertise and Strategic Professional exams are in September 2027. Additional mandatory components: Essential Employability Modules; Practical Experience Requirement (PER).",
+          "syllabusVersion": "ACCA New 2027 Structure",
+          "available": true,
+          "is2027Update": true,
+          "additionalComponents": [
+            "Essential Employability Modules",
+            "Practical Experience Requirement (PER)"
+          ],
+          "levels": [
+            {
+              "id": "acca-27-foundations",
+              "name": "Entry route – Foundations (where required)",
+              "description": "Foundations entry route papers.",
+              "syllabusVersion": "ACCA New 2027 Structure",
+              "available": true,
+              "groups": [
+                {
+                  "id": "acca-27-fdn-grp",
+                  "name": "Foundations Papers",
+                  "description": "F1, F2, and F3 (where required).",
+                  "syllabusVersion": "ACCA New 2027 Structure",
+                  "available": true,
+                  "selectionRule": "optional-any",
+                  "selectionBadge": "Where Required",
+                  "subjects": [
+                    { "id": "acca-27-f1", "code": "F1", "name": "Accounts Preparation", "description": "Foundations entry route.", "syllabusVersion": "ACCA New 2027 Structure", "available": true, "chapters": [{ "id": "acca-27-f1-c1", "name": "F1 – Accounts Preparation", "description": "Entry route.", "syllabusVersion": "ACCA New 2027 Structure", "available": true, "subtopics": ["Accounts Preparation"] }] },
+                    { "id": "acca-27-f2", "code": "F2", "name": "Management Information and Costing", "description": "Foundations entry route.", "syllabusVersion": "ACCA New 2027 Structure", "available": true, "chapters": [{ "id": "acca-27-f2-c1", "name": "F2 – Management Information and Costing", "description": "Entry route.", "syllabusVersion": "ACCA New 2027 Structure", "available": true, "subtopics": ["Management Information and Costing"] }] },
+                    { "id": "acca-27-f3", "code": "F3", "name": "Decision Making with Data", "description": "Foundations entry route.", "syllabusVersion": "ACCA New 2027 Structure", "available": true, "chapters": [{ "id": "acca-27-f3-c1", "name": "F3 – Decision Making with Data", "description": "Entry route.", "syllabusVersion": "ACCA New 2027 Structure", "available": true, "subtopics": ["Decision Making with Data"] }] }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "acca-27-knowledge",
+              "name": "Level 1 – Knowledge",
+              "description": "K1, K2, and K3.",
+              "syllabusVersion": "ACCA New 2027 Structure",
+              "available": true,
+              "groups": [
+                {
+                  "id": "acca-27-know-grp",
+                  "name": "Knowledge Papers",
+                  "description": "Three Knowledge papers.",
+                  "syllabusVersion": "ACCA New 2027 Structure",
+                  "available": true,
+                  "selectionRule": "compulsory",
+                  "subjects": [
+                    { "id": "acca-27-k1", "code": "K1", "name": "Financial Accounting", "description": "2027 Knowledge level.", "syllabusVersion": "ACCA New 2027 Structure", "available": true, "chapters": [{ "id": "acca-27-k1-c1", "name": "K1 – Financial Accounting", "description": "Knowledge level.", "syllabusVersion": "ACCA New 2027 Structure", "available": true, "subtopics": ["Financial Accounting"] }] },
+                    { "id": "acca-27-k2", "code": "K2", "name": "Management Accounting", "description": "2027 Knowledge level.", "syllabusVersion": "ACCA New 2027 Structure", "available": true, "chapters": [{ "id": "acca-27-k2-c1", "name": "K2 – Management Accounting", "description": "Knowledge level.", "syllabusVersion": "ACCA New 2027 Structure", "available": true, "subtopics": ["Management Accounting"] }] },
+                    { "id": "acca-27-k3", "code": "K3", "name": "Business Law", "description": "2027 Knowledge level.", "syllabusVersion": "ACCA New 2027 Structure", "available": true, "chapters": [{ "id": "acca-27-k3-c1", "name": "K3 – Business Law", "description": "Knowledge level.", "syllabusVersion": "ACCA New 2027 Structure", "available": true, "subtopics": ["Business Law"] }] }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "acca-27-expertise",
+              "name": "Level 2 – Expertise",
+              "description": "Five Expertise papers (first exams September 2027).",
+              "syllabusVersion": "ACCA New 2027 Structure",
+              "available": true,
+              "groups": [
+                {
+                  "id": "acca-27-exp-grp",
+                  "name": "Expertise Papers",
+                  "description": "E1 through E5.",
+                  "syllabusVersion": "ACCA New 2027 Structure",
+                  "available": true,
+                  "selectionRule": "compulsory",
+                  "subjects": [
+                    { "id": "acca-27-e1", "code": "E1", "name": "Taxation", "description": "2027 Expertise level.", "syllabusVersion": "ACCA New 2027 Structure", "available": true, "chapters": [{ "id": "acca-27-e1-c1", "name": "E1 – Taxation", "description": "Expertise level.", "syllabusVersion": "ACCA New 2027 Structure", "available": true, "subtopics": ["Taxation"] }] },
+                    { "id": "acca-27-e2", "code": "E2", "name": "Financial Reporting", "description": "2027 Expertise level.", "syllabusVersion": "ACCA New 2027 Structure", "available": true, "chapters": [{ "id": "acca-27-e2-c1", "name": "E2 – Financial Reporting", "description": "Expertise level.", "syllabusVersion": "ACCA New 2027 Structure", "available": true, "subtopics": ["Financial Reporting"] }] },
+                    { "id": "acca-27-e3", "code": "E3", "name": "Audit, Risk and Control", "description": "2027 Expertise level.", "syllabusVersion": "ACCA New 2027 Structure", "available": true, "chapters": [{ "id": "acca-27-e3-c1", "name": "E3 – Audit, Risk and Control", "description": "Expertise level.", "syllabusVersion": "ACCA New 2027 Structure", "available": true, "subtopics": ["Audit, Risk and Control"] }] },
+                    { "id": "acca-27-e4", "code": "E4", "name": "Finance and Investment", "description": "2027 Expertise level.", "syllabusVersion": "ACCA New 2027 Structure", "available": true, "chapters": [{ "id": "acca-27-e4-c1", "name": "E4 – Finance and Investment", "description": "Expertise level.", "syllabusVersion": "ACCA New 2027 Structure", "available": true, "subtopics": ["Finance and Investment"] }] },
+                    { "id": "acca-27-e5", "code": "E5", "name": "Performance with Data Analysis", "description": "2027 Expertise level.", "syllabusVersion": "ACCA New 2027 Structure", "available": true, "chapters": [{ "id": "acca-27-e5-c1", "name": "E5 – Performance with Data Analysis", "description": "Expertise level.", "syllabusVersion": "ACCA New 2027 Structure", "available": true, "subtopics": ["Performance with Data Analysis"] }] }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "acca-27-strategic",
+              "name": "Level 3 – Strategic Professional",
+              "description": "S1 Business and Sustainability Reporting, S2 Strategic Business Leader, plus ONE option.",
+              "syllabusVersion": "ACCA New 2027 Structure",
+              "available": true,
+              "groups": [
+                {
+                  "id": "acca-27-sp-comp",
+                  "name": "Compulsory Papers (2)",
+                  "description": "S1 and S2 are compulsory.",
+                  "syllabusVersion": "ACCA New 2027 Structure",
+                  "available": true,
+                  "selectionRule": "compulsory",
+                  "subjects": [
+                    { "id": "acca-27-s1", "code": "S1", "name": "Business and Sustainability Reporting", "description": "Compulsory Strategic Professional paper.", "syllabusVersion": "ACCA New 2027 Structure", "available": true, "isCompulsory": true, "chapters": [{ "id": "acca-27-s1-c1", "name": "S1 – Business and Sustainability Reporting", "description": "Compulsory.", "syllabusVersion": "ACCA New 2027 Structure", "available": true, "subtopics": ["Business and Sustainability Reporting"] }] },
+                    { "id": "acca-27-s2", "code": "S2", "name": "Strategic Business Leader", "description": "Compulsory Strategic Professional paper.", "syllabusVersion": "ACCA New 2027 Structure", "available": true, "isCompulsory": true, "chapters": [{ "id": "acca-27-s2-c1", "name": "S2 – Strategic Business Leader", "description": "Compulsory.", "syllabusVersion": "ACCA New 2027 Structure", "available": true, "subtopics": ["Strategic Business Leader"] }] }
+                  ]
+                },
+                {
+                  "id": "acca-27-sp-opt",
+                  "name": "Selectable Option (choose ONE)",
+                  "description": "Choose ONE Strategic Professional option.",
+                  "syllabusVersion": "ACCA New 2027 Structure",
+                  "available": true,
+                  "selectionRule": "choose-one",
+                  "selectionBadge": "Choose ONE",
+                  "minSelect": 1,
+                  "maxSelect": 1,
+                  "subjects": [
+                    { "id": "acca-27-saa", "code": "SAA", "name": "Audit and Assurance Professional", "description": "Strategic Professional option.", "syllabusVersion": "ACCA New 2027 Structure", "available": true, "chapters": [{ "id": "acca-27-saa-c1", "name": "SAA – Audit and Assurance Professional", "description": "Option.", "syllabusVersion": "ACCA New 2027 Structure", "available": true, "subtopics": ["Audit and Assurance Professional"] }] },
+                    { "id": "acca-27-scf", "code": "SCF", "name": "Corporate Finance Professional", "description": "Strategic Professional option.", "syllabusVersion": "ACCA New 2027 Structure", "available": true, "chapters": [{ "id": "acca-27-scf-c1", "name": "SCF – Corporate Finance Professional", "description": "Option.", "syllabusVersion": "ACCA New 2027 Structure", "available": true, "subtopics": ["Corporate Finance Professional"] }] },
+                    { "id": "acca-27-sds", "code": "SDS", "name": "Data Science Professional", "description": "Strategic Professional option.", "syllabusVersion": "ACCA New 2027 Structure", "available": true, "chapters": [{ "id": "acca-27-sds-c1", "name": "SDS – Data Science Professional", "description": "Option.", "syllabusVersion": "ACCA New 2027 Structure", "available": true, "subtopics": ["Data Science Professional"] }] },
+                    { "id": "acca-27-spi", "code": "SPI", "name": "Performance and Insights Professional", "description": "Strategic Professional option.", "syllabusVersion": "ACCA New 2027 Structure", "available": true, "chapters": [{ "id": "acca-27-spi-c1", "name": "SPI – Performance and Insights Professional", "description": "Option.", "syllabusVersion": "ACCA New 2027 Structure", "available": true, "subtopics": ["Performance and Insights Professional"] }] },
+                    { "id": "acca-27-sta", "code": "STA", "name": "Taxation Advisory Professional", "description": "Strategic Professional option.", "syllabusVersion": "ACCA New 2027 Structure", "available": true, "chapters": [{ "id": "acca-27-sta-c1", "name": "STA – Taxation Advisory Professional", "description": "Option.", "syllabusVersion": "ACCA New 2027 Structure", "available": true, "subtopics": ["Taxation Advisory Professional"] }] }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

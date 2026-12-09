@@ -95,7 +95,18 @@ export const Navbar: React.FC<NavbarProps> = ({
         </a>
 
         {/* Desktop Navigation Links */}
-        <nav aria-label="Primary" className="hidden lg:flex items-center gap-3.5 xl:gap-5 text-xs xl:text-sm font-medium text-slate shrink-0">
+        <nav aria-label="Primary" className="hidden lg:flex items-center gap-3 xl:gap-4 text-xs font-medium text-slate shrink-0">
+          <a
+            href="#/courses"
+            onClick={(e) => {
+              e.preventDefault();
+              handleNavClick('courses');
+            }}
+            aria-current={activePage === 'courses' || activePage === 'qualification' ? 'page' : undefined}
+            className={navLinkClass(activePage === 'courses' || activePage === 'qualification')}
+          >
+            Courses
+          </a>
           <a
             href="#/marketplace"
             onClick={(e) => {
@@ -248,6 +259,22 @@ export const Navbar: React.FC<NavbarProps> = ({
       {mobileMenuOpen && (
         <div className="md:hidden bg-white border-b border-divider px-6 py-5 shadow-elevated">
           <nav aria-label="Mobile" className="flex flex-col space-y-3 pb-4 border-b border-divider text-sm font-medium">
+            <button
+              type="button"
+              onClick={() => handleNavClick('courses')}
+              aria-current={activePage === 'courses' || activePage === 'qualification' ? 'page' : undefined}
+              className={`text-left py-1 font-medium ${activePage === 'courses' || activePage === 'qualification' ? 'text-midnight font-bold' : 'text-slate hover:text-midnight'}`}
+            >
+              Courses (7 Qualifications)
+            </button>
+            <button
+              type="button"
+              onClick={() => handleNavClick('learning-plan')}
+              aria-current={activePage === 'learning-plan' ? 'page' : undefined}
+              className={`text-left py-1 font-medium ${activePage === 'learning-plan' ? 'text-midnight font-bold' : 'text-slate hover:text-midnight'}`}
+            >
+              Build Your Learning Plan
+            </button>
             <button
               type="button"
               onClick={() => handleNavClick('home', 'marketplace')}
