@@ -213,7 +213,7 @@ export const Navbar: React.FC<NavbarProps> = ({
           >
             <LogIn className="w-3.5 h-3.5 text-champagne-dark" />
             <span className="whitespace-nowrap">
-              {currentUser ? `${currentUser.role === 'teacher' ? 'Teacher' : 'Student'} Portal` : 'Login'}
+              {currentUser ? (currentUser.role === 'teacher' ? 'Teacher' : 'Student') : 'Login'}
             </span>
           </button>
         </div>
