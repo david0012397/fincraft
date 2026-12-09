@@ -91,7 +91,7 @@ export const EducatorSection: React.FC<EducatorSectionProps> = ({
               onClick={onOpenApplication}
               className="px-8 py-4 text-sm font-bold text-midnight bg-champagne hover:bg-champagne/90 active:scale-[0.99] rounded-xl transition-all shadow-glow-champagne flex items-center gap-2 group"
             >
-              <span>Become a FinCraft Expert</span>
+              <span>Become a CRK1 Expert</span>
               <ArrowRight className="w-4 h-4 text-midnight transition-transform group-hover:translate-x-1" />
             </button>
             <span className="text-[11px] text-slate-400 mt-2">
@@ -157,7 +157,7 @@ export const EducatorSection: React.FC<EducatorSectionProps> = ({
                 onClick={onOpenApplication}
                 className="mt-6 w-full py-2.5 text-xs font-bold text-midnight bg-white hover:bg-slate-100 rounded-lg transition-colors text-center"
               >
-                Apply as a FinCraft Expert &rarr;
+                Apply as a CRK1 Expert &rarr;
               </button>
             </div>
           </div>

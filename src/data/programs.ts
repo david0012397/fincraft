@@ -345,7 +345,7 @@ export const PARTNERSHIP_PROGRAMS: PartnershipProgram[] = [
     subtitle: 'Chapter-Level Specialist Augmentation & Student Success Alliances',
     audience: 'CPA/CFA/CMA Prep Centers, Study Hubs & Regional Academies',
     summary:
-      'Do not lose pass rates over two notoriously difficult chapters. Partner with FinCraft to plug verified practicing specialists into your student ecosystem for targeted high-failure-rate topics like Derivatives, Consolidation, or Leases.',
+      'Do not lose pass rates over two notoriously difficult chapters. Partner with CRK1 to plug verified practicing specialists into your student ecosystem for targeted high-failure-rate topics like Derivatives, Consolidation, or Leases.',
     keyDeliverables: [
       'Chapter-Specialist Augmentation: Provide students with 1-on-1 rescue clinics on your toughest syllabus chapters',
       'Diagnostic Co-Branding: Offer incoming batches a structured Learning Style & Chapter Readiness diagnostic',

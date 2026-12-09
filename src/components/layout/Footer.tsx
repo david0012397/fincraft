@@ -33,7 +33,7 @@ export const Footer: React.FC<FooterProps> = ({
                 </svg>
               </div>
               <span className="text-xl font-bold tracking-tight text-midnight">
-                Fin<span className="text-champagne font-serif italic text-2xl ml-0.5">Craft</span>
+                CRK<span className="text-champagne font-serif italic text-2xl ml-0.5">1</span>
               </span>
             </div>
 
@@ -48,10 +48,10 @@ export const Footer: React.FC<FooterProps> = ({
                 Prototype Inquiries & Support
               </div>
               <a
-                href="mailto:hello@fincraft.example"
+                href="mailto:hello@crk1.example"
                 className="text-xs font-semibold text-midnight hover:text-champagne-dark underline decoration-champagne"
               >
-                hello@fincraft.example
+                hello@crk1.example
               </a>
             </div>
           </div>
@@ -97,6 +97,15 @@ export const Footer: React.FC<FooterProps> = ({
                   My Bookings & Portal
                 </button>
               </li>
+              <li>
+                <button
+                  type="button"
+                  onClick={() => onNavigate('login')}
+                  className="hover:text-midnight transition-colors text-left"
+                >
+                  Student &amp; Teacher Login
+                </button>
+              </li>
             </ul>
           </div>
 
@@ -108,12 +117,12 @@ export const Footer: React.FC<FooterProps> = ({
             <ul className="space-y-2 text-xs text-slate-muted font-medium">
               <li>
                 <button onClick={onOpenExpertModal} className="hover:text-midnight transition-colors">
-                  Join FinCraft as an Expert
+                  Join CRK1 as an Expert
                 </button>
               </li>
               <li>
                 <button onClick={() => onNavigate('home', 'experts')} className="hover:text-midnight transition-colors">
-                  Why Teach With FinCraft
+                  Why Teach With CRK1
                 </button>
               </li>
               <li>
@@ -197,11 +206,11 @@ export const Footer: React.FC<FooterProps> = ({
         {/* Bottom Bar & Legal Disclaimer */}
         <div className="pt-8 flex flex-col md:flex-row items-center justify-between gap-4 text-[11px] text-slate-light text-center md:text-left">
           <div>
-            &copy; {new Date().getFullYear()} FinCraft Education Technologies. All rights reserved.
+            &copy; {new Date().getFullYear()} CRK1 Education Technologies. All rights reserved.
           </div>
 
           <div className="max-w-xl text-[10px] leading-relaxed text-slate-light">
-            FinCraft is an independent education marketplace. CPA, CFA, CMA, and other certification trademarks are the property of AICPA, CFA Institute, CPA Australia, CPA Canada, and IMA respectively. FinCraft is not affiliated with or endorsed by these bodies. All profiles and bookings on this site represent demonstrative prototype content.
+            CRK1 is an independent education marketplace. CPA, CFA, CMA, and other certification trademarks are the property of AICPA, CFA Institute, CPA Australia, CPA Canada, and IMA respectively. CRK1 is not affiliated with or endorsed by these bodies. All profiles and bookings on this site represent demonstrative prototype content.
           </div>
         </div>
       </div>

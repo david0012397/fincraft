@@ -74,7 +74,7 @@ export const EducatorApplicationModal: React.FC<EducatorApplicationModalProps> =
       setStrongestChapters(strongestChapters.filter((c) => c !== chapter));
     } else {
       if (strongestChapters.length >= 2) {
-        alert('You can select a maximum of 2 signature chapters. FinCraft is built on radical chapter specialization.');
+        alert('You can select a maximum of 2 signature chapters. CRK1 is built on radical chapter specialization.');
         return;
       }
       setStrongestChapters([...strongestChapters, chapter]);
@@ -147,7 +147,7 @@ export const EducatorApplicationModal: React.FC<EducatorApplicationModalProps> =
               </span>
             </div>
             <h2 id="educator-app-title" className="text-base font-bold text-midnight mt-0.5">
-              {step < 5 ? 'Apply to Teach as a FinCraft Expert' : 'Application Received — Verification Pending'}
+              {step < 5 ? 'Apply to Teach as a CRK1 Expert' : 'Application Received — Verification Pending'}
             </h2>
           </div>
 
@@ -313,7 +313,7 @@ export const EducatorApplicationModal: React.FC<EducatorApplicationModalProps> =
                   </span>
                 </div>
                 <p className="text-slate-muted mt-0.5">
-                  FinCraft forbids generalist teaching. You may only select the maximum 2 chapters where your conceptual command is absolute.
+                  CRK1 forbids generalist teaching. You may only select the maximum 2 chapters where your conceptual command is absolute.
                 </p>
               </div>
 
@@ -407,7 +407,7 @@ export const EducatorApplicationModal: React.FC<EducatorApplicationModalProps> =
                     onChange={(e) => setExpectedRate(Number(e.target.value))}
                     className="bg-white border border-champagne-border rounded-xl p-2.5 text-base font-bold text-midnight w-44"
                   />
-                  <span className="text-slate-muted">Standard FinCraft specialist range: ₹1,299 – ₹2,499</span>
+                  <span className="text-slate-muted">Standard CRK1 specialist range: ₹1,299 – ₹2,499</span>
                 </div>
               </div>
 

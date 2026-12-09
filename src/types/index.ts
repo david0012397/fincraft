@@ -1,4 +1,15 @@
-export type PageRoute = 'home' | 'students' | 'trainings' | 'placements' | 'partnerships';
+export type PageRoute = 'home' | 'students' | 'trainings' | 'placements' | 'partnerships' | 'login';
+
+export type AuthRole = 'student' | 'teacher';
+
+export interface AuthUser {
+  id: string;
+  role: AuthRole;
+  name: string;
+  email: string;
+  credentialOrTarget?: string;
+  signedInAt: string;
+}
 
 export type CertificationId = 
   | 'US CPA'

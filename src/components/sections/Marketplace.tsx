@@ -281,7 +281,7 @@ export const Marketplace: React.FC<MarketplaceProps> = ({
           <Info className="w-4 h-4 text-champagne-dark shrink-0 mt-0.5" />
           <div>
             <span className="font-semibold text-midnight">Prototype Demonstration Notice:</span>{' '}
-            All six profiles are illustrative demonstration models created to showcase FinCraft's chapter-specialist marketplace architecture. 
+            All six profiles are illustrative demonstration models created to showcase CRK1's chapter-specialist marketplace architecture. 
             No live bookings or financial transactions are executed in this demonstration prototype.
           </div>
         </div>

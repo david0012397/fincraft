@@ -358,7 +358,7 @@ export const StudentDashboardModal: React.FC<StudentDashboardModalProps> = ({
                   Interactive Chapter Confidence & Readiness Matrix
                 </h3>
                 <p className="text-slate-muted mt-0.5">
-                  FinCraft is designed for chapter mastery, not just buying tutor hours. Click any chapter to update your current preparation state.
+                  CRK1 is designed for chapter mastery, not just buying tutor hours. Click any chapter to update your current preparation state.
                 </p>
               </div>
 
@@ -446,7 +446,7 @@ export const StudentDashboardModal: React.FC<StudentDashboardModalProps> = ({
 
         {/* Footer */}
         <div className="p-4 border-t border-divider bg-alabaster flex flex-wrap items-center justify-between gap-2 text-xs">
-          <span className="text-slate-muted">FinCraft Continuous Mastery Architecture</span>
+          <span className="text-slate-muted">CRK1 Continuous Mastery Architecture</span>
           <div className="flex items-center gap-2">
             {onOpenFullStudentsPortal && (
               <button

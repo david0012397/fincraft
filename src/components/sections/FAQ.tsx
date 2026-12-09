@@ -8,16 +8,16 @@ interface FAQItem {
 
 const FAQ_ITEMS: FAQItem[] = [
   {
-    question: 'What makes FinCraft different from traditional coaching?',
-    answer: 'Traditional coaching institutions charge ₹1.5L–₹5L for full-syllabus packages where a single instructor teaches 16+ diverse chapters at a generic batch pace. FinCraft disaggregates the syllabus into a chapter-level marketplace: you discover and book verified practicing finance specialists who teach only the exact 1 or 2 chapters you are struggling with, in live 1-on-1 sessions.'
+    question: 'What makes CRK1 different from traditional coaching?',
+    answer: 'Traditional coaching institutions charge ₹1.5L–₹5L for full-syllabus packages where a single instructor teaches 16+ diverse chapters at a generic batch pace. CRK1 disaggregates the syllabus into a chapter-level marketplace: you discover and book verified practicing finance specialists who teach only the exact 1 or 2 chapters you are struggling with, in live 1-on-1 sessions.'
   },
   {
     question: 'Can I book just one chapter?',
-    answer: 'Yes! That is the core premise of FinCraft. If you understand 90% of your syllabus and only need targeted breakthrough clarity on ASC 230 Cash Flows or IFRS 10 Consolidation, you book a single 60-minute session for that specific chapter without paying for an entire course.'
+    answer: 'Yes! That is the core premise of CRK1. If you understand 90% of your syllabus and only need targeted breakthrough clarity on ASC 230 Cash Flows or IFRS 10 Consolidation, you book a single 60-minute session for that specific chapter without paying for an entire course.'
   },
   {
-    question: 'Who teaches on FinCraft?',
-    answer: 'FinCraft specialists are practicing finance professionals across India holding premier qualifications (Chartered Accountants, US CPAs, Australian CPAs, Canadian CPAs, CFA Charterholders, and US CMAs) with senior experience at Big Four accounting firms, investment banks, and multinational corporate finance divisions.'
+    question: 'Who teaches on CRK1?',
+    answer: 'CRK1 specialists are practicing finance professionals across India holding premier qualifications (Chartered Accountants, US CPAs, Australian CPAs, Canadian CPAs, CFA Charterholders, and US CMAs) with senior experience at Big Four accounting firms, investment banks, and multinational corporate finance divisions.'
   },
   {
     question: 'How will specialists be verified?',
@@ -33,11 +33,11 @@ const FAQ_ITEMS: FAQItem[] = [
   },
   {
     question: 'Do I need to purchase an entire course?',
-    answer: 'Never. FinCraft has zero full-course lock-in, recurring subscription requirements, or batch commitments. You pay per individual session as and when you need conceptual help.'
+    answer: 'Never. CRK1 has zero full-course lock-in, recurring subscription requirements, or batch commitments. You pay per individual session as and when you need conceptual help.'
   },
   {
-    question: 'Does FinCraft guarantee exam success?',
-    answer: 'FinCraft does not make exaggerated or false pass-rate guarantees. Passing rigorous international examinations requires disciplined individual study, problem practice, and conceptual clarity. What FinCraft guarantees is access to a practicing subject-matter specialist dedicated to breaking down your target chapter until it makes sense.'
+    question: 'Does CRK1 guarantee exam success?',
+    answer: 'CRK1 does not make exaggerated or false pass-rate guarantees. Passing rigorous international examinations requires disciplined individual study, problem practice, and conceptual clarity. What CRK1 guarantees is access to a practicing subject-matter specialist dedicated to breaking down your target chapter until it makes sense.'
   },
   {
     question: 'Can I become a freelance specialist?',
@@ -45,7 +45,7 @@ const FAQ_ITEMS: FAQItem[] = [
   },
   {
     question: 'Which certifications are supported?',
-    answer: 'FinCraft currently supports five premier international finance qualifications: US CPA, Australian CPA, Canadian CPA, CFA (Chartered Financial Analyst), and US CMA (Certified Management Accountant).'
+    answer: 'CRK1 currently supports five premier international finance qualifications: US CPA, Australian CPA, Canadian CPA, CFA (Chartered Financial Analyst), and US CMA (Certified Management Accountant).'
   }
 ];
 
@@ -67,7 +67,7 @@ export const FAQ: React.FC = () => {
             <span>Frequently Asked Questions</span>
           </div>
           <h2 className="text-3xl sm:text-4xl font-bold text-midnight tracking-tight mb-4">
-            Everything You Need to Know About FinCraft.
+            Everything You Need to Know About CRK1.
           </h2>
           <p className="text-sm sm:text-base text-slate-muted">
             Clear, honest answers about our chapter marketplace, specialist standards, and booking process.

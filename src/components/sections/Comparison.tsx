@@ -97,12 +97,12 @@ export const Comparison: React.FC = () => {
             </div>
           </div>
 
-          {/* Right Card: FinCraft (Elevated Champagne & Midnight Accents) */}
+          {/* Right Card: CRK1 (Elevated Champagne & Midnight Accents) */}
           <div className="bg-white rounded-2xl border-2 border-champagne/40 p-8 sm:p-10 flex flex-col justify-between shadow-floating relative overflow-hidden">
             {/* Top highlight ribbon */}
             <div className="absolute top-0 right-0 bg-midnight text-white text-[11px] font-bold px-4 py-1 rounded-bl-xl tracking-wider uppercase flex items-center gap-1.5">
               <Zap className="w-3 h-3 text-champagne" />
-              <span>The FinCraft Way</span>
+              <span>The CRK1 Way</span>
             </div>
 
             <div>

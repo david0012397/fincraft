@@ -17,6 +17,7 @@ import { StudentsPage } from './components/pages/StudentsPage';
 import { TrainingsPage } from './components/pages/TrainingsPage';
 import { PlacementsPage } from './components/pages/PlacementsPage';
 import { PartnershipsPage } from './components/pages/PartnershipsPage';
+import { LoginPage } from './components/pages/LoginPage';
 
 // Modals and Drawers
 import { BookingDrawer } from './components/booking/BookingDrawer';
@@ -46,7 +47,8 @@ import {
   PageRoute,
   TrainingInquiry,
   PlacementSubmission,
-  PartnershipInquiry
+  PartnershipInquiry,
+  AuthUser
 } from './types';
 import { Sparkles } from 'lucide-react';
 
@@ -56,6 +58,7 @@ function resolveRouteFromHash(): PageRoute {
   if (hash.startsWith('trainings')) return 'trainings';
   if (hash.startsWith('placements')) return 'placements';
   if (hash.startsWith('partnerships')) return 'partnerships';
+  if (hash.startsWith('login')) return 'login';
   return 'home';
 }
 
@@ -83,6 +86,34 @@ export function App() {
   const [isDiagnosticOpen, setIsDiagnosticOpen] = useState(false);
   const [isExpertModalOpen, setIsExpertModalOpen] = useState(false);
   const [isDashboardOpen, setIsDashboardOpen] = useState(false);
+  const [currentUser, setCurrentUser] = useState<AuthUser | null>(() => {
+    try {
+      const raw = localStorage.getItem('crk1_auth_user');
+      return raw ? (JSON.parse(raw) as AuthUser) : null;
+    } catch {
+      return null;
+    }
+  });
+
+  const handleLoginSuccess = (user: AuthUser) => {
+    setCurrentUser(user);
+    try {
+      localStorage.setItem('crk1_auth_user', JSON.stringify(user));
+    } catch {
+      // ignore storage errors
+    }
+    showToast(`Signed in as ${user.name} (${user.role === 'teacher' ? 'Teacher' : 'Student'})`);
+  };
+
+  const handleLogout = () => {
+    setCurrentUser(null);
+    try {
+      localStorage.removeItem('crk1_auth_user');
+    } catch {
+      // ignore
+    }
+    showToast('Signed out of CRK1.');
+  };
 
   // Instant match filters passed to Marketplace
   const [marketplaceFilters, setMarketplaceFilters] = useState<{
@@ -202,6 +233,7 @@ export function App() {
         onOpenExpertModal={() => setIsExpertModalOpen(true)}
         onOpenDashboard={() => setIsDashboardOpen(true)}
         bookingCount={bookings.filter((b) => b.status === 'confirmed').length}
+        currentUser={currentUser}
       />
 
       <main className="flex-1">
@@ -249,6 +281,17 @@ export function App() {
 
             <FAQ />
           </>
+        )}
+
+        {activePage === 'login' && (
+          <LoginPage
+            currentUser={currentUser}
+            onLoginSuccess={handleLoginSuccess}
+            onLogout={handleLogout}
+            onNavigate={handleNavigate}
+            onOpenExpertModal={() => setIsExpertModalOpen(true)}
+            onOpenDashboard={() => setIsDashboardOpen(true)}
+          />
         )}
 
         {activePage === 'students' && (

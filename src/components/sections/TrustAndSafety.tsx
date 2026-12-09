@@ -16,7 +16,7 @@ export const TrustAndSafety: React.FC = () => {
             Built on Rigor, Transparency, and Safety.
           </h2>
           <p className="text-sm sm:text-base text-slate-muted max-w-2xl mx-auto">
-            How the FinCraft operational platform intends to assess qualifications, protect students, and uphold absolute academic integrity.
+            How the CRK1 operational platform intends to assess qualifications, protect students, and uphold absolute academic integrity.
           </p>
         </div>
 
@@ -91,7 +91,7 @@ export const TrustAndSafety: React.FC = () => {
               Certification Body Independence
             </h3>
             <p className="text-xs text-slate-muted leading-relaxed">
-              FinCraft is an independent talent marketplace. AICPA, CFA Institute, CPA Australia, and IMA do not endorse, sponsor, or administer this platform.
+              CRK1 is an independent talent marketplace. AICPA, CFA Institute, CPA Australia, and IMA do not endorse, sponsor, or administer this platform.
             </p>
           </div>
 

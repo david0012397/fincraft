@@ -92,7 +92,7 @@ export const BookingDrawer: React.FC<BookingDrawerProps> = ({
       status: 'confirmed',
       createdAt: new Date().toISOString(),
       studentNote: studentNote.trim() || undefined,
-      meetingLinkPlaceholder: `https://meet.fincraft.example/${newRef.toLowerCase()}`,
+      meetingLinkPlaceholder: `https://meet.crk1.example/${newRef.toLowerCase()}`,
       isDemo: true
     };
 
@@ -559,7 +559,7 @@ export const BookingDrawer: React.FC<BookingDrawerProps> = ({
                     onClick={onClose}
                     className="w-full py-2.5 text-xs font-semibold text-slate-muted hover:text-midnight transition-colors"
                   >
-                    Return to FinCraft
+                    Return to CRK1
                   </button>
                 </div>
               </div>

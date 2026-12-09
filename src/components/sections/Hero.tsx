@@ -94,7 +94,7 @@ export const Hero: React.FC<HeroProps> = ({
                 onClick={onOpenEducator}
                 className="font-semibold text-midnight hover:text-champagne-dark underline decoration-champagne underline-offset-4 transition-colors"
               >
-                Join FinCraft as an Expert &rarr;
+                Join CRK1 as an Expert &rarr;
               </button>
             </div>
 

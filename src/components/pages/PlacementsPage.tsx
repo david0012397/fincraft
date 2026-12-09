@@ -105,7 +105,7 @@ export const PlacementsPage: React.FC<PlacementsPageProps> = ({
 
               <p className="text-base sm:text-lg text-slate-muted leading-relaxed max-w-2xl mb-8">
                 Resumes alone don't prove whether a candidate truly understands ASC 842 leases, multi-tier
-                consolidation, or 3-statement linkages. FinCraft's Placement Cell bridges verified chapter mastery,
+                consolidation, or 3-statement linkages. CRK1's Placement Cell bridges verified chapter mastery,
                 technical interview simulations, and hiring pipelines across Big Four GCCs, IB desks, and FP&A teams.
               </p>
 
@@ -201,7 +201,7 @@ export const PlacementsPage: React.FC<PlacementsPageProps> = ({
               Structured Pipelines Mapped to Real Finance Desks.
             </h2>
             <p className="text-sm text-slate-muted">
-              Note: FinCraft does not fabricate active corporate employer endorsements or guaranteed placement percentages. Below are the target domain pipelines our Phase 02 placement architecture is engineered to serve.
+              Note: CRK1 does not fabricate active corporate employer endorsements or guaranteed placement percentages. Below are the target domain pipelines our Phase 02 placement architecture is engineered to serve.
             </p>
           </div>
 

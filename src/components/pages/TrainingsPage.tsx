@@ -253,7 +253,7 @@ export const TrainingsPage: React.FC<TrainingsPageProps> = ({
               What Modern Finance Employers Screen For Beyond the Exam.
             </h2>
             <p className="text-sm sm:text-base text-slate-muted">
-              Every FinCraft training program pairs technical accounting rules with tangible workplace deliverables.
+              Every CRK1 training program pairs technical accounting rules with tangible workplace deliverables.
             </p>
           </div>
 

@@ -164,7 +164,7 @@ export const StudentsPage: React.FC<StudentsPageProps> = ({
     onAddLecture(courseId, {
       title: newLecTitle.trim(),
       chapter: newLecChapter.trim() || 'Core Syllabus Revision',
-      expertName: newLecExpert.trim() || 'FinCraft Chapter Expert',
+      expertName: newLecExpert.trim() || 'CRK1 Chapter Expert',
       scheduledDate: newLecDate,
       scheduledTime: newLecTime,
       durationMins: 60,

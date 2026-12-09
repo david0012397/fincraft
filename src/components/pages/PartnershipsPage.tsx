@@ -65,7 +65,7 @@ export const PartnershipsPage: React.FC<PartnershipsPageProps> = ({
             </div>
 
             <h1 className="text-3xl sm:text-5xl font-bold text-midnight tracking-tight leading-[1.14] mb-5">
-              Partner With FinCraft Across Academia,{' '}
+              Partner With CRK1 Across Academia,{' '}
               <span className="font-serif italic font-normal underline decoration-champagne decoration-2 underline-offset-8">
                 Enterprises & Institutes.
               </span>

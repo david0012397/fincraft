@@ -32,7 +32,7 @@ const INITIAL_BOOKINGS: Booking[] = [
     status: 'confirmed',
     createdAt: '2026-11-25T14:20:00Z',
     studentNote: 'Need help with indirect method operating activities reconciliation and non-cash items.',
-    meetingLinkPlaceholder: 'https://meet.fincraft.example/fc-2026-9182',
+    meetingLinkPlaceholder: 'https://meet.crk1.example/fc-2026-9182',
     isDemo: true
   }
 ];

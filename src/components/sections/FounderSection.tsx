@@ -16,7 +16,7 @@ export const FounderSection: React.FC = () => {
             Designed With the Understanding That Finance Demands.
           </h2>
           <p className="text-base sm:text-lg text-slate-muted leading-relaxed">
-            At the heart of FinCraft is an academic and professional standard shaped by real examination experience, 
+            At the heart of CRK1 is an academic and professional standard shaped by real examination experience, 
             professional practice, and more than a decade of teaching.
           </p>
         </div>
@@ -93,7 +93,7 @@ export const FounderSection: React.FC = () => {
             </div>
 
             <div className="mt-8 pt-4 border-t border-divider text-[11px] text-slate-muted flex items-center justify-between">
-              <span>Shaping FinCraft's Quality & Vetting</span>
+              <span>Shaping CRK1's Quality & Vetting</span>
               <span className="font-bold text-midnight">Practice Since 2013</span>
             </div>
           </div>

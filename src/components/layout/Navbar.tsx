@@ -4,9 +4,10 @@ import {
   Menu,
   X,
   Calendar,
-  GraduationCap
+  GraduationCap,
+  LogIn
 } from 'lucide-react';
-import { PageRoute } from '../../types';
+import { AuthUser, PageRoute } from '../../types';
 
 interface NavbarProps {
   activePage: PageRoute;
@@ -15,6 +16,7 @@ interface NavbarProps {
   onOpenExpertModal: () => void;
   onOpenDashboard: () => void;
   bookingCount: number;
+  currentUser: AuthUser | null;
 }
 
 export const Navbar: React.FC<NavbarProps> = ({
@@ -23,7 +25,8 @@ export const Navbar: React.FC<NavbarProps> = ({
   onOpenDiagnostic,
   onOpenExpertModal,
   onOpenDashboard,
-  bookingCount
+  bookingCount,
+  currentUser
 }) => {
   const [isScrolled, setIsScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
@@ -65,7 +68,7 @@ export const Navbar: React.FC<NavbarProps> = ({
             handleNavClick('home');
           }}
           className="flex items-center gap-2.5 group shrink-0 focus-visible:ring-2 focus-visible:ring-midnight focus-visible:rounded"
-          aria-label="FinCraft Homepage"
+          aria-label="CRK1 Homepage"
         >
           <div className="relative w-9 h-9 sm:w-10 sm:h-10 rounded-lg bg-midnight flex items-center justify-center shadow-subtle transition-transform duration-200 group-hover:scale-105 border border-midnight-soft">
             <svg
@@ -83,7 +86,7 @@ export const Navbar: React.FC<NavbarProps> = ({
           </div>
           <div>
             <span className="text-lg sm:text-xl font-bold tracking-tight text-midnight">
-              Fin<span className="text-champagne font-serif italic font-normal text-xl sm:text-2xl ml-0.5">Craft</span>
+              CRK<span className="text-champagne font-serif italic font-normal text-xl sm:text-2xl ml-0.5">1</span>
             </span>
             <span className="hidden xl:block text-[10px] tracking-wider uppercase text-slate-muted font-medium">
               Learn From Those Who Master It
@@ -198,6 +201,21 @@ export const Navbar: React.FC<NavbarProps> = ({
             <GraduationCap className="w-3.5 h-3.5 text-champagne" />
             <span className="whitespace-nowrap">Join as Expert</span>
           </button>
+
+          <button
+            type="button"
+            onClick={() => handleNavClick('login')}
+            className={`flex items-center gap-1.5 px-3 py-1.5 xl:px-3.5 xl:py-2 text-xs font-semibold rounded-full border transition-colors duration-150 shrink-0 ${
+              activePage === 'login'
+                ? 'bg-midnight text-white border-midnight'
+                : 'bg-white text-midnight border-divider hover:bg-slate-50'
+            }`}
+          >
+            <LogIn className="w-3.5 h-3.5 text-champagne-dark" />
+            <span className="whitespace-nowrap">
+              {currentUser ? `${currentUser.role === 'teacher' ? 'Teacher' : 'Student'} Portal` : 'Login'}
+            </span>
+          </button>
         </div>
 
         {/* Mobile Hamburger Toggle */}
@@ -306,7 +324,17 @@ export const Navbar: React.FC<NavbarProps> = ({
               className="w-full py-2.5 px-4 text-xs font-semibold text-white bg-midnight hover:bg-midnight-soft rounded-lg flex items-center justify-center gap-2"
             >
               <GraduationCap className="w-4 h-4 text-champagne" />
-              Join as FinCraft Expert
+              Join as CRK1 Expert
+            </button>
+            <button
+              type="button"
+              onClick={() => handleNavClick('login')}
+              className="w-full py-2.5 px-4 text-xs font-semibold text-midnight bg-white border border-divider rounded-lg flex items-center justify-center gap-2"
+            >
+              <LogIn className="w-4 h-4 text-champagne-dark" />
+              {currentUser
+                ? `${currentUser.role === 'teacher' ? 'Teacher' : 'Student'} Portal (${currentUser.name})`
+                : 'Student & Teacher Login'}
             </button>
           </div>
         </div>
