@@ -46,11 +46,14 @@ export { app, auth, db, storage, googleProvider };
 
 export function mapFirebaseAuthError(codeOrMsg: string): string {
   const code = codeOrMsg || '';
-  if (code.includes('auth/invalid-credential') || code.includes('auth/wrong-password')) {
-    return 'Incorrect email or password. Please check your credentials and try again.';
-  }
   if (code.includes('auth/user-not-found')) {
-    return 'No account found with this email address.';
+    return 'Account does not exist. Please sign up first.';
+  }
+  if (code.includes('auth/wrong-password')) {
+    return 'Incorrect password.';
+  }
+  if (code.includes('auth/invalid-credential')) {
+    return 'Incorrect password or unregistered email. Please check your credentials or sign up first.';
   }
   if (code.includes('auth/email-already-in-use')) {
     return 'An account with this email already exists. Please sign in instead.';
@@ -61,6 +64,9 @@ export function mapFirebaseAuthError(codeOrMsg: string): string {
   if (code.includes('auth/invalid-email')) {
     return 'Please enter a valid email address.';
   }
+  if (code.includes('auth/popup-blocked')) {
+    return 'Google sign-in popup was blocked by your browser. Please allow popups and try again.';
+  }
   if (code.includes('auth/popup-closed-by-user')) {
     return 'Google sign-in popup was closed before completing authentication.';
   }
@@ -68,7 +74,7 @@ export function mapFirebaseAuthError(codeOrMsg: string): string {
     return 'Too many attempts. Please wait a few minutes and try again.';
   }
   if (code.includes('auth/user-disabled')) {
-    return 'This account has been disabled by an administrator. Please contact support.';
+    return 'Your account is not authorized. Please contact support.';
   }
   return codeOrMsg || 'Authentication failed. Please try again.';
 }

@@ -17,7 +17,6 @@ import { StudentsPage } from './components/pages/StudentsPage';
 import { TrainingsPage } from './components/pages/TrainingsPage';
 import { PlacementsPage } from './components/pages/PlacementsPage';
 import { PartnershipsPage } from './components/pages/PartnershipsPage';
-import { LoginPage } from './components/pages/LoginPage';
 import { CourseExplorerSection } from './components/courses/CourseExplorerSection';
 import { QualificationDetailPage } from './components/pages/QualificationDetailPage';
 import { LearningPlanBuilder, LearningPlanPrefill } from './components/courses/LearningPlanBuilder';
@@ -28,6 +27,7 @@ import { PortalCourseDetailPage } from './components/portal/PortalCourseDetailPa
 import { CourseLearningPage } from './components/portal/CourseLearningPage';
 import { StudentPortalPage } from './components/portal/StudentPortalPage';
 import { AdminPortalPage } from './components/portal/AdminPortalPage';
+import { TeacherPortalPage } from './components/portal/TeacherPortalPage';
 
 // Modals and Drawers
 import { BookingDrawer } from './components/booking/BookingDrawer';
@@ -77,6 +77,7 @@ function resolveRouteFromHash(): { page: PageRoute; qualSlug?: string; portalCou
   if (hash.startsWith('portal-login')) return { page: 'portal-login' };
   if (hash.startsWith('explore-courses')) return { page: 'explore-courses' };
   if (hash.startsWith('portal-admin')) return { page: 'portal-admin' };
+  if (hash.startsWith('teacher')) return { page: 'teacher' };
   if (hash.startsWith('courses/')) {
     const slug = hash.slice('courses/'.length).split('?')[0].replace(/\/$/, '');
     if (slug) return { page: 'qualification', qualSlug: slug };
@@ -378,18 +379,29 @@ function AppInner() {
           </section>
         )}
 
-        {activePage === 'portal-login' && (
+        {(activePage === 'portal-login' || activePage === 'login') && (
           <PortalAuthPage
-            onSuccessRedirect={(courseId) => {
+            onSuccessRedirect={(prof, courseId) => {
               if (courseId) {
                 setActivePortalCourseId(courseId);
                 setActivePage('portal-course');
                 window.location.hash = `#/portal/course/${courseId}`;
+              } else if (prof.role === 'admin') {
+                handleNavigate('portal-admin');
+              } else if (prof.role === 'teacher') {
+                handleNavigate('teacher');
               } else {
                 setPortalInitialTab('overview');
                 handleNavigate('portal');
               }
             }}
+          />
+        )}
+
+        {activePage === 'teacher' && (
+          <TeacherPortalPage
+            onRequireLogin={() => handleNavigate('login')}
+            onBackHome={() => handleNavigate('home')}
           />
         )}
 
@@ -472,17 +484,6 @@ function AppInner() {
 
         {activePage === 'portal-admin' && (
           <AdminPortalPage onBackToPortal={() => handleNavigate('portal')} />
-        )}
-
-        {activePage === 'login' && (
-          <LoginPage
-            currentUser={currentUser}
-            onLoginSuccess={handleLoginSuccess}
-            onLogout={handleLogout}
-            onNavigate={handleNavigate}
-            onOpenExpertModal={() => setIsExpertModalOpen(true)}
-            onOpenDashboard={() => setIsDashboardOpen(true)}
-          />
         )}
 
         {activePage === 'students' && (

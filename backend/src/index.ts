@@ -10,6 +10,7 @@ import {
   type AuthedRequest
 } from './firebaseAdmin.js';
 import { modularPendingProvider } from './paymentProvider.js';
+import { postToGoogleSheet } from './googleSheetsLogger.js';
 
 const app = express();
 const PORT = Number(process.env.PORT || 4100);
@@ -29,6 +30,293 @@ app.get('/api/health', (_req, res) => {
     paymentProvider: modularPendingProvider.name,
     paymentProviderConfigured: modularPendingProvider.isConfigured
   });
+});
+
+// --- Trusted Auth Provisioning & Google Sheets Activity Logging ---
+app.post('/api/auth/register-profile', requireAuth, async (req: AuthedRequest, res) => {
+  try {
+    const uid = req.user!.uid;
+    const email = req.user!.email || '';
+    const fullName = String(req.body?.fullName || req.user!.name || '').trim();
+    const mobileNumber = String(req.body?.mobileNumber || '').trim();
+    const requestedRole = String(req.body?.role || 'student');
+    const specialization = String(req.body?.specialization || '').trim();
+    const loginMethod = req.body?.loginMethod === 'google' ? 'google' : 'email';
+
+    if (requestedRole !== 'student' && requestedRole !== 'teacher') {
+      res.status(400).json({ error: 'Invalid role. Only student or teacher registration is permitted.' });
+      return;
+    }
+    if (!fullName || !mobileNumber) {
+      res.status(400).json({ error: 'Full Name and Mobile Number are required.' });
+      return;
+    }
+    if (requestedRole === 'teacher' && !specialization) {
+      res.status(400).json({ error: 'Subject/Specialization is required for teacher registration.' });
+      return;
+    }
+
+    const db = getAdminDb();
+    const userRef = db.collection('users').doc(uid);
+    const existing = await userRef.get();
+    if (existing.exists) {
+      res.status(409).json({ error: 'Account is already registered. Please sign in instead.' });
+      return;
+    }
+
+    await getAdminAuth().setCustomUserClaims(uid, { role: requestedRole });
+
+    const now = new Date().toISOString();
+    const accountStatus = requestedRole === 'teacher' ? 'pending' : 'active';
+    const profile = {
+      uid,
+      fullName,
+      email,
+      mobileNumber,
+      profilePhoto: req.user!.picture || '',
+      createdAt: now,
+      updatedAt: now,
+      lastLoginAt: now,
+      role: requestedRole,
+      accountStatus,
+      specialization: requestedRole === 'teacher' ? specialization : '',
+      loginMethod,
+      emailVerified: Boolean(req.user!.email_verified)
+    };
+
+    await userRef.set(profile);
+
+    await Promise.all([
+      postToGoogleSheet({
+        type: 'registration',
+        registrationDate: now,
+        uid,
+        fullName,
+        email,
+        mobileNumber,
+        role: requestedRole,
+        loginMethod,
+        accountStatus,
+        emailVerificationStatus: req.user!.email_verified ? 'Verified' : 'Pending',
+        specialization
+      }),
+      postToGoogleSheet({
+        type: 'login_activity',
+        timestamp: now,
+        uid,
+        fullName,
+        email,
+        role: requestedRole,
+        loginMethod,
+        activity: 'Registration',
+        result: 'SUCCESS'
+      })
+    ]);
+
+    res.status(201).json({ profile });
+  } catch (err) {
+    res.status(500).json({ error: err instanceof Error ? err.message : 'Profile provisioning failed.' });
+  }
+});
+
+app.post('/api/auth/login-record', requireAuth, async (req: AuthedRequest, res) => {
+  try {
+    const uid = req.user!.uid;
+    const email = req.user!.email || '';
+    const loginMethod = req.body?.loginMethod === 'google' ? 'google' : 'email';
+    const now = new Date().toISOString();
+
+    const db = getAdminDb();
+    const userRef = db.collection('users').doc(uid);
+    const snap = await userRef.get();
+
+    if (!snap.exists) {
+      await postToGoogleSheet({
+        type: 'login_activity',
+        timestamp: now,
+        uid,
+        fullName: req.user!.name || '',
+        email,
+        role: 'unregistered',
+        loginMethod,
+        activity: 'Login Attempt (Unregistered)',
+        result: 'DENIED'
+      });
+      res.status(403).json({
+        code: 'NOT_REGISTERED',
+        error: 'Your account is not registered. Please create an account first.'
+      });
+      return;
+    }
+
+    const profile = snap.data()!;
+    if (profile.accountStatus === 'disabled' || profile.accountStatus === 'rejected') {
+      await postToGoogleSheet({
+        type: 'login_activity',
+        timestamp: now,
+        uid,
+        fullName: String(profile.fullName || ''),
+        email,
+        role: String(profile.role || ''),
+        loginMethod,
+        activity: `Login Blocked (${profile.accountStatus})`,
+        result: 'DENIED'
+      });
+      res.status(403).json({
+        code: 'NOT_AUTHORIZED',
+        error: 'Your account is not authorized.'
+      });
+      return;
+    }
+
+    if (loginMethod === 'email' && !req.user!.email_verified) {
+      await postToGoogleSheet({
+        type: 'login_activity',
+        timestamp: now,
+        uid,
+        fullName: String(profile.fullName || ''),
+        email,
+        role: String(profile.role || ''),
+        loginMethod,
+        activity: 'Login Blocked (Unverified Email)',
+        result: 'DENIED'
+      });
+      res.status(403).json({
+        code: 'EMAIL_NOT_VERIFIED',
+        error: 'Please verify your email.'
+      });
+      return;
+    }
+
+    await userRef.update({
+      lastLoginAt: now,
+      emailVerified: Boolean(req.user!.email_verified),
+      updatedAt: now
+    });
+
+    await Promise.all([
+      postToGoogleSheet({
+        type: 'user_update',
+        registrationDate: String(profile.createdAt || now),
+        uid,
+        fullName: String(profile.fullName || ''),
+        email,
+        mobileNumber: String(profile.mobileNumber || ''),
+        role: String(profile.role || ''),
+        loginMethod,
+        accountStatus: String(profile.accountStatus || 'active'),
+        emailVerificationStatus: req.user!.email_verified ? 'Verified' : 'Pending',
+        specialization: String(profile.specialization || '')
+      }),
+      postToGoogleSheet({
+        type: 'login_activity',
+        timestamp: now,
+        uid,
+        fullName: String(profile.fullName || ''),
+        email,
+        role: String(profile.role || ''),
+        loginMethod,
+        activity: 'Login',
+        result: 'SUCCESS'
+      })
+    ]);
+
+    res.json({
+      profile: {
+        ...profile,
+        lastLoginAt: now,
+        emailVerified: Boolean(req.user!.email_verified)
+      }
+    });
+  } catch (err) {
+    res.status(500).json({ error: err instanceof Error ? err.message : 'Login verification failed.' });
+  }
+});
+
+app.post('/api/auth/failed-login', async (req, res) => {
+  const email = typeof req.body?.email === 'string' ? req.body.email.trim().slice(0, 120) : '';
+  const loginMethod = req.body?.loginMethod === 'google' ? 'google' : 'email';
+  const reason = typeof req.body?.reason === 'string' ? req.body.reason.slice(0, 80) : 'Invalid credentials';
+
+  await postToGoogleSheet({
+    type: 'login_activity',
+    timestamp: new Date().toISOString(),
+    uid: 'N/A',
+    fullName: '',
+    email,
+    role: 'unknown',
+    loginMethod,
+    activity: `Failed Login (${reason})`,
+    result: 'FAILED'
+  });
+
+  res.json({ ok: true });
+});
+
+app.post('/api/auth/logout-record', requireAuth, async (req: AuthedRequest, res) => {
+  const uid = req.user!.uid;
+  const email = req.user!.email || '';
+  await postToGoogleSheet({
+    type: 'login_activity',
+    timestamp: new Date().toISOString(),
+    uid,
+    fullName: req.user!.name || '',
+    email,
+    role: String(req.user!.role || 'student'),
+    loginMethod: 'session',
+    activity: 'Logout',
+    result: 'SUCCESS'
+  });
+  res.json({ ok: true });
+});
+
+app.post('/api/admin/teachers/:uid/approval', requireAuth, requireAdmin, async (req, res) => {
+  try {
+    const uid = String(req.params.uid);
+    const status = req.body?.status === 'approved' ? 'approved' : 'rejected';
+    const now = new Date().toISOString();
+    const db = getAdminDb();
+    const userRef = db.collection('users').doc(uid);
+    const snap = await userRef.get();
+    if (!snap.exists) {
+      res.status(404).json({ error: 'Teacher account not found.' });
+      return;
+    }
+    const profile = snap.data()!;
+    await userRef.update({ accountStatus: status, updatedAt: now });
+
+    const notifId = `NTF-${Date.now()}`;
+    await db.collection('notifications').doc(notifId).set({
+      notificationId: notifId,
+      studentUid: uid,
+      title: status === 'approved' ? 'Teacher Account Approved' : 'Teacher Application Update',
+      message:
+        status === 'approved'
+          ? 'Your teacher account has been approved by an administrator.'
+          : 'Your teacher account was not approved. Please contact support.',
+      category: 'account',
+      read: false,
+      createdAt: now
+    });
+
+    await postToGoogleSheet({
+      type: 'user_update',
+      registrationDate: String(profile.createdAt || now),
+      uid,
+      fullName: String(profile.fullName || ''),
+      email: String(profile.email || ''),
+      mobileNumber: String(profile.mobileNumber || ''),
+      role: 'teacher',
+      loginMethod: String(profile.loginMethod || 'email'),
+      accountStatus: status,
+      emailVerificationStatus: profile.emailVerified ? 'Verified' : 'Pending',
+      specialization: String(profile.specialization || '')
+    });
+
+    res.json({ ok: true, uid, accountStatus: status });
+  } catch (err) {
+    res.status(500).json({ error: err instanceof Error ? err.message : 'Failed to update teacher approval.' });
+  }
 });
 
 // --- Student Order Creation (server-authoritative pricing) ---

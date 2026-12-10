@@ -13,7 +13,8 @@ export type PageRoute =
   | 'explore-courses'
   | 'portal-course'
   | 'portal-learn'
-  | 'portal-admin';
+  | 'portal-admin'
+  | 'teacher';
 
 export type AuthRole = 'student' | 'teacher';
 

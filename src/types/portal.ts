@@ -1,4 +1,6 @@
-export type PortalUserRole = 'student' | 'admin';
+export type PortalUserRole = 'student' | 'teacher' | 'admin';
+
+export type AccountStatus = 'active' | 'pending' | 'approved' | 'rejected' | 'disabled';
 
 export interface PortalUserProfile {
   uid: string;
@@ -8,7 +10,11 @@ export interface PortalUserProfile {
   profilePhoto: string;
   createdAt: string;
   updatedAt?: string;
+  lastLoginAt?: string;
   role: PortalUserRole;
+  accountStatus: AccountStatus;
+  specialization?: string;
+  loginMethod?: 'email' | 'google';
   disabled?: boolean;
   emailVerified?: boolean;
 }
@@ -67,13 +73,13 @@ export interface PortalCourse {
 export type EnrollmentStatus = 'active' | 'revoked' | 'refunded';
 
 export interface EnrollmentRecord {
-  enrollmentId: string; // `${studentUid}_${courseId}`
+  enrollmentId: string;
   studentUid: string;
   courseId: string;
   purchaseId: string;
   enrolledAt: string;
   status: EnrollmentStatus;
-  progress: number; // 0..100
+  progress: number;
   lastLessonId?: string;
   lastAccessedAt?: string;
   grantedBy?: 'payment' | 'admin';
@@ -99,18 +105,18 @@ export interface OrderRecord {
 }
 
 export interface LessonProgressRecord {
-  id: string; // `${studentUid}_${courseId}_${lessonId}`
+  id: string;
   studentUid: string;
   courseId: string;
   lessonId: string;
   completed: boolean;
-  lastPosition: number; // seconds
+  lastPosition: number;
   updatedAt: string;
 }
 
 export interface PortalNotification {
   notificationId: string;
-  studentUid: string; // uid or 'ALL'
+  studentUid: string;
   title: string;
   message: string;
   category: 'purchase' | 'enrollment' | 'course_update' | 'announcement' | 'account';

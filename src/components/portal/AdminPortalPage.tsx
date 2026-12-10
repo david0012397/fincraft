@@ -177,6 +177,16 @@ export const AdminPortalPage: React.FC<{ onBackToPortal: () => void }> = ({ onBa
     await loadAll();
   };
 
+  const handleTeacherApproval = async (uid: string, status: 'approved' | 'rejected') => {
+    const token = await getIdToken();
+    await portalApiFetch(`/admin/teachers/${uid}/approval`, token, {
+      method: 'POST',
+      body: JSON.stringify({ status })
+    });
+    setNotice(`Teacher ${uid} marked as ${status} (synced to Google Sheets).`);
+    await loadAll();
+  };
+
   const handleManualEnroll = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!enrollUid || !enrollCourseId) return;
@@ -330,9 +340,31 @@ export const AdminPortalPage: React.FC<{ onBackToPortal: () => void }> = ({ onBa
                     <div key={s.uid} className="p-3.5 rounded-xl border border-divider bg-alabaster/50 space-y-2">
                       <div className="flex flex-wrap justify-between gap-2 text-xs">
                         <div>
-                          <strong className="text-midnight">{s.fullName}</strong> ({s.email} • {s.mobileNumber})
+                          <strong className="text-midnight">{s.fullName}</strong> ({s.email} • {s.mobileNumber}) •{' '}
+                          <span className="uppercase font-bold text-champagne-dark">{s.role}</span> ({s.accountStatus || 'active'})
+                          {s.specialization ? ` • ${s.specialization}` : ''}
                         </div>
-                        <span className="text-slate-muted">UID: {s.uid}</span>
+                        <div className="flex items-center gap-2">
+                          {s.role === 'teacher' && (
+                            <>
+                              <button
+                                type="button"
+                                onClick={() => void handleTeacherApproval(s.uid, 'approved')}
+                                className="px-2.5 py-1 rounded bg-emerald-600 text-white text-[11px] font-bold"
+                              >
+                                Approve
+                              </button>
+                              <button
+                                type="button"
+                                onClick={() => void handleTeacherApproval(s.uid, 'rejected')}
+                                className="px-2.5 py-1 rounded bg-red-600 text-white text-[11px] font-bold"
+                              >
+                                Reject
+                              </button>
+                            </>
+                          )}
+                          <span className="text-slate-muted">UID: {s.uid}</span>
+                        </div>
                       </div>
                       {stEnrolls.length > 0 && (
                         <div className="flex flex-wrap gap-2">

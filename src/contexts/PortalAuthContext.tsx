@@ -20,33 +20,50 @@ import {
   db,
   googleProvider,
   isFirebaseConfigured,
-  mapFirebaseAuthError
+  mapFirebaseAuthError,
+  PORTAL_API_URL
 } from '../lib/firebase';
-import type { PortalUserProfile } from '../types/portal';
+import type { PortalUserProfile, PortalUserRole } from '../types/portal';
 
-interface RegisterInput {
+interface RegisterEmailInput {
   fullName: string;
   email: string;
   mobileNumber: string;
   password: string;
+  role: 'student' | 'teacher';
+  specialization?: string;
+}
+
+interface RegisterGoogleInput {
+  mobileNumber: string;
+  role: 'student' | 'teacher';
+  specialization?: string;
 }
 
 interface PortalAuthContextValue {
   firebaseUser: User | null;
   profile: PortalUserProfile | null;
+  role: PortalUserRole | null;
   isAdmin: boolean;
+  isTeacher: boolean;
   loading: boolean;
   isConfigured: boolean;
   pendingCourseRedirect: string | null;
   setPendingCourseRedirect: (courseId: string | null) => void;
-  loginWithEmail: (email: string, password: string, remember: boolean) => Promise<void>;
-  registerWithEmail: (input: RegisterInput) => Promise<void>;
-  loginWithGoogle: () => Promise<void>;
+  loginWithEmail: (email: string, password: string, remember: boolean) => Promise<PortalUserProfile>;
+  registerWithEmail: (input: RegisterEmailInput) => Promise<void>;
+  loginWithGoogle: () => Promise<PortalUserProfile>;
+  registerWithGoogle: (input: RegisterGoogleInput) => Promise<PortalUserProfile>;
   sendResetEmail: (email: string) => Promise<void>;
   resendVerification: () => Promise<void>;
   logout: () => Promise<void>;
   refreshProfile: () => Promise<void>;
-  updateOwnProfile: (updates: { fullName?: string; mobileNumber?: string; profilePhoto?: string }) => Promise<void>;
+  updateOwnProfile: (updates: {
+    fullName?: string;
+    mobileNumber?: string;
+    profilePhoto?: string;
+    specialization?: string;
+  }) => Promise<void>;
   changeOwnPassword: (newPassword: string) => Promise<void>;
   getIdToken: () => Promise<string>;
 }
@@ -59,45 +76,29 @@ export function usePortalAuth(): PortalAuthContextValue {
   return ctx;
 }
 
-async function ensureUserDoc(u: User, extra?: { fullName?: string; mobileNumber?: string }): Promise<PortalUserProfile> {
-  if (!db) {
-    return {
-      uid: u.uid,
-      fullName: extra?.fullName || u.displayName || 'CRK1 Student',
-      email: u.email || '',
-      mobileNumber: extra?.mobileNumber || '',
-      profilePhoto: u.photoURL || '',
-      createdAt: new Date().toISOString(),
-      role: 'student',
-      emailVerified: u.emailVerified
-    };
+async function fetchAuthorizedUserDoc(u: User): Promise<PortalUserProfile | null> {
+  if (!db) return null;
+  const snap = await getDoc(doc(db, 'users', u.uid));
+  if (!snap.exists()) return null;
+  return { ...(snap.data() as PortalUserProfile), emailVerified: u.emailVerified };
+}
+
+async function logFailedAttempt(email: string, loginMethod: 'email' | 'google', reason: string) {
+  try {
+    await fetch(`${PORTAL_API_URL}/auth/failed-login`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ email, loginMethod, reason })
+    });
+  } catch {
+    // Non-blocking audit log
   }
-  const ref = doc(db, 'users', u.uid);
-  const snap = await getDoc(ref);
-  if (snap.exists()) {
-    const data = snap.data() as PortalUserProfile;
-    return { ...data, emailVerified: u.emailVerified };
-  }
-  const now = new Date().toISOString();
-  const profile: PortalUserProfile = {
-    uid: u.uid,
-    fullName: extra?.fullName || u.displayName || 'CRK1 Student',
-    email: u.email || '',
-    mobileNumber: extra?.mobileNumber || '',
-    profilePhoto: u.photoURL || '',
-    createdAt: now,
-    updatedAt: now,
-    role: 'student',
-    emailVerified: u.emailVerified
-  };
-  await setDoc(ref, profile);
-  return profile;
 }
 
 export const PortalAuthProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   const [firebaseUser, setFirebaseUser] = useState<User | null>(null);
   const [profile, setProfile] = useState<PortalUserProfile | null>(null);
-  const [isAdmin, setIsAdmin] = useState(false);
+  const [role, setRole] = useState<PortalUserRole | null>(null);
   const [loading, setLoading] = useState(true);
   const [pendingCourseRedirect, setPendingCourseRedirectState] = useState<string | null>(() => {
     try {
@@ -118,20 +119,32 @@ export const PortalAuthProvider: React.FC<{ children: React.ReactNode }> = ({ ch
   };
 
   const syncUser = async (u: User | null) => {
-    setFirebaseUser(u);
     if (!u) {
+      setFirebaseUser(null);
       setProfile(null);
-      setIsAdmin(false);
+      setRole(null);
       setLoading(false);
       return;
     }
     try {
+      const prof = await fetchAuthorizedUserDoc(u);
+      if (!prof) {
+        // User has no authorized registration in Firestore -> do NOT grant session access
+        setFirebaseUser(null);
+        setProfile(null);
+        setRole(null);
+        setLoading(false);
+        return;
+      }
       const tokenRes = await u.getIdTokenResult();
-      setIsAdmin(tokenRes.claims.role === 'admin');
-      const prof = await ensureUserDoc(u);
+      const claimRole = tokenRes.claims.role as PortalUserRole | undefined;
+      setFirebaseUser(u);
       setProfile(prof);
+      setRole(claimRole || prof.role);
     } catch {
+      setFirebaseUser(null);
       setProfile(null);
+      setRole(null);
     } finally {
       setLoading(false);
     }
@@ -151,48 +164,145 @@ export const PortalAuthProvider: React.FC<{ children: React.ReactNode }> = ({ ch
   const assertConfigured = () => {
     if (!isFirebaseConfigured || !auth || !db) {
       throw new Error(
-        'Firebase is not configured yet. Add your VITE_FIREBASE_* keys to .env (see .env.example).'
+        'Firebase is not configured yet. Add your VITE_FIREBASE_* keys in .env (see .env.example).'
       );
     }
   };
 
-  const loginWithEmail = async (email: string, password: string, remember: boolean) => {
+  const callBackendAuth = async <T,>(path: string, idToken: string, body: Record<string, unknown>): Promise<T> => {
+    const res = await fetch(`${PORTAL_API_URL}${path}`, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        Authorization: `Bearer ${idToken}`
+      },
+      body: JSON.stringify(body)
+    });
+    const data = await res.json();
+    if (!res.ok) {
+      throw new Error(typeof data?.error === 'string' ? data.error : `Auth error (${res.status})`);
+    }
+    return data as T;
+  };
+
+  const loginWithEmail = async (
+    email: string,
+    password: string,
+    remember: boolean
+  ): Promise<PortalUserProfile> => {
     assertConfigured();
     try {
       await setPersistence(auth!, remember ? browserLocalPersistence : browserSessionPersistence);
       const cred = await signInWithEmailAndPassword(auth!, email.trim(), password);
-      await syncUser(cred.user);
+
+      if (!cred.user.emailVerified) {
+        await logFailedAttempt(email.trim(), 'email', 'Email not verified');
+        await signOut(auth!);
+        throw new Error('Please verify your email.');
+      }
+
+      const idToken = await cred.user.getIdToken(true);
+      const data = await callBackendAuth<{ profile: PortalUserProfile }>('/auth/login-record', idToken, {
+        loginMethod: 'email'
+      });
+
+      setFirebaseUser(cred.user);
+      setProfile(data.profile);
+      setRole(data.profile.role);
+      return data.profile;
     } catch (err) {
-      const msg = err instanceof Error ? err.message : 'Login failed';
-      throw new Error(mapFirebaseAuthError(msg));
+      if (auth?.currentUser) {
+        await signOut(auth);
+      }
+      const rawMsg = err instanceof Error ? err.message : 'Login failed';
+      const mapped = mapFirebaseAuthError(rawMsg);
+      if (!rawMsg.includes('Please verify your email')) {
+        await logFailedAttempt(email.trim(), 'email', mapped);
+      }
+      throw new Error(mapped);
     }
   };
 
-  const registerWithEmail = async (input: RegisterInput) => {
+  const registerWithEmail = async (input: RegisterEmailInput) => {
     assertConfigured();
     try {
       const cred = await createUserWithEmailAndPassword(auth!, input.email.trim(), input.password);
       await updateProfile(cred.user, { displayName: input.fullName.trim() });
       await sendEmailVerification(cred.user);
-      const prof = await ensureUserDoc(cred.user, {
+
+      const idToken = await cred.user.getIdToken(true);
+      await callBackendAuth('/auth/register-profile', idToken, {
         fullName: input.fullName.trim(),
-        mobileNumber: input.mobileNumber.trim()
+        mobileNumber: input.mobileNumber.trim(),
+        role: input.role,
+        specialization: input.specialization?.trim() || '',
+        loginMethod: 'email'
       });
-      setProfile(prof);
+
+      // Require email verification before granting normal dashboard access
+      await signOut(auth!);
+      setFirebaseUser(null);
+      setProfile(null);
+      setRole(null);
     } catch (err) {
       const msg = err instanceof Error ? err.message : 'Registration failed';
       throw new Error(mapFirebaseAuthError(msg));
     }
   };
 
-  const loginWithGoogle = async () => {
+  const loginWithGoogle = async (): Promise<PortalUserProfile> => {
     assertConfigured();
     if (!googleProvider) throw new Error('Google provider is unavailable.');
     try {
       const cred = await signInWithPopup(auth!, googleProvider);
-      await syncUser(cred.user);
+      const idToken = await cred.user.getIdToken(true);
+      try {
+        const data = await callBackendAuth<{ profile: PortalUserProfile }>('/auth/login-record', idToken, {
+          loginMethod: 'google'
+        });
+        setFirebaseUser(cred.user);
+        setProfile(data.profile);
+        setRole(data.profile.role);
+        return data.profile;
+      } catch (backendErr) {
+        // Deny access & sign out immediately if Google user is not registered
+        await signOut(auth!);
+        setFirebaseUser(null);
+        setProfile(null);
+        setRole(null);
+        throw backendErr;
+      }
     } catch (err) {
       const msg = err instanceof Error ? err.message : 'Google sign-in failed';
+      throw new Error(mapFirebaseAuthError(msg));
+    }
+  };
+
+  const registerWithGoogle = async (input: RegisterGoogleInput): Promise<PortalUserProfile> => {
+    assertConfigured();
+    if (!googleProvider) throw new Error('Google provider is unavailable.');
+    try {
+      const cred = await signInWithPopup(auth!, googleProvider);
+      const idToken = await cred.user.getIdToken(true);
+      try {
+        const data = await callBackendAuth<{ profile: PortalUserProfile }>('/auth/register-profile', idToken, {
+          fullName: cred.user.displayName || cred.user.email?.split('@')[0] || 'CRK1 User',
+          mobileNumber: input.mobileNumber.trim(),
+          role: input.role,
+          specialization: input.specialization?.trim() || '',
+          loginMethod: 'google'
+        });
+        await cred.user.getIdToken(true); // refresh custom claims
+        setFirebaseUser(cred.user);
+        setProfile(data.profile);
+        setRole(data.profile.role);
+        return data.profile;
+      } catch (backendErr) {
+        await signOut(auth!);
+        throw backendErr;
+      }
+    } catch (err) {
+      const msg = err instanceof Error ? err.message : 'Google registration failed';
       throw new Error(mapFirebaseAuthError(msg));
     }
   };
@@ -214,10 +324,18 @@ export const PortalAuthProvider: React.FC<{ children: React.ReactNode }> = ({ ch
   };
 
   const logout = async () => {
-    if (auth) await signOut(auth);
+    if (auth?.currentUser) {
+      try {
+        const idToken = await auth.currentUser.getIdToken();
+        await callBackendAuth('/auth/logout-record', idToken, {});
+      } catch {
+        // ignore logging failure on logout
+      }
+      await signOut(auth);
+    }
     setFirebaseUser(null);
     setProfile(null);
-    setIsAdmin(false);
+    setRole(null);
   };
 
   const refreshProfile = async () => {
@@ -231,6 +349,7 @@ export const PortalAuthProvider: React.FC<{ children: React.ReactNode }> = ({ ch
     fullName?: string;
     mobileNumber?: string;
     profilePhoto?: string;
+    specialization?: string;
   }) => {
     assertConfigured();
     if (!auth!.currentUser) throw new Error('Not signed in.');
@@ -242,6 +361,7 @@ export const PortalAuthProvider: React.FC<{ children: React.ReactNode }> = ({ ch
       await updateProfile(auth!.currentUser, { displayName: updates.fullName.trim() });
     }
     if (updates.mobileNumber !== undefined) payload.mobileNumber = updates.mobileNumber.trim();
+    if (updates.specialization !== undefined) payload.specialization = updates.specialization.trim();
     if (updates.profilePhoto !== undefined) {
       payload.profilePhoto = updates.profilePhoto.trim();
       await updateProfile(auth!.currentUser, { photoURL: updates.profilePhoto.trim() });
@@ -266,7 +386,9 @@ export const PortalAuthProvider: React.FC<{ children: React.ReactNode }> = ({ ch
       value={{
         firebaseUser,
         profile,
-        isAdmin,
+        role,
+        isAdmin: role === 'admin',
+        isTeacher: role === 'teacher',
         loading,
         isConfigured: isFirebaseConfigured,
         pendingCourseRedirect,
@@ -274,6 +396,7 @@ export const PortalAuthProvider: React.FC<{ children: React.ReactNode }> = ({ ch
         loginWithEmail,
         registerWithEmail,
         loginWithGoogle,
+        registerWithGoogle,
         sendResetEmail,
         resendVerification,
         logout,

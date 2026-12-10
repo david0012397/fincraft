@@ -2,9 +2,11 @@ import React, { useState } from 'react';
 import {
   AlertTriangle,
   ArrowRight,
+  BookOpen,
   CheckCircle2,
   Eye,
   EyeOff,
+  GraduationCap,
   Lock,
   Mail,
   Phone,
@@ -12,9 +14,10 @@ import {
   User
 } from 'lucide-react';
 import { usePortalAuth } from '../../contexts/PortalAuthContext';
+import type { PortalUserProfile } from '../../types/portal';
 
 interface PortalAuthPageProps {
-  onSuccessRedirect: (courseId: string | null) => void;
+  onSuccessRedirect: (profile: PortalUserProfile, pendingCourseId: string | null) => void;
 }
 
 export const PortalAuthPage: React.FC<PortalAuthPageProps> = ({ onSuccessRedirect }) => {
@@ -25,13 +28,16 @@ export const PortalAuthPage: React.FC<PortalAuthPageProps> = ({ onSuccessRedirec
     loginWithEmail,
     registerWithEmail,
     loginWithGoogle,
+    registerWithGoogle,
     sendResetEmail
   } = usePortalAuth();
 
   const [mode, setMode] = useState<'login' | 'register' | 'forgot'>('login');
+  const [regRole, setRegRole] = useState<'student' | 'teacher'>('student');
   const [fullName, setFullName] = useState('');
   const [email, setEmail] = useState('');
   const [mobileNumber, setMobileNumber] = useState('');
+  const [specialization, setSpecialization] = useState('');
   const [password, setPassword] = useState('');
   const [confirmPassword, setConfirmPassword] = useState('');
   const [rememberMe, setRememberMe] = useState(true);
@@ -41,10 +47,10 @@ export const PortalAuthPage: React.FC<PortalAuthPageProps> = ({ onSuccessRedirec
   const [error, setError] = useState('');
   const [info, setInfo] = useState('');
 
-  const completeRedirect = () => {
+  const completeRedirect = (prof: PortalUserProfile) => {
     const target = pendingCourseRedirect;
     setPendingCourseRedirect(null);
-    onSuccessRedirect(target);
+    onSuccessRedirect(prof, target);
   };
 
   const handleLogin = async (e: React.FormEvent) => {
@@ -57,8 +63,9 @@ export const PortalAuthPage: React.FC<PortalAuthPageProps> = ({ onSuccessRedirec
     }
     setSubmitting(true);
     try {
-      await loginWithEmail(email, password, rememberMe);
-      completeRedirect();
+      const prof = await loginWithEmail(email, password, rememberMe);
+      setInfo('Login successful.');
+      completeRedirect(prof);
     } catch (err) {
       setError(err instanceof Error ? err.message : 'Login failed.');
     } finally {
@@ -71,7 +78,11 @@ export const PortalAuthPage: React.FC<PortalAuthPageProps> = ({ onSuccessRedirec
     setError('');
     setInfo('');
     if (!fullName.trim() || !email.trim() || !mobileNumber.trim() || !password) {
-      setError('All fields are required.');
+      setError('Full name, email, mobile number, and password are required.');
+      return;
+    }
+    if (regRole === 'teacher' && !specialization.trim()) {
+      setError('Please enter your Subject / Specialization to register as a Teacher.');
       return;
     }
     if (password.length < 6) {
@@ -88,8 +99,22 @@ export const PortalAuthPage: React.FC<PortalAuthPageProps> = ({ onSuccessRedirec
     }
     setSubmitting(true);
     try {
-      await registerWithEmail({ fullName, email, mobileNumber, password });
-      completeRedirect();
+      await registerWithEmail({
+        fullName,
+        email,
+        mobileNumber,
+        password,
+        role: regRole,
+        specialization
+      });
+      setInfo(
+        regRole === 'teacher'
+          ? 'Account created successfully. Please verify your email. Teacher accounts also require admin approval before accessing teacher tools.'
+          : 'Account created successfully. Please verify your email.'
+      );
+      setPassword('');
+      setConfirmPassword('');
+      setMode('login');
     } catch (err) {
       setError(err instanceof Error ? err.message : 'Registration failed.');
     } finally {
@@ -97,15 +122,47 @@ export const PortalAuthPage: React.FC<PortalAuthPageProps> = ({ onSuccessRedirec
     }
   };
 
-  const handleGoogle = async () => {
+  const handleGoogleLogin = async () => {
     setError('');
     setInfo('');
     setSubmitting(true);
     try {
-      await loginWithGoogle();
-      completeRedirect();
+      const prof = await loginWithGoogle();
+      setInfo('Login successful.');
+      completeRedirect(prof);
     } catch (err) {
-      setError(err instanceof Error ? err.message : 'Google sign-in failed.');
+      setError(err instanceof Error ? err.message : 'Google login failed.');
+    } finally {
+      setSubmitting(false);
+    }
+  };
+
+  const handleGoogleRegister = async () => {
+    setError('');
+    setInfo('');
+    if (!mobileNumber.trim()) {
+      setError('Please enter your Mobile Number before registering with Google.');
+      return;
+    }
+    if (regRole === 'teacher' && !specialization.trim()) {
+      setError('Please enter your Subject / Specialization before registering as a Teacher with Google.');
+      return;
+    }
+    if (!agreeTerms) {
+      setError('Please agree to the Terms and Conditions before registering.');
+      return;
+    }
+    setSubmitting(true);
+    try {
+      const prof = await registerWithGoogle({
+        mobileNumber,
+        role: regRole,
+        specialization
+      });
+      setInfo('Account created successfully.');
+      completeRedirect(prof);
+    } catch (err) {
+      setError(err instanceof Error ? err.message : 'Google registration failed.');
     } finally {
       setSubmitting(false);
     }
@@ -137,34 +194,34 @@ export const PortalAuthPage: React.FC<PortalAuthPageProps> = ({ onSuccessRedirec
         <div className="lg:col-span-5 bg-midnight text-white rounded-2xl p-8 border border-midnight-soft shadow-elevated">
           <span className="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-widest text-champagne mb-4">
             <ShieldCheck className="w-4 h-4" />
-            CRK1 Student Portal
+            CRK1 Verified Authentication
           </span>
           <h1 className="text-3xl font-bold leading-tight mb-4">
-            Your Personalised{' '}
-            <span className="font-serif italic font-normal text-champagne">Learning</span>{' '}
-            Workspace.
+            Sign In or Register as a{' '}
+            <span className="font-serif italic font-normal text-champagne">Student</span> or{' '}
+            <span className="font-serif italic font-normal text-champagne">Teacher</span>.
           </h1>
           <p className="text-sm text-slate-300 leading-relaxed mb-6">
-            Access your enrolled courses, track lesson completion, download study materials, and
-            manage your orders securely with Firebase Authentication.
+            Access your CRK1 workspace securely. Only verified, registered accounts are granted
+            dashboard access—never unverified or unregistered logins.
           </p>
           {pendingCourseRedirect && (
             <div className="p-3.5 rounded-xl bg-white/10 border border-champagne/40 text-xs text-champagne-light mb-4">
-              Sign in or register to continue purchasing your selected course.
+              Sign in or create a Student account to continue purchasing your selected course.
             </div>
           )}
           <ul className="space-y-2.5 text-xs text-slate-300 pt-4 border-t border-white/10">
             <li className="flex items-center gap-2">
               <CheckCircle2 className="w-4 h-4 text-champagne shrink-0" />
-              Unique Firebase Student ID &amp; verified email
+              Separate Student &amp; Teacher registration roles
             </li>
             <li className="flex items-center gap-2">
               <CheckCircle2 className="w-4 h-4 text-champagne shrink-0" />
-              Automatic progress sync across devices
+              Email verification &amp; admin approval for Teachers
             </li>
             <li className="flex items-center gap-2">
               <CheckCircle2 className="w-4 h-4 text-champagne shrink-0" />
-              Server-verified course enrollments &amp; receipts
+              Backend-verified Google &amp; Email authentication
             </li>
           </ul>
         </div>
@@ -195,7 +252,7 @@ export const PortalAuthPage: React.FC<PortalAuthPageProps> = ({ onSuccessRedirec
                 mode === 'login' ? 'bg-midnight text-white' : 'text-slate hover:text-midnight'
               }`}
             >
-              Sign In
+              Sign In (Registered Users)
             </button>
             <button
               type="button"
@@ -223,141 +280,155 @@ export const PortalAuthPage: React.FC<PortalAuthPageProps> = ({ onSuccessRedirec
             </div>
           )}
 
-          {mode !== 'forgot' && (
-            <>
+          {mode === 'login' && (
+            <div className="space-y-5">
               <button
                 type="button"
                 disabled={submitting}
-                onClick={handleGoogle}
-                className="w-full py-2.5 px-4 rounded-xl border border-divider bg-white hover:bg-alabaster text-xs sm:text-sm font-semibold text-midnight flex items-center justify-center gap-2.5 transition-colors mb-5"
+                onClick={handleGoogleLogin}
+                className="w-full py-2.5 px-4 rounded-xl border border-divider bg-white hover:bg-alabaster text-xs sm:text-sm font-semibold text-midnight flex items-center justify-center gap-2.5 transition-colors"
               >
                 <svg className="w-4 h-4" viewBox="0 0 24 24" aria-hidden="true">
                   <path fill="#EA4335" d="M12 10.2v3.9h5.5c-.2 1.3-1.5 3.9-5.5 3.9-3.3 0-6-2.7-6-6s2.7-6 6-6c1.9 0 3.1.8 3.9 1.5l2.7-2.6C16.9 3.3 14.7 2.4 12 2.4 6.7 2.4 2.4 6.7 2.4 12s4.3 9.6 9.6 9.6c5.5 0 9.2-3.9 9.2-9.4 0-.6-.1-1.1-.2-1.6H12z" />
                 </svg>
-                Continue with Google
+                Continue with Google (Existing Account)
               </button>
 
-              <div className="relative flex items-center justify-center mb-5">
+              <div className="relative flex items-center justify-center">
                 <div className="border-t border-divider w-full" />
                 <span className="bg-white px-3 text-[11px] uppercase tracking-wider text-slate-muted">
-                  or with email
+                  or sign in with email
                 </span>
                 <div className="border-t border-divider w-full" />
               </div>
-            </>
-          )}
 
-          {mode === 'login' && (
-            <form onSubmit={handleLogin} className="space-y-4">
-              <div>
-                <label htmlFor="p-email" className="block text-xs font-semibold text-midnight mb-1">
-                  Email Address *
-                </label>
-                <div className="relative">
-                  <Mail className="w-4 h-4 text-slate-muted absolute left-3 top-1/2 -translate-y-1/2" />
-                  <input
-                    id="p-email"
-                    type="email"
-                    required
-                    value={email}
-                    onChange={(e) => setEmail(e.target.value)}
-                    placeholder="student@example.com"
-                    className="w-full pl-9 pr-3 py-2.5 text-sm border border-divider rounded-xl"
-                  />
-                </div>
-              </div>
-
-              <div>
-                <label htmlFor="p-pass" className="block text-xs font-semibold text-midnight mb-1">
-                  Password *
-                </label>
-                <div className="relative">
-                  <Lock className="w-4 h-4 text-slate-muted absolute left-3 top-1/2 -translate-y-1/2" />
-                  <input
-                    id="p-pass"
-                    type={showPassword ? 'text' : 'password'}
-                    required
-                    value={password}
-                    onChange={(e) => setPassword(e.target.value)}
-                    className="w-full pl-9 pr-10 py-2.5 text-sm border border-divider rounded-xl"
-                  />
-                  <button
-                    type="button"
-                    onClick={() => setShowPassword(!showPassword)}
-                    aria-label={showPassword ? 'Hide password' : 'Show password'}
-                    className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-muted"
-                  >
-                    {showPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
-                  </button>
-                </div>
-              </div>
-
-              <div className="flex items-center justify-between text-xs">
-                <label className="inline-flex items-center gap-2 text-slate cursor-pointer">
-                  <input
-                    type="checkbox"
-                    checked={rememberMe}
-                    onChange={(e) => setRememberMe(e.target.checked)}
-                    className="rounded border-divider"
-                  />
-                  Remember login session
-                </label>
-                <button
-                  type="button"
-                  onClick={() => {
-                    setMode('forgot');
-                    setError('');
-                  }}
-                  className="font-semibold text-champagne-dark hover:underline"
-                >
-                  Forgot password?
-                </button>
-              </div>
-
-              <button
-                type="submit"
-                disabled={submitting}
-                className="w-full py-3 rounded-xl bg-midnight hover:bg-midnight-soft text-white text-sm font-semibold flex items-center justify-center gap-2"
-              >
-                <span>{submitting ? 'Signing In...' : 'Sign In to Student Portal'}</span>
-                <ArrowRight className="w-4 h-4 text-champagne" />
-              </button>
-            </form>
-          )}
-
-          {mode === 'register' && (
-            <form onSubmit={handleRegister} className="space-y-4">
-              <div>
-                <label htmlFor="r-name" className="block text-xs font-semibold text-midnight mb-1">
-                  Full Name *
-                </label>
-                <div className="relative">
-                  <User className="w-4 h-4 text-slate-muted absolute left-3 top-1/2 -translate-y-1/2" />
-                  <input
-                    id="r-name"
-                    type="text"
-                    required
-                    value={fullName}
-                    onChange={(e) => setFullName(e.target.value)}
-                    placeholder="e.g., Aarav Sharma"
-                    className="w-full pl-9 pr-3 py-2.5 text-sm border border-divider rounded-xl"
-                  />
-                </div>
-              </div>
-
-              <div className="grid sm:grid-cols-2 gap-4">
+              <form onSubmit={handleLogin} className="space-y-4">
                 <div>
-                  <label htmlFor="r-email" className="block text-xs font-semibold text-midnight mb-1">
+                  <label htmlFor="p-email" className="block text-xs font-semibold text-midnight mb-1">
                     Email Address *
                   </label>
                   <div className="relative">
                     <Mail className="w-4 h-4 text-slate-muted absolute left-3 top-1/2 -translate-y-1/2" />
                     <input
-                      id="r-email"
+                      id="p-email"
                       type="email"
                       required
                       value={email}
                       onChange={(e) => setEmail(e.target.value)}
+                      placeholder="you@example.com"
+                      className="w-full pl-9 pr-3 py-2.5 text-sm border border-divider rounded-xl"
+                    />
+                  </div>
+                </div>
+
+                <div>
+                  <label htmlFor="p-pass" className="block text-xs font-semibold text-midnight mb-1">
+                    Password *
+                  </label>
+                  <div className="relative">
+                    <Lock className="w-4 h-4 text-slate-muted absolute left-3 top-1/2 -translate-y-1/2" />
+                    <input
+                      id="p-pass"
+                      type={showPassword ? 'text' : 'password'}
+                      required
+                      value={password}
+                      onChange={(e) => setPassword(e.target.value)}
+                      className="w-full pl-9 pr-10 py-2.5 text-sm border border-divider rounded-xl"
+                    />
+                    <button
+                      type="button"
+                      onClick={() => setShowPassword(!showPassword)}
+                      aria-label={showPassword ? 'Hide password' : 'Show password'}
+                      className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-muted"
+                    >
+                      {showPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
+                    </button>
+                  </div>
+                </div>
+
+                <div className="flex items-center justify-between text-xs">
+                  <label className="inline-flex items-center gap-2 text-slate cursor-pointer">
+                    <input
+                      type="checkbox"
+                      checked={rememberMe}
+                      onChange={(e) => setRememberMe(e.target.checked)}
+                      className="rounded border-divider"
+                    />
+                    Remember login session
+                  </label>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setMode('forgot');
+                      setError('');
+                    }}
+                    className="font-semibold text-champagne-dark hover:underline"
+                  >
+                    Forgot password?
+                  </button>
+                </div>
+
+                <button
+                  type="submit"
+                  disabled={submitting}
+                  className="w-full py-3 rounded-xl bg-midnight hover:bg-midnight-soft text-white text-sm font-semibold flex items-center justify-center gap-2"
+                >
+                  <span>{submitting ? 'Verifying Credentials...' : 'Sign In'}</span>
+                  <ArrowRight className="w-4 h-4 text-champagne" />
+                </button>
+              </form>
+            </div>
+          )}
+
+          {mode === 'register' && (
+            <form onSubmit={handleRegister} className="space-y-4">
+              {/* Role Selection: Register as Student vs Register as Teacher */}
+              <div>
+                <span className="block text-xs font-semibold text-midnight mb-1.5">
+                  Register As *
+                </span>
+                <div className="grid grid-cols-2 gap-2">
+                  <button
+                    type="button"
+                    onClick={() => setRegRole('student')}
+                    className={`py-2.5 px-3 rounded-xl border text-xs font-semibold flex items-center justify-center gap-2 ${
+                      regRole === 'student'
+                        ? 'bg-midnight text-white border-midnight'
+                        : 'bg-alabaster text-midnight border-divider'
+                    }`}
+                  >
+                    <BookOpen className="w-4 h-4" />
+                    Register as Student
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setRegRole('teacher')}
+                    className={`py-2.5 px-3 rounded-xl border text-xs font-semibold flex items-center justify-center gap-2 ${
+                      regRole === 'teacher'
+                        ? 'bg-midnight text-white border-midnight'
+                        : 'bg-alabaster text-midnight border-divider'
+                    }`}
+                  >
+                    <GraduationCap className="w-4 h-4" />
+                    Register as Teacher
+                  </button>
+                </div>
+              </div>
+
+              <div className="grid sm:grid-cols-2 gap-4">
+                <div>
+                  <label htmlFor="r-name" className="block text-xs font-semibold text-midnight mb-1">
+                    Full Name *
+                  </label>
+                  <div className="relative">
+                    <User className="w-4 h-4 text-slate-muted absolute left-3 top-1/2 -translate-y-1/2" />
+                    <input
+                      id="r-name"
+                      type="text"
+                      required
+                      value={fullName}
+                      onChange={(e) => setFullName(e.target.value)}
+                      placeholder="e.g., Aarav Sharma"
                       className="w-full pl-9 pr-3 py-2.5 text-sm border border-divider rounded-xl"
                     />
                   </div>
@@ -378,6 +449,40 @@ export const PortalAuthPage: React.FC<PortalAuthPageProps> = ({ onSuccessRedirec
                       className="w-full pl-9 pr-3 py-2.5 text-sm border border-divider rounded-xl"
                     />
                   </div>
+                </div>
+              </div>
+
+              {regRole === 'teacher' && (
+                <div>
+                  <label htmlFor="r-spec" className="block text-xs font-semibold text-midnight mb-1">
+                    Subject / Specialization *
+                  </label>
+                  <input
+                    id="r-spec"
+                    type="text"
+                    required
+                    value={specialization}
+                    onChange={(e) => setSpecialization(e.target.value)}
+                    placeholder="e.g., US CPA FAR — Leases & Consolidation"
+                    className="w-full px-3 py-2.5 text-sm border border-divider rounded-xl"
+                  />
+                </div>
+              )}
+
+              <div>
+                <label htmlFor="r-email" className="block text-xs font-semibold text-midnight mb-1">
+                  Email Address *
+                </label>
+                <div className="relative">
+                  <Mail className="w-4 h-4 text-slate-muted absolute left-3 top-1/2 -translate-y-1/2" />
+                  <input
+                    id="r-email"
+                    type="email"
+                    required
+                    value={email}
+                    onChange={(e) => setEmail(e.target.value)}
+                    className="w-full pl-9 pr-3 py-2.5 text-sm border border-divider rounded-xl"
+                  />
                 </div>
               </div>
 
@@ -430,19 +535,34 @@ export const PortalAuthPage: React.FC<PortalAuthPageProps> = ({ onSuccessRedirec
                   className="mt-0.5 rounded border-divider"
                 />
                 <span>
-                  I agree to the CRK1 Terms and Conditions and Privacy Policy. A verification link
-                  will be sent to my email.
+                  I agree to the CRK1 Terms and Conditions and Privacy Policy.
+                  {regRole === 'teacher'
+                    ? ' Teacher accounts require admin approval before accessing teacher tools.'
+                    : ' An email verification link will be sent.'}
                 </span>
               </label>
 
-              <button
-                type="submit"
-                disabled={submitting}
-                className="w-full py-3 rounded-xl bg-champagne hover:bg-champagne-dark text-midnight text-sm font-bold flex items-center justify-center gap-2"
-              >
-                <span>{submitting ? 'Creating Account...' : 'Create Student Account'}</span>
-                <ArrowRight className="w-4 h-4" />
-              </button>
+              <div className="grid sm:grid-cols-2 gap-3 pt-1">
+                <button
+                  type="submit"
+                  disabled={submitting}
+                  className="py-3 px-4 rounded-xl bg-champagne hover:bg-champagne-dark text-midnight text-xs sm:text-sm font-bold flex items-center justify-center gap-2"
+                >
+                  <span>{submitting ? 'Creating Account...' : `Register as ${regRole === 'teacher' ? 'Teacher' : 'Student'}`}</span>
+                  <ArrowRight className="w-4 h-4" />
+                </button>
+                <button
+                  type="button"
+                  disabled={submitting}
+                  onClick={handleGoogleRegister}
+                  className="py-3 px-4 rounded-xl border border-divider bg-white hover:bg-alabaster text-xs sm:text-sm font-semibold text-midnight flex items-center justify-center gap-2"
+                >
+                  <svg className="w-4 h-4" viewBox="0 0 24 24" aria-hidden="true">
+                    <path fill="#EA4335" d="M12 10.2v3.9h5.5c-.2 1.3-1.5 3.9-5.5 3.9-3.3 0-6-2.7-6-6s2.7-6 6-6c1.9 0 3.1.8 3.9 1.5l2.7-2.6C16.9 3.3 14.7 2.4 12 2.4 6.7 2.4 2.4 6.7 2.4 12s4.3 9.6 9.6 9.6c5.5 0 9.2-3.9 9.2-9.4 0-.6-.1-1.1-.2-1.6H12z" />
+                  </svg>
+                  Sign Up with Google
+                </button>
+              </div>
             </form>
           )}
 
