@@ -1,0 +1,27 @@
+rules_version = '2';
+service firebase.storage {
+  match /b/{bucket}/o {
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isAdmin() {
+      return isSignedIn() && request.auth.token.role == 'admin';
+    }
+
+    // Student profile avatars
+    match /profiles/{uid}/{fileName} {
+      allow read: if true;
+      allow write: if isSignedIn()
+        && request.auth.uid == uid
+        && request.resource.size < 2 * 1024 * 1024
+        && request.resource.contentType.matches('image/.*');
+    }
+
+    // Course thumbnails, videos, and downloadable PDFs
+    match /courses/{courseId}/{allPaths=**} {
+      allow read: if isSignedIn() || isAdmin();
+      allow write: if isAdmin();
+    }
+  }
+}

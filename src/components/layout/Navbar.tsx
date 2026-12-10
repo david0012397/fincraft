@@ -108,6 +108,28 @@ export const Navbar: React.FC<NavbarProps> = ({
             Courses
           </a>
           <a
+            href="#/explore-courses"
+            onClick={(e) => {
+              e.preventDefault();
+              handleNavClick('explore-courses');
+            }}
+            aria-current={activePage === 'explore-courses' || activePage === 'portal-course' ? 'page' : undefined}
+            className={navLinkClass(activePage === 'explore-courses' || activePage === 'portal-course')}
+          >
+            Explore
+          </a>
+          <a
+            href="#/portal"
+            onClick={(e) => {
+              e.preventDefault();
+              handleNavClick('portal');
+            }}
+            aria-current={activePage === 'portal' || activePage === 'portal-login' || activePage === 'portal-learn' ? 'page' : undefined}
+            className={navLinkClass(activePage === 'portal' || activePage === 'portal-login' || activePage === 'portal-learn')}
+          >
+            Portal
+          </a>
+          <a
             href="#/marketplace"
             onClick={(e) => {
               e.preventDefault();
@@ -274,6 +296,30 @@ export const Navbar: React.FC<NavbarProps> = ({
               className={`text-left py-1 font-medium ${activePage === 'learning-plan' ? 'text-midnight font-bold' : 'text-slate hover:text-midnight'}`}
             >
               Build Your Learning Plan
+            </button>
+            <button
+              type="button"
+              onClick={() => handleNavClick('explore-courses')}
+              aria-current={activePage === 'explore-courses' ? 'page' : undefined}
+              className={`text-left py-1 font-medium ${activePage === 'explore-courses' ? 'text-midnight font-bold' : 'text-slate hover:text-midnight'}`}
+            >
+              Explore Courses
+            </button>
+            <button
+              type="button"
+              onClick={() => handleNavClick('portal')}
+              aria-current={activePage === 'portal' ? 'page' : undefined}
+              className={`text-left py-1 font-medium ${activePage === 'portal' ? 'text-midnight font-bold' : 'text-slate hover:text-midnight'}`}
+            >
+              Student Portal (Firebase)
+            </button>
+            <button
+              type="button"
+              onClick={() => handleNavClick('portal-login')}
+              aria-current={activePage === 'portal-login' ? 'page' : undefined}
+              className={`text-left py-1 font-medium ${activePage === 'portal-login' ? 'text-midnight font-bold' : 'text-slate hover:text-midnight'}`}
+            >
+              Portal Sign In / Register
             </button>
             <button
               type="button"

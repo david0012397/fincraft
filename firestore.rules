@@ -1,0 +1,81 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isAdmin() {
+      return isSignedIn() && request.auth.token.role == 'admin';
+    }
+
+    function isOwner(uid) {
+      return isSignedIn() && request.auth.uid == uid;
+    }
+
+    // Users collection: students can read their own profile and update only permitted fields.
+    // Students can NEVER escalate role, change uid, or alter createdAt.
+    match /users/{uid} {
+      allow read: if isOwner(uid) || isAdmin();
+      allow create: if isOwner(uid)
+        && request.resource.data.uid == uid
+        && request.resource.data.role == 'student'
+        && request.resource.data.email == request.auth.token.email;
+      allow update: if isAdmin() || (
+        isOwner(uid)
+        && request.resource.data.uid == resource.data.uid
+        && request.resource.data.role == resource.data.role
+        && request.resource.data.email == resource.data.email
+        && request.resource.data.createdAt == resource.data.createdAt
+        && request.resource.data.diff(resource.data).affectedKeys()
+          .hasOnly(['fullName', 'mobileNumber', 'profilePhoto', 'updatedAt'])
+      );
+      allow delete: if isAdmin();
+    }
+
+    // Courses collection: published courses are publicly readable; only admins can write.
+    match /courses/{courseId} {
+      allow read: if resource.data.published == true || isAdmin();
+      allow write: if isAdmin();
+    }
+
+    // Enrollments: deterministic doc ID `{studentUid}_{courseId}`.
+    // Students can read only their own enrollments. Only backend / admin can write.
+    match /enrollments/{enrollmentId} {
+      allow read: if (isSignedIn() && resource.data.studentUid == request.auth.uid) || isAdmin();
+      allow write: if isAdmin();
+    }
+
+    // Orders: students can read only their own orders.
+    // NEVER allow client-side order creation or paymentStatus updates.
+    match /orders/{orderId} {
+      allow read: if (isSignedIn() && resource.data.studentUid == request.auth.uid) || isAdmin();
+      allow write: if isAdmin();
+    }
+
+    // Lesson progress: student can read/write only their own progress for actively enrolled courses.
+    match /progress/{progressId} {
+      allow read: if (isSignedIn() && resource.data.studentUid == request.auth.uid) || isAdmin();
+      allow create, update: if isSignedIn()
+        && request.resource.data.studentUid == request.auth.uid
+        && exists(/databases/$(database)/documents/enrollments/$(request.auth.uid + '_' + request.resource.data.courseId))
+        && get(/databases/$(database)/documents/enrollments/$(request.auth.uid + '_' + request.resource.data.courseId)).data.status == 'active';
+      allow delete: if isAdmin();
+    }
+
+    // Notifications: student can read their own or 'ALL' notifications, and mark their own as read.
+    match /notifications/{notificationId} {
+      allow read: if (isSignedIn() && (resource.data.studentUid == request.auth.uid || resource.data.studentUid == 'ALL')) || isAdmin();
+      allow update: if isSignedIn()
+        && resource.data.studentUid == request.auth.uid
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['read']);
+      allow create, delete: if isAdmin();
+    }
+
+    // Announcements: readable by signed-in users, writable only by admin.
+    match /announcements/{announcementId} {
+      allow read: if isSignedIn() || isAdmin();
+      allow write: if isAdmin();
+    }
+  }
+}

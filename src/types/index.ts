@@ -1,4 +1,19 @@
-export type PageRoute = 'home' | 'students' | 'trainings' | 'placements' | 'partnerships' | 'login' | 'courses' | 'qualification' | 'learning-plan';
+export type PageRoute =
+  | 'home'
+  | 'students'
+  | 'trainings'
+  | 'placements'
+  | 'partnerships'
+  | 'login'
+  | 'courses'
+  | 'qualification'
+  | 'learning-plan'
+  | 'portal'
+  | 'portal-login'
+  | 'explore-courses'
+  | 'portal-course'
+  | 'portal-learn'
+  | 'portal-admin';
 
 export type AuthRole = 'student' | 'teacher';
 

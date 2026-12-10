@@ -21,6 +21,13 @@ import { LoginPage } from './components/pages/LoginPage';
 import { CourseExplorerSection } from './components/courses/CourseExplorerSection';
 import { QualificationDetailPage } from './components/pages/QualificationDetailPage';
 import { LearningPlanBuilder, LearningPlanPrefill } from './components/courses/LearningPlanBuilder';
+import { PortalAuthProvider, usePortalAuth } from './contexts/PortalAuthContext';
+import { PortalAuthPage } from './components/portal/PortalAuthPage';
+import { ExploreCoursesPage } from './components/portal/ExploreCoursesPage';
+import { PortalCourseDetailPage } from './components/portal/PortalCourseDetailPage';
+import { CourseLearningPage } from './components/portal/CourseLearningPage';
+import { StudentPortalPage } from './components/portal/StudentPortalPage';
+import { AdminPortalPage } from './components/portal/AdminPortalPage';
 
 // Modals and Drawers
 import { BookingDrawer } from './components/booking/BookingDrawer';
@@ -55,8 +62,21 @@ import {
 } from './types';
 import { Sparkles } from 'lucide-react';
 
-function resolveRouteFromHash(): { page: PageRoute; qualSlug?: string } {
-  const hash = window.location.hash.replace(/^#\/?/, '').toLowerCase();
+function resolveRouteFromHash(): { page: PageRoute; qualSlug?: string; portalCourseId?: string } {
+  const rawHash = window.location.hash.replace(/^#\/?/, '');
+  const hash = rawHash.toLowerCase();
+  if (hash.startsWith('portal/course/')) {
+    const id = rawHash.slice('portal/course/'.length).split('?')[0].replace(/\/$/, '');
+    if (id) return { page: 'portal-course', portalCourseId: id };
+  }
+  if (hash.startsWith('portal/learn/')) {
+    const id = rawHash.slice('portal/learn/'.length).split('?')[0].replace(/\/$/, '');
+    if (id) return { page: 'portal-learn', portalCourseId: id };
+  }
+  if (hash === 'portal' || hash.startsWith('portal?')) return { page: 'portal' };
+  if (hash.startsWith('portal-login')) return { page: 'portal-login' };
+  if (hash.startsWith('explore-courses')) return { page: 'explore-courses' };
+  if (hash.startsWith('portal-admin')) return { page: 'portal-admin' };
   if (hash.startsWith('courses/')) {
     const slug = hash.slice('courses/'.length).split('?')[0].replace(/\/$/, '');
     if (slug) return { page: 'qualification', qualSlug: slug };
@@ -72,9 +92,20 @@ function resolveRouteFromHash(): { page: PageRoute; qualSlug?: string } {
 }
 
 export function App() {
+  return (
+    <PortalAuthProvider>
+      <AppInner />
+    </PortalAuthProvider>
+  );
+}
+
+function AppInner() {
+  const { setPendingCourseRedirect, firebaseUser } = usePortalAuth();
   const initialRoute = resolveRouteFromHash();
   const [activePage, setActivePage] = useState<PageRoute>(initialRoute.page);
   const [activeQualSlug, setActiveQualSlug] = useState<string>(initialRoute.qualSlug || 'us-cpa');
+  const [activePortalCourseId, setActivePortalCourseId] = useState<string>(initialRoute.portalCourseId || '');
+  const [portalInitialTab, setPortalInitialTab] = useState<'overview' | 'courses' | 'purchases' | 'notifications' | 'profile'>('overview');
   const [qualSubjectPrefill, setQualSubjectPrefill] = useState<string | undefined>(undefined);
   const [learningPlanPrefill, setLearningPlanPrefill] = useState<LearningPlanPrefill | null>(null);
 
@@ -154,6 +185,7 @@ export function App() {
       const next = resolveRouteFromHash();
       setActivePage(next.page);
       if (next.qualSlug) setActiveQualSlug(next.qualSlug);
+      if (next.portalCourseId) setActivePortalCourseId(next.portalCourseId);
     };
     window.addEventListener('hashchange', onHashChange);
     return () => window.removeEventListener('hashchange', onHashChange);
@@ -344,6 +376,102 @@ export function App() {
               onEnquirySaved={(ref) => showToast(`Learning Plan Enquiry saved (Ref: ${ref})`)}
             />
           </section>
+        )}
+
+        {activePage === 'portal-login' && (
+          <PortalAuthPage
+            onSuccessRedirect={(courseId) => {
+              if (courseId) {
+                setActivePortalCourseId(courseId);
+                setActivePage('portal-course');
+                window.location.hash = `#/portal/course/${courseId}`;
+              } else {
+                setPortalInitialTab('overview');
+                handleNavigate('portal');
+              }
+            }}
+          />
+        )}
+
+        {activePage === 'explore-courses' && (
+          <ExploreCoursesPage
+            onViewCourse={(courseId) => {
+              setActivePortalCourseId(courseId);
+              setActivePage('portal-course');
+              window.location.hash = `#/portal/course/${courseId}`;
+              window.scrollTo({ top: 0, behavior: 'smooth' });
+            }}
+            onStartLearning={(courseId) => {
+              setActivePortalCourseId(courseId);
+              setActivePage('portal-learn');
+              window.location.hash = `#/portal/learn/${courseId}`;
+              window.scrollTo({ top: 0, behavior: 'smooth' });
+            }}
+            onBuyNow={(course) => {
+              if (!firebaseUser) {
+                setPendingCourseRedirect(course.courseId);
+                handleNavigate('portal-login');
+                return;
+              }
+              setActivePortalCourseId(course.courseId);
+              setActivePage('portal-course');
+              window.location.hash = `#/portal/course/${course.courseId}`;
+              window.scrollTo({ top: 0, behavior: 'smooth' });
+            }}
+          />
+        )}
+
+        {activePage === 'portal-course' && (
+          <PortalCourseDetailPage
+            courseId={activePortalCourseId}
+            onBack={() => handleNavigate('explore-courses')}
+            onRequireLogin={(courseId) => {
+              setPendingCourseRedirect(courseId);
+              handleNavigate('portal-login');
+            }}
+            onStartLearning={(courseId) => {
+              setActivePortalCourseId(courseId);
+              setActivePage('portal-learn');
+              window.location.hash = `#/portal/learn/${courseId}`;
+              window.scrollTo({ top: 0, behavior: 'smooth' });
+            }}
+            onGoToPurchases={() => {
+              setPortalInitialTab('purchases');
+              handleNavigate('portal');
+            }}
+          />
+        )}
+
+        {activePage === 'portal-learn' && (
+          <CourseLearningPage
+            courseId={activePortalCourseId}
+            onBackToPortal={() => handleNavigate('portal')}
+          />
+        )}
+
+        {activePage === 'portal' && (
+          <StudentPortalPage
+            initialTab={portalInitialTab}
+            onExploreCourses={() => handleNavigate('explore-courses')}
+            onViewCourse={(courseId) => {
+              setActivePortalCourseId(courseId);
+              setActivePage('portal-course');
+              window.location.hash = `#/portal/course/${courseId}`;
+              window.scrollTo({ top: 0, behavior: 'smooth' });
+            }}
+            onStartLearning={(courseId) => {
+              setActivePortalCourseId(courseId);
+              setActivePage('portal-learn');
+              window.location.hash = `#/portal/learn/${courseId}`;
+              window.scrollTo({ top: 0, behavior: 'smooth' });
+            }}
+            onOpenAdmin={() => handleNavigate('portal-admin')}
+            onRequireLogin={() => handleNavigate('portal-login')}
+          />
+        )}
+
+        {activePage === 'portal-admin' && (
+          <AdminPortalPage onBackToPortal={() => handleNavigate('portal')} />
         )}
 
         {activePage === 'login' && (
