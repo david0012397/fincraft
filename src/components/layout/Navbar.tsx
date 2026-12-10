@@ -95,7 +95,7 @@ export const Navbar: React.FC<NavbarProps> = ({
         </a>
 
         {/* Desktop Navigation Links */}
-        <nav aria-label="Primary" className="hidden lg:flex items-center gap-3 xl:gap-4 text-xs font-medium text-slate shrink-0">
+        <nav aria-label="Primary" className="hidden lg:flex items-center gap-2.5 xl:gap-3 text-xs font-medium text-slate shrink-0">
           <a
             href="#/courses"
             onClick={(e) => {
@@ -187,7 +187,7 @@ export const Navbar: React.FC<NavbarProps> = ({
           <button
             type="button"
             onClick={() => handleNavClick('home', 'experts')}
-            className="py-1.5 border-b-2 border-transparent text-slate hover:text-midnight transition-colors duration-150 whitespace-nowrap"
+            className="hidden 2xl:inline-block py-1.5 border-b-2 border-transparent text-slate hover:text-midnight transition-colors duration-150 whitespace-nowrap"
           >
             For Experts
           </button>
