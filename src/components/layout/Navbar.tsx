@@ -97,7 +97,7 @@ export const Navbar: React.FC<NavbarProps> = ({
         </a>
 
         {/* Desktop Navigation Links */}
-        <nav aria-label="Primary" className="hidden lg:flex items-center gap-2.5 xl:gap-3 text-xs font-medium text-slate shrink-0">
+        <nav aria-label="Primary" className="hidden lg:flex items-center gap-2 xl:gap-2.5 text-[11px] xl:text-xs font-medium text-slate shrink-0">
           <a
             href="#/courses"
             onClick={(e) => {
@@ -196,24 +196,24 @@ export const Navbar: React.FC<NavbarProps> = ({
           <button
             type="button"
             onClick={() => handleNavClick('home', 'founder')}
-            className="py-1.5 border-b-2 border-transparent text-slate hover:text-midnight transition-colors duration-150 whitespace-nowrap"
+            className="hidden 2xl:inline-block py-1.5 border-b-2 border-transparent text-slate hover:text-midnight transition-colors duration-150 whitespace-nowrap"
           >
             About
           </button>
         </nav>
 
         {/* Right CTA Actions */}
-        <div className="hidden md:flex items-center gap-2 shrink-0">
+        <div className="hidden md:flex items-center gap-1.5 shrink-0">
           <button
             type="button"
             onClick={onOpenDashboard}
-            className="relative flex items-center gap-1.5 px-3 py-1.5 xl:px-3.5 xl:py-2 text-xs font-semibold text-midnight bg-white hover:bg-slate-50 border border-divider rounded-full transition-colors duration-150 shadow-subtle shrink-0"
+            className="relative flex items-center gap-1 px-2.5 py-1.5 text-[11px] xl:text-xs font-semibold text-midnight bg-white hover:bg-slate-50 border border-divider rounded-full transition-colors duration-150 shadow-subtle shrink-0"
             title="Open Student Dashboard"
           >
             <Calendar className="w-3.5 h-3.5 text-champagne" />
             <span className="whitespace-nowrap">My Bookings</span>
             {bookingCount > 0 && (
-              <span className="w-4 h-4 xl:w-5 xl:h-5 rounded-full bg-midnight text-white text-[10px] font-bold flex items-center justify-center">
+              <span className="w-4 h-4 rounded-full bg-midnight text-white text-[10px] font-bold flex items-center justify-center">
                 {bookingCount}
               </span>
             )}
@@ -222,7 +222,7 @@ export const Navbar: React.FC<NavbarProps> = ({
           <button
             type="button"
             onClick={onOpenDiagnostic}
-            className="flex items-center gap-1.5 px-3 py-1.5 xl:px-3.5 xl:py-2 text-xs font-semibold text-midnight bg-champagne-light hover:bg-champagne-light/80 border border-champagne-border rounded-full transition-colors duration-150 shrink-0"
+            className="flex items-center gap-1 px-2.5 py-1.5 text-[11px] xl:text-xs font-semibold text-midnight bg-champagne-light hover:bg-champagne-light/80 border border-champagne-border rounded-full transition-colors duration-150 shrink-0"
           >
             <Sparkles className="w-3.5 h-3.5 text-champagne-dark" />
             <span className="whitespace-nowrap">Diagnostic</span>
@@ -231,7 +231,7 @@ export const Navbar: React.FC<NavbarProps> = ({
           <button
             type="button"
             onClick={onOpenExpertModal}
-            className="flex items-center gap-1.5 px-3 py-1.5 xl:px-4 xl:py-2 text-xs font-semibold text-white bg-midnight hover:bg-midnight-soft border border-midnight-soft rounded-full transition-colors duration-150 shadow-subtle shrink-0"
+            className="flex items-center gap-1 px-2.5 py-1.5 text-[11px] xl:text-xs font-semibold text-white bg-midnight hover:bg-midnight-soft border border-midnight-soft rounded-full transition-colors duration-150 shadow-subtle shrink-0"
           >
             <GraduationCap className="w-3.5 h-3.5 text-champagne" />
             <span className="whitespace-nowrap">Join as Expert</span>
@@ -250,7 +250,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                 handleNavClick('portal');
               }
             }}
-            className={`flex items-center gap-1.5 px-3 py-1.5 xl:px-3.5 xl:py-2 text-xs font-semibold rounded-full border transition-colors duration-150 shrink-0 ${
+            className={`flex items-center gap-1 px-2.5 py-1.5 text-[11px] xl:text-xs font-semibold rounded-full border transition-colors duration-150 shrink-0 ${
               activePage === 'login' || activePage === 'portal-login'
                 ? 'bg-midnight text-white border-midnight'
                 : 'bg-white text-midnight border-divider hover:bg-slate-50'
