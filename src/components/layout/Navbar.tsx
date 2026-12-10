@@ -72,28 +72,14 @@ export const Navbar: React.FC<NavbarProps> = ({
           className="flex items-center gap-2.5 group shrink-0 focus-visible:ring-2 focus-visible:ring-midnight focus-visible:rounded"
           aria-label="CRK1 Homepage"
         >
-          <div className="relative w-9 h-9 sm:w-10 sm:h-10 rounded-lg bg-midnight flex items-center justify-center shadow-subtle transition-transform duration-200 group-hover:scale-105 border border-midnight-soft">
-            <svg
-              className="w-5 h-5 sm:w-6 sm:h-6"
-              viewBox="0 0 24 24"
-              fill="none"
-              xmlns="http://www.w3.org/2000/svg"
-              aria-hidden="true"
-            >
-              <line x1="6" y1="4" x2="6" y2="20" stroke="#C5A059" strokeWidth="2.5" strokeLinecap="round" />
-              <rect x="10" y="5" width="8" height="3" rx="1" fill="#FFFFFF" />
-              <rect x="10" y="10.5" width="6" height="3" rx="1" fill="#C5A059" />
-              <circle cx="16" cy="18" r="2" fill="#059669" />
-            </svg>
-          </div>
-          <div>
-            <span className="text-lg sm:text-xl font-bold tracking-tight text-midnight">
-              CRK<span className="text-champagne font-serif italic font-normal text-xl sm:text-2xl ml-0.5">1</span>
-            </span>
-            <span className="hidden xl:block text-[10px] tracking-wider uppercase text-slate-muted font-medium">
-              Learn From Those Who Master It
-            </span>
-          </div>
+          <img
+            src="./crk1-logo.jpg"
+            alt="CRK1"
+            className="h-9 sm:h-10 w-auto object-contain rounded"
+          />
+          <span className="hidden xl:block text-[10px] tracking-wider uppercase text-slate-muted font-medium">
+            Learn From Those Who Master It
+          </span>
         </a>
 
         {/* Desktop Navigation Links */}

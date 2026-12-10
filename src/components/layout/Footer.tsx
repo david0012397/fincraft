@@ -24,17 +24,11 @@ export const Footer: React.FC<FooterProps> = ({
           {/* Col 1: Brand & Tagline */}
           <div className="lg:col-span-2 space-y-4">
             <div className="flex items-center gap-3">
-              <div className="w-9 h-9 rounded-lg bg-midnight flex items-center justify-center border border-midnight-soft">
-                <svg className="w-5 h-5" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-                  <line x1="6" y1="4" x2="6" y2="20" stroke="#C5A059" strokeWidth="2.5" strokeLinecap="round" />
-                  <rect x="10" y="5" width="8" height="3" rx="1" fill="#FFFFFF" />
-                  <rect x="10" y="10.5" width="6" height="3" rx="1" fill="#C5A059" />
-                  <circle cx="16" cy="18" r="2" fill="#059669" />
-                </svg>
-              </div>
-              <span className="text-xl font-bold tracking-tight text-midnight">
-                CRK<span className="text-champagne font-serif italic text-2xl ml-0.5">1</span>
-              </span>
+              <img
+                src="./crk1-logo.jpg"
+                alt="CRK1"
+                className="h-9 w-auto object-contain rounded"
+              />
             </div>
 
             <p className="text-xs text-slate-muted max-w-sm leading-relaxed">
@@ -48,11 +42,12 @@ export const Footer: React.FC<FooterProps> = ({
                 Prototype Inquiries & Support
               </div>
               <a
-                href="mailto:hello@crk1.example"
+                href="mailto:hello@crk1.com"
                 className="text-xs font-semibold text-midnight hover:text-champagne-dark underline decoration-champagne"
               >
-                hello@crk1.example
+                hello@crk1.com
               </a>
+              <span className="block text-[11px] text-slate-muted mt-1">crk1.com</span>
             </div>
           </div>
 
