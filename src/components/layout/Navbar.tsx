@@ -8,6 +8,7 @@ import {
   LogIn
 } from 'lucide-react';
 import { AuthUser, PageRoute } from '../../types';
+import { usePortalAuth } from '../../contexts/PortalAuthContext';
 
 interface NavbarProps {
   activePage: PageRoute;
@@ -28,6 +29,7 @@ export const Navbar: React.FC<NavbarProps> = ({
   bookingCount,
   currentUser
 }) => {
+  const { firebaseUser, role } = usePortalAuth();
   const [isScrolled, setIsScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
@@ -95,7 +97,7 @@ export const Navbar: React.FC<NavbarProps> = ({
         </a>
 
         {/* Desktop Navigation Links */}
-        <nav aria-label="Primary" className="hidden lg:flex items-center gap-3 xl:gap-4 text-xs font-medium text-slate shrink-0">
+        <nav aria-label="Primary" className="hidden lg:flex items-center gap-2 xl:gap-2.5 text-[11px] xl:text-xs font-medium text-slate shrink-0">
           <a
             href="#/courses"
             onClick={(e) => {
@@ -106,6 +108,28 @@ export const Navbar: React.FC<NavbarProps> = ({
             className={navLinkClass(activePage === 'courses' || activePage === 'qualification')}
           >
             Courses
+          </a>
+          <a
+            href="#/explore-courses"
+            onClick={(e) => {
+              e.preventDefault();
+              handleNavClick('explore-courses');
+            }}
+            aria-current={activePage === 'explore-courses' || activePage === 'portal-course' ? 'page' : undefined}
+            className={navLinkClass(activePage === 'explore-courses' || activePage === 'portal-course')}
+          >
+            Explore
+          </a>
+          <a
+            href="#/portal"
+            onClick={(e) => {
+              e.preventDefault();
+              handleNavClick('portal');
+            }}
+            aria-current={activePage === 'portal' || activePage === 'portal-login' || activePage === 'portal-learn' ? 'page' : undefined}
+            className={navLinkClass(activePage === 'portal' || activePage === 'portal-login' || activePage === 'portal-learn')}
+          >
+            Portal
           </a>
           <a
             href="#/marketplace"
@@ -165,31 +189,31 @@ export const Navbar: React.FC<NavbarProps> = ({
           <button
             type="button"
             onClick={() => handleNavClick('home', 'experts')}
-            className="py-1.5 border-b-2 border-transparent text-slate hover:text-midnight transition-colors duration-150 whitespace-nowrap"
+            className="hidden 2xl:inline-block py-1.5 border-b-2 border-transparent text-slate hover:text-midnight transition-colors duration-150 whitespace-nowrap"
           >
             For Experts
           </button>
           <button
             type="button"
             onClick={() => handleNavClick('home', 'founder')}
-            className="py-1.5 border-b-2 border-transparent text-slate hover:text-midnight transition-colors duration-150 whitespace-nowrap"
+            className="hidden 2xl:inline-block py-1.5 border-b-2 border-transparent text-slate hover:text-midnight transition-colors duration-150 whitespace-nowrap"
           >
             About
           </button>
         </nav>
 
         {/* Right CTA Actions */}
-        <div className="hidden md:flex items-center gap-2 shrink-0">
+        <div className="hidden md:flex items-center gap-1.5 shrink-0">
           <button
             type="button"
             onClick={onOpenDashboard}
-            className="relative flex items-center gap-1.5 px-3 py-1.5 xl:px-3.5 xl:py-2 text-xs font-semibold text-midnight bg-white hover:bg-slate-50 border border-divider rounded-full transition-colors duration-150 shadow-subtle shrink-0"
+            className="relative flex items-center gap-1 px-2.5 py-1.5 text-[11px] xl:text-xs font-semibold text-midnight bg-white hover:bg-slate-50 border border-divider rounded-full transition-colors duration-150 shadow-subtle shrink-0"
             title="Open Student Dashboard"
           >
             <Calendar className="w-3.5 h-3.5 text-champagne" />
             <span className="whitespace-nowrap">My Bookings</span>
             {bookingCount > 0 && (
-              <span className="w-4 h-4 xl:w-5 xl:h-5 rounded-full bg-midnight text-white text-[10px] font-bold flex items-center justify-center">
+              <span className="w-4 h-4 rounded-full bg-midnight text-white text-[10px] font-bold flex items-center justify-center">
                 {bookingCount}
               </span>
             )}
@@ -198,7 +222,7 @@ export const Navbar: React.FC<NavbarProps> = ({
           <button
             type="button"
             onClick={onOpenDiagnostic}
-            className="flex items-center gap-1.5 px-3 py-1.5 xl:px-3.5 xl:py-2 text-xs font-semibold text-midnight bg-champagne-light hover:bg-champagne-light/80 border border-champagne-border rounded-full transition-colors duration-150 shrink-0"
+            className="flex items-center gap-1 px-2.5 py-1.5 text-[11px] xl:text-xs font-semibold text-midnight bg-champagne-light hover:bg-champagne-light/80 border border-champagne-border rounded-full transition-colors duration-150 shrink-0"
           >
             <Sparkles className="w-3.5 h-3.5 text-champagne-dark" />
             <span className="whitespace-nowrap">Diagnostic</span>
@@ -207,7 +231,7 @@ export const Navbar: React.FC<NavbarProps> = ({
           <button
             type="button"
             onClick={onOpenExpertModal}
-            className="flex items-center gap-1.5 px-3 py-1.5 xl:px-4 xl:py-2 text-xs font-semibold text-white bg-midnight hover:bg-midnight-soft border border-midnight-soft rounded-full transition-colors duration-150 shadow-subtle shrink-0"
+            className="flex items-center gap-1 px-2.5 py-1.5 text-[11px] xl:text-xs font-semibold text-white bg-midnight hover:bg-midnight-soft border border-midnight-soft rounded-full transition-colors duration-150 shadow-subtle shrink-0"
           >
             <GraduationCap className="w-3.5 h-3.5 text-champagne" />
             <span className="whitespace-nowrap">Join as Expert</span>
@@ -215,16 +239,32 @@ export const Navbar: React.FC<NavbarProps> = ({
 
           <button
             type="button"
-            onClick={() => handleNavClick('login')}
-            className={`flex items-center gap-1.5 px-3 py-1.5 xl:px-3.5 xl:py-2 text-xs font-semibold rounded-full border transition-colors duration-150 shrink-0 ${
-              activePage === 'login'
+            onClick={() => {
+              if (!firebaseUser) {
+                handleNavClick('login');
+              } else if (role === 'admin') {
+                handleNavClick('portal-admin');
+              } else if (role === 'teacher') {
+                handleNavClick('teacher');
+              } else {
+                handleNavClick('portal');
+              }
+            }}
+            className={`flex items-center gap-1 px-2.5 py-1.5 text-[11px] xl:text-xs font-semibold rounded-full border transition-colors duration-150 shrink-0 ${
+              activePage === 'login' || activePage === 'portal-login'
                 ? 'bg-midnight text-white border-midnight'
                 : 'bg-white text-midnight border-divider hover:bg-slate-50'
             }`}
           >
             <LogIn className="w-3.5 h-3.5 text-champagne-dark" />
             <span className="whitespace-nowrap">
-              {currentUser ? (currentUser.role === 'teacher' ? 'Teacher' : 'Student') : 'Login'}
+              {firebaseUser
+                ? role === 'admin'
+                  ? 'Admin'
+                  : role === 'teacher'
+                    ? 'Teacher'
+                    : 'Student'
+                : 'Login'}
             </span>
           </button>
         </div>
@@ -274,6 +314,30 @@ export const Navbar: React.FC<NavbarProps> = ({
               className={`text-left py-1 font-medium ${activePage === 'learning-plan' ? 'text-midnight font-bold' : 'text-slate hover:text-midnight'}`}
             >
               Build Your Learning Plan
+            </button>
+            <button
+              type="button"
+              onClick={() => handleNavClick('explore-courses')}
+              aria-current={activePage === 'explore-courses' ? 'page' : undefined}
+              className={`text-left py-1 font-medium ${activePage === 'explore-courses' ? 'text-midnight font-bold' : 'text-slate hover:text-midnight'}`}
+            >
+              Explore Courses
+            </button>
+            <button
+              type="button"
+              onClick={() => handleNavClick('portal')}
+              aria-current={activePage === 'portal' ? 'page' : undefined}
+              className={`text-left py-1 font-medium ${activePage === 'portal' ? 'text-midnight font-bold' : 'text-slate hover:text-midnight'}`}
+            >
+              Student Portal (Firebase)
+            </button>
+            <button
+              type="button"
+              onClick={() => handleNavClick('portal-login')}
+              aria-current={activePage === 'portal-login' ? 'page' : undefined}
+              className={`text-left py-1 font-medium ${activePage === 'portal-login' ? 'text-midnight font-bold' : 'text-slate hover:text-midnight'}`}
+            >
+              Portal Sign In / Register
             </button>
             <button
               type="button"
