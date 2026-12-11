@@ -15,7 +15,6 @@ import { SUPPORTED_CURRENCIES, type CurrencyCode } from '../../lib/currency';
 interface NavbarProps {
   activePage: PageRoute;
   onNavigate: (page: PageRoute, sectionId?: string) => void;
-  onOpenDiagnostic: () => void;
   onOpenExpertModal: () => void;
   onOpenDashboard: () => void;
   bookingCount: number;
@@ -25,7 +24,6 @@ interface NavbarProps {
 export const Navbar: React.FC<NavbarProps> = ({
   activePage,
   onNavigate,
-  onOpenDiagnostic,
   onOpenExpertModal,
   onOpenDashboard,
   bookingCount,
@@ -222,15 +220,6 @@ export const Navbar: React.FC<NavbarProps> = ({
 
           <button
             type="button"
-            onClick={onOpenDiagnostic}
-            className="flex items-center gap-1 px-2.5 py-1.5 text-[11px] xl:text-xs font-semibold text-midnight bg-champagne-light hover:bg-champagne-light/80 border border-champagne-border rounded-full transition-colors duration-150 shrink-0"
-          >
-            <Sparkles className="w-3.5 h-3.5 text-champagne-dark" />
-            <span className="whitespace-nowrap">Diagnostic</span>
-          </button>
-
-          <button
-            type="button"
             onClick={onOpenExpertModal}
             className="flex items-center gap-1 px-2.5 py-1.5 text-[11px] xl:text-xs font-semibold text-white bg-midnight hover:bg-midnight-soft border border-midnight-soft rounded-full transition-colors duration-150 shadow-subtle shrink-0"
           >
@@ -413,17 +402,6 @@ export const Navbar: React.FC<NavbarProps> = ({
                 ))}
               </select>
             </div>
-            <button
-              type="button"
-              onClick={() => {
-                setMobileMenuOpen(false);
-                onOpenDiagnostic();
-              }}
-              className="w-full py-2.5 px-4 text-xs font-semibold text-midnight bg-champagne-light border border-champagne-border rounded-lg flex items-center justify-center gap-2"
-            >
-              <Sparkles className="w-4 h-4 text-champagne-dark" />
-              Take Free Learning Diagnostic
-            </button>
             <button
               type="button"
               onClick={() => {

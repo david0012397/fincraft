@@ -9,7 +9,7 @@ interface FAQItem {
 const FAQ_ITEMS: FAQItem[] = [
   {
     question: 'What makes CRK1 different from traditional coaching?',
-    answer: 'Traditional coaching institutions charge $1,800–$6,000+ USD (₹1.5L–₹5L) for full-syllabus packages where a single instructor teaches 16+ diverse chapters at a generic batch pace. CRK1 disaggregates the syllabus into a chapter-level marketplace: you discover and book verified practicing finance specialists who teach only the exact 1 or 2 chapters you are struggling with, in live 1-on-1 sessions.'
+    answer: 'Traditional coaching institutions charge expensive full-syllabus fees for packages where a single instructor teaches 16+ diverse chapters at a generic batch pace. CRK1 disaggregates the syllabus into a chapter-level marketplace: you discover and book verified practicing finance specialists who teach only the exact 1 or 2 chapters you are struggling with, in live 1-on-1 sessions. Contact for details on custom plans.'
   },
   {
     question: 'Can I book just one chapter?',

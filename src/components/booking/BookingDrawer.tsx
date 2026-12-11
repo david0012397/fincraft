@@ -332,7 +332,7 @@ export const BookingDrawer: React.FC<BookingDrawerProps> = ({
                   </div>
                   <div className="text-right">
                     <div className="text-slate-muted">Duration & Rate</div>
-                    <div className="font-bold text-midnight">60 min &bull; {formatFromInr(specialist.feePerSession)}</div>
+                    <div className="font-bold text-midnight">60 min &bull; Contact for details</div>
                   </div>
                 </div>
 
@@ -463,9 +463,14 @@ export const BookingDrawer: React.FC<BookingDrawerProps> = ({
                   </div>
                   <div className="flex justify-between pt-1 text-sm">
                     <span className="text-slate font-semibold">Total Session Investment:</span>
-                    <strong className="text-midnight text-base font-bold">
-                      {formatFromInr(specialist.feePerSession)}
-                    </strong>
+                    <a
+                      href="https://wa.me/919811400000?text=Hello%20CRK1%2C%20please%20share%20session%20pricing%20details."
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="text-champagne-dark hover:text-midnight text-sm font-bold underline"
+                    >
+                      Contact for details
+                    </a>
                   </div>
                 </div>
 

@@ -229,7 +229,7 @@ export const StudentDashboardModal: React.FC<StudentDashboardModalProps> = ({
                           <div>
                             <div className="font-bold text-midnight">{s.name}</div>
                             <div className="text-[11px] text-slate-muted">{s.signatureChapter}</div>
-                            <div className="text-[10px] text-emerald-700 font-semibold">{formatFromInr(s.feePerSession)} / session</div>
+                            <div className="text-[10px] text-emerald-700 font-semibold">Contact for details</div>
                           </div>
                         </div>
 
@@ -300,7 +300,14 @@ export const StudentDashboardModal: React.FC<StudentDashboardModalProps> = ({
                         <div className="text-left sm:text-right">
                           <div className="text-xs font-bold text-midnight">{booking.date}</div>
                           <div className="text-[11px] text-slate-muted">{booking.timeSlot} (IST)</div>
-                          <div className="text-xs font-semibold text-emerald-800 mt-0.5">{formatFromInr(booking.feeAmount)}</div>
+                          <a
+                            href="https://wa.me/919811400000?text=Hello%20CRK1%2C%20please%20share%20session%20pricing%20details."
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="text-xs font-semibold text-emerald-800 mt-0.5 underline inline-block"
+                          >
+                            Contact for details
+                          </a>
                         </div>
                       </div>
 

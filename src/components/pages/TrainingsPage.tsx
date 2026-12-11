@@ -24,7 +24,6 @@ import { useCurrency } from '../../contexts/CurrencyContext';
 interface TrainingsPageProps {
   inquiries: TrainingInquiry[];
   onSubmitInquiry: (inquiry: TrainingInquiry) => void;
-  onOpenDiagnostic: () => void;
   onNavigateHomeMarketplace: () => void;
 }
 
@@ -39,7 +38,6 @@ const CATEGORIES: TrainingCategory[] = [
 export const TrainingsPage: React.FC<TrainingsPageProps> = ({
   inquiries,
   onSubmitInquiry,
-  onOpenDiagnostic,
   onNavigateHomeMarketplace
 }) => {
   const [selectedCategory, setSelectedCategory] = useState<TrainingCategory>('All');
@@ -159,13 +157,6 @@ export const TrainingsPage: React.FC<TrainingsPageProps> = ({
                 >
                   <span>Explore Training Labs</span>
                   <ArrowRight className="w-4 h-4 text-champagne" />
-                </button>
-                <button
-                  type="button"
-                  onClick={onOpenDiagnostic}
-                  className="px-6 py-3 text-xs sm:text-sm font-semibold text-midnight bg-champagne-light hover:bg-champagne-light/80 border border-champagne-border rounded-xl transition-colors"
-                >
-                  Take Free Learning Diagnostic
                 </button>
               </div>
             </div>
@@ -396,7 +387,14 @@ export const TrainingsPage: React.FC<TrainingsPageProps> = ({
                       <Clock className="w-3.5 h-3.5 text-champagne-dark" />
                       <span>{track.duration}</span>
                     </div>
-                    <div className="font-bold text-midnight">{formatFeeEstimate(track.feeEstimate)}</div>
+                    <a
+                      href="https://wa.me/919811400000?text=Hello%20CRK1%2C%20please%20share%20training%20lab%20pricing%20details."
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="font-bold text-champagne-dark hover:text-midnight underline"
+                    >
+                      Contact for details
+                    </a>
                   </div>
                   <button
                     type="button"

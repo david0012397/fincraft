@@ -55,7 +55,7 @@ export const Hero: React.FC<HeroProps> = ({
 
             {/* Editorial Main Headline */}
             <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-midnight leading-[1.12] mb-6">
-              Don't Pay {formatHeroAnchor()} for One Teacher to Teach{' '}
+              Don't Pay Full-Course Fees for One Teacher to Teach{' '}
               <span className="font-serif italic font-normal text-midnight underline decoration-champagne decoration-2 underline-offset-8">
                 Every Chapter.
               </span>
@@ -245,8 +245,15 @@ export const Hero: React.FC<HeroProps> = ({
                         <div className="text-[10px] text-slate-muted uppercase tracking-wider font-semibold">
                           Session Fee
                         </div>
-                        <div className="text-lg font-bold text-midnight">
-                          {formatFromInr(1499)}{' '}
+                        <div className="text-sm font-bold text-midnight">
+                          <a
+                            href="https://wa.me/919811400000?text=Hello%20CRK1%2C%20please%20share%201-on-1%20session%20pricing%20details."
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="text-champagne-dark hover:text-midnight underline"
+                          >
+                            Contact for details
+                          </a>{' '}
                           <span className="text-xs font-normal text-slate-muted">/ 60-min 1-on-1</span>
                         </div>
                       </div>

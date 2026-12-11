@@ -49,7 +49,6 @@ interface StudentsPageProps {
   masteryRecords: ChapterMasteryRecord[];
   onUpdateMastery: (chapterId: string, status: MasteryStatus, confidence: number) => void;
   onBookSpecialist: (specialist: Specialist) => void;
-  onOpenDiagnostic: () => void;
   onNavigateMarketplace: () => void;
   onNavigateTrainings: () => void;
 }
@@ -67,7 +66,6 @@ export const StudentsPage: React.FC<StudentsPageProps> = ({
   masteryRecords,
   onUpdateMastery,
   onBookSpecialist,
-  onOpenDiagnostic,
   onNavigateMarketplace,
   onNavigateTrainings
 }) => {
@@ -240,14 +238,6 @@ export const StudentsPage: React.FC<StudentsPageProps> = ({
               >
                 <Plus className="w-3.5 h-3.5 text-champagne-dark" />
                 <span>Add Course</span>
-              </button>
-              <button
-                type="button"
-                onClick={onOpenDiagnostic}
-                className="px-4 py-2.5 text-xs font-semibold text-midnight bg-champagne-light hover:bg-champagne-light/80 border border-champagne-border rounded-xl transition-colors flex items-center gap-1.5"
-              >
-                <Sparkles className="w-3.5 h-3.5 text-champagne-dark" />
-                <span>Diagnostic</span>
               </button>
             </div>
           </div>
@@ -979,7 +969,14 @@ export const StudentsPage: React.FC<StudentsPageProps> = ({
                           <div className="sm:text-right">
                             <div className="font-bold text-midnight">{booking.date}</div>
                             <div className="text-slate-muted">{booking.timeSlot}</div>
-                            <div className="font-semibold text-emerald-800">{formatFromInr(booking.feeAmount)}</div>
+                            <a
+                              href="https://wa.me/919811400000?text=Hello%20CRK1%2C%20please%20share%20session%20pricing%20details."
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className="font-semibold text-emerald-800 underline"
+                            >
+                              Contact for details
+                            </a>
                           </div>
                         </div>
 
@@ -1042,7 +1039,7 @@ export const StudentsPage: React.FC<StudentsPageProps> = ({
                               {s.signatureChapter}
                             </div>
                             <div className="text-[10px] font-semibold text-emerald-700">
-                              {formatFromInr(s.feePerSession)} / session
+                              Contact for details
                             </div>
                           </div>
                         </div>

@@ -134,8 +134,15 @@ export const SpecialistCard: React.FC<SpecialistCardProps> = ({
 
           <div className="text-right">
             <div className="text-xs text-slate-muted font-normal">Per Session</div>
-            <div className="text-base font-bold text-midnight">
-              {formatFromInr(specialist.feePerSession)}
+            <div className="text-xs font-bold text-midnight">
+              <a
+                href="https://wa.me/919811400000?text=Hello%20CRK1%2C%20please%20share%20session%20details."
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-champagne-dark hover:text-midnight underline"
+              >
+                Contact for details
+              </a>
             </div>
           </div>
         </div>

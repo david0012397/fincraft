@@ -197,6 +197,93 @@ export const CourseExplorerSection: React.FC<CourseExplorerSectionProps> = ({
           </div>
         </div>
 
+        {/* One to One Complete Learning & Small Group Learning (only 5 students) */}
+        <div className="mb-12 grid md:grid-cols-2 gap-6">
+          <div className="bg-alabaster border border-divider rounded-2xl p-6 flex flex-col justify-between">
+            <div>
+              <span className="inline-block text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full bg-midnight text-white mb-3">
+                Personalised Format
+              </span>
+              <h3 className="text-xl font-bold text-midnight mb-3">
+                One to One Complete Learning
+              </h3>
+              <ul className="space-y-2 text-sm text-slate mb-5">
+                <li className="flex items-center gap-2">
+                  <span className="w-1.5 h-1.5 rounded-full bg-champagne-dark shrink-0" />
+                  <span>One to one complete learning</span>
+                </li>
+                <li className="flex items-center gap-2">
+                  <span className="w-1.5 h-1.5 rounded-full bg-champagne-dark shrink-0" />
+                  <span>Chapter specific mastery</span>
+                </li>
+                <li className="flex items-center gap-2">
+                  <span className="w-1.5 h-1.5 rounded-full bg-champagne-dark shrink-0" />
+                  <span>Small group learning (only 5 students)</span>
+                </li>
+              </ul>
+            </div>
+            <div className="pt-4 border-t border-divider flex items-center justify-between gap-3">
+              <a
+                href="https://wa.me/919811400000?text=Hello%20CRK1%2C%20I%20would%20like%20details%20about%20One%20to%20One%20Complete%20Learning."
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-xs font-bold text-champagne-dark hover:text-midnight underline"
+              >
+                Contact for details
+              </a>
+              <button
+                type="button"
+                onClick={() => onOpenLearningPlan({ formatId: 'complete-course-programme' })}
+                className="px-4 py-2 rounded-xl bg-midnight text-white text-xs font-semibold hover:bg-midnight-soft transition-colors"
+              >
+                Next &rarr;
+              </button>
+            </div>
+          </div>
+
+          <div className="bg-alabaster border border-divider rounded-2xl p-6 flex flex-col justify-between">
+            <div>
+              <span className="inline-block text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full bg-champagne-light text-midnight border border-champagne-border mb-3">
+                Max Limit: Only 5 Students
+              </span>
+              <h3 className="text-xl font-bold text-midnight mb-3">
+                Small Group Learning (only 5 students)
+              </h3>
+              <ul className="space-y-2 text-sm text-slate mb-5">
+                <li className="flex items-center gap-2">
+                  <span className="w-1.5 h-1.5 rounded-full bg-champagne-dark shrink-0" />
+                  <span>One to one complete learning</span>
+                </li>
+                <li className="flex items-center gap-2">
+                  <span className="w-1.5 h-1.5 rounded-full bg-champagne-dark shrink-0" />
+                  <span>Chapter specific mastery</span>
+                </li>
+                <li className="flex items-center gap-2">
+                  <span className="w-1.5 h-1.5 rounded-full bg-champagne-dark shrink-0" />
+                  <span>Small group learning (only 5 students)</span>
+                </li>
+              </ul>
+            </div>
+            <div className="pt-4 border-t border-divider flex items-center justify-between gap-3">
+              <a
+                href="https://wa.me/919811400000?text=Hello%20CRK1%2C%20I%20would%20like%20details%20about%20Small%20Group%20Learning%20(only%205%20students)."
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-xs font-bold text-champagne-dark hover:text-midnight underline"
+              >
+                Contact for details
+              </a>
+              <button
+                type="button"
+                onClick={() => onOpenLearningPlan({ formatId: 'chapter-mastery' })}
+                className="px-4 py-2 rounded-xl bg-midnight text-white text-xs font-semibold hover:bg-midnight-soft transition-colors"
+              >
+                Next &rarr;
+              </button>
+            </div>
+          </div>
+        </div>
+
         {/* 6 Learning Format Cards */}
         <div>
           <div className="flex flex-wrap items-end justify-between gap-4 mb-6">

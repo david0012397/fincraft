@@ -227,20 +227,14 @@ export const ExploreCoursesPage: React.FC<ExploreCoursesPageProps> = ({
 
                   <div className="px-5 pb-5 pt-3 border-t border-divider/70 flex items-center justify-between gap-2">
                     <div>
-                      {hasDiscount ? (
-                        <div className="flex items-baseline gap-1.5">
-                          <span className="text-base font-bold text-midnight">
-                            {formatCoursePrice(course.discountPrice || 0, course.currency)}
-                          </span>
-                          <span className="text-xs text-slate-muted line-through">
-                            {formatCoursePrice(course.price, course.currency)}
-                          </span>
-                        </div>
-                      ) : (
-                        <span className="text-base font-bold text-midnight">
-                          {formatCoursePrice(course.price, course.currency)}
-                        </span>
-                      )}
+                      <a
+                        href="https://wa.me/919811400000?text=Hello%20CRK1%2C%20please%20share%20course%20pricing%20details."
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="text-xs font-bold text-champagne-dark hover:text-midnight underline"
+                      >
+                        Contact for details
+                      </a>
                     </div>
 
                     <div className="flex items-center gap-2">

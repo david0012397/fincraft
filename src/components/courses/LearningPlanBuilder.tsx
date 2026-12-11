@@ -891,7 +891,7 @@ export const LearningPlanBuilder: React.FC<LearningPlanBuilderProps> = ({
                     onClick={validateAndNext}
                     className="px-5 py-2.5 rounded-xl bg-midnight hover:bg-midnight-soft text-white text-xs font-semibold inline-flex items-center gap-1.5"
                   >
-                    Continue
+                    Next
                     <ArrowRight className="w-3.5 h-3.5 text-champagne" />
                   </button>
                 )}

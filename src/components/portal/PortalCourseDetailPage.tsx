@@ -175,20 +175,14 @@ export const PortalCourseDetailPage: React.FC<PortalCourseDetailPageProps> = ({
             )}
 
             <div className="mb-4">
-              {hasDiscount ? (
-                <div className="flex items-baseline gap-2">
-                  <span className="text-2xl font-bold text-midnight">
-                    {formatCoursePrice(course.discountPrice || 0, course.currency)}
-                  </span>
-                  <span className="text-sm text-slate-muted line-through">
-                    {formatCoursePrice(course.price, course.currency)}
-                  </span>
-                </div>
-              ) : (
-                <span className="text-2xl font-bold text-midnight">
-                  {formatCoursePrice(course.price, course.currency)}
-                </span>
-              )}
+              <a
+                href="https://wa.me/919811400000?text=Hello%20CRK1%2C%20please%20share%20course%20pricing%20details."
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-base font-bold text-champagne-dark hover:text-midnight underline"
+              >
+                Contact for details
+              </a>
             </div>
 
             {purchaseError && (

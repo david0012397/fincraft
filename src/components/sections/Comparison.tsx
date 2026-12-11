@@ -40,8 +40,8 @@ export const Comparison: React.FC = () => {
                 </div>
                 <div className="text-right">
                   <div className="text-xs text-slate-muted">Cost per batch</div>
-                  <div className="text-xl font-bold text-slate line-through decoration-slate-400">
-                    {formatInrRange(150000, 500000)}
+                  <div className="text-sm font-bold text-slate">
+                    Full-batch fees
                   </div>
                 </div>
               </div>
@@ -120,8 +120,15 @@ export const Comparison: React.FC = () => {
                 </div>
                 <div className="text-right">
                   <div className="text-xs text-slate-muted">Pay per session</div>
-                  <div className="text-xl font-bold text-emerald">
-                    {formatInrRange(1299, 1999)}
+                  <div className="text-sm font-bold text-emerald">
+                    <a
+                      href="https://wa.me/919811400000?text=Hello%20CRK1%2C%20I%20would%20like%20to%20know%20per-session%20pricing%20details."
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="underline hover:text-midnight"
+                    >
+                      Contact for details
+                    </a>
                   </div>
                 </div>
               </div>

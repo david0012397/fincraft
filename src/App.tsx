@@ -32,7 +32,6 @@ import { TeacherPortalPage } from './components/portal/TeacherPortalPage';
 
 // Modals and Drawers
 import { BookingDrawer } from './components/booking/BookingDrawer';
-import { DiagnosticModal } from './components/diagnostic/DiagnosticModal';
 import { EducatorApplicationModal } from './components/educator/EducatorApplicationModal';
 import { StudentDashboardModal } from './components/dashboard/StudentDashboardModal';
 
@@ -42,7 +41,6 @@ import {
   usePersistentMastery,
   usePersistentSavedSpecialists,
   usePersistentEducatorApplications,
-  usePersistentDiagnostic,
   usePersistentTrainingInquiries,
   usePersistentPlacementSubmissions,
   usePersistentPartnershipInquiries,
@@ -118,7 +116,6 @@ function AppInner() {
   const { mastery, updateMasteryStatus } = usePersistentMastery();
   const { savedIds, toggleSave } = usePersistentSavedSpecialists();
   const { addApplication } = usePersistentEducatorApplications();
-  const { lastResult, setLastResult } = usePersistentDiagnostic();
   const { inquiries: trainingInquiries, addInquiry: addTrainingInquiry } = usePersistentTrainingInquiries();
   const { submissions: placementSubmissions, addSubmission: addPlacementSubmission } = usePersistentPlacementSubmissions();
   const { inquiries: partnershipInquiries, addInquiry: addPartnershipInquiry } = usePersistentPartnershipInquiries();
@@ -131,7 +128,6 @@ function AppInner() {
 
   // Active UI modal & drawer state
   const [bookingSpecialist, setBookingSpecialist] = useState<Specialist | null>(null);
-  const [isDiagnosticOpen, setIsDiagnosticOpen] = useState(false);
   const [isExpertModalOpen, setIsExpertModalOpen] = useState(false);
   const [isDashboardOpen, setIsDashboardOpen] = useState(false);
   const [currentUser, setCurrentUser] = useState<AuthUser | null>(() => {
@@ -368,7 +364,6 @@ function AppInner() {
       <Navbar
         activePage={activePage}
         onNavigate={handleNavigate}
-        onOpenDiagnostic={() => setIsDiagnosticOpen(true)}
         onOpenExpertModal={() => setIsExpertModalOpen(true)}
         onOpenDashboard={() => setIsDashboardOpen(true)}
         bookingCount={bookings.filter((b) => b.status === 'confirmed').length}
@@ -401,7 +396,6 @@ function AppInner() {
 
             <InstantMatch
               onFilterChange={(filters) => setMarketplaceFilters(filters)}
-              onOpenDiagnostic={() => setIsDiagnosticOpen(true)}
               onSelectSpecialist={handleSelectSpecialistForBooking}
             />
 
@@ -574,7 +568,6 @@ function AppInner() {
             masteryRecords={mastery}
             onUpdateMastery={handleMasteryUpdated}
             onBookSpecialist={(spec) => setBookingSpecialist(spec)}
-            onOpenDiagnostic={() => setIsDiagnosticOpen(true)}
             onNavigateMarketplace={() => handleNavigate('home', 'marketplace')}
             onNavigateTrainings={() => handleNavigate('trainings')}
           />
@@ -584,7 +577,6 @@ function AppInner() {
           <TrainingsPage
             inquiries={trainingInquiries}
             onSubmitInquiry={handleTrainingInquiry}
-            onOpenDiagnostic={() => setIsDiagnosticOpen(true)}
             onNavigateHomeMarketplace={() => handleNavigate('home', 'marketplace')}
           />
         )}
@@ -609,7 +601,6 @@ function AppInner() {
       {/* Footer Experience */}
       <Footer
         onNavigate={handleNavigate}
-        onOpenDiagnostic={() => setIsDiagnosticOpen(true)}
         onOpenExpertModal={() => setIsExpertModalOpen(true)}
         onOpenDashboard={() => setIsDashboardOpen(true)}
         onSelectCertification={(cert) => {
@@ -627,17 +618,6 @@ function AppInner() {
           setBookingSpecialist(null);
           setIsDashboardOpen(true);
         }}
-      />
-
-      <DiagnosticModal
-        isOpen={isDiagnosticOpen}
-        onClose={() => setIsDiagnosticOpen(false)}
-        onBookSpecialist={(spec) => {
-          setIsDiagnosticOpen(false);
-          setBookingSpecialist(spec);
-        }}
-        savedResult={lastResult}
-        onSaveResult={(res) => setLastResult(res)}
       />
 
       <EducatorApplicationModal

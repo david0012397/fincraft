@@ -409,7 +409,7 @@ export const EducatorApplicationModal: React.FC<EducatorApplicationModalProps> =
                     onChange={(e) => setExpectedRate(Number(e.target.value))}
                     className="bg-white border border-champagne-border rounded-xl p-2.5 text-base font-bold text-midnight w-44"
                   />
-                  <span className="text-slate-muted">Standard CRK1 specialist range: {formatInrRange(1299, 2499)}</span>
+                  <span className="text-slate-muted">Contact for details on specialist honorarium tiers</span>
                 </div>
               </div>
 
@@ -456,7 +456,7 @@ export const EducatorApplicationModal: React.FC<EducatorApplicationModalProps> =
                 <div className="font-bold text-midnight mb-1">Quick Application Summary</div>
                 <div>Applicant: <strong className="text-midnight">{fullName || 'Finance Specialist'}</strong> &bull; {qualification}</div>
                 <div>Signature Chapters: <strong className="text-midnight">{strongestChapters.join(', ') || 'None selected'}</strong></div>
-                <div>Session Rate: <strong className="text-midnight">{formatFromInr(expectedRate)} / session</strong></div>
+                <div>Session Rate: <strong className="text-midnight">Contact for details</strong></div>
               </div>
             </div>
           )}
@@ -491,7 +491,7 @@ export const EducatorApplicationModal: React.FC<EducatorApplicationModalProps> =
                 </div>
                 <div className="flex justify-between border-b border-divider pb-2">
                   <span className="text-slate-muted">Expected Session Rate:</span>
-                  <span className="font-bold text-midnight">{formatFromInr(expectedRate)}</span>
+                  <span className="font-bold text-midnight">Contact for details</span>
                 </div>
                 <div className="flex justify-between pt-1">
                   <span className="text-slate-muted">Next Step:</span>

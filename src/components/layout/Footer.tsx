@@ -3,7 +3,6 @@ import { CertificationId, PageRoute } from '../../types';
 
 interface FooterProps {
   onNavigate: (page: PageRoute, sectionId?: string) => void;
-  onOpenDiagnostic: () => void;
   onOpenExpertModal: () => void;
   onOpenDashboard: () => void;
   onSelectCertification: (cert: CertificationId) => void;
@@ -11,7 +10,6 @@ interface FooterProps {
 
 export const Footer: React.FC<FooterProps> = ({
   onNavigate,
-  onOpenDiagnostic,
   onOpenExpertModal,
   onOpenDashboard,
   onSelectCertification
@@ -80,11 +78,6 @@ export const Footer: React.FC<FooterProps> = ({
               <li>
                 <button onClick={() => onNavigate('partnerships')} className="hover:text-midnight transition-colors">
                   Partnership Programs
-                </button>
-              </li>
-              <li>
-                <button onClick={onOpenDiagnostic} className="hover:text-midnight transition-colors">
-                  Learning Diagnostic
                 </button>
               </li>
               <li>

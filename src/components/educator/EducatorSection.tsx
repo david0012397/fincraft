@@ -67,7 +67,7 @@ export const EducatorSection: React.FC<EducatorSectionProps> = ({
                 <CheckCircle2 className="w-5 h-5 text-champagne shrink-0 mt-0.5" />
                 <div>
                   <h3 className="text-xs font-bold text-white uppercase tracking-wider">Independent Session Pricing</h3>
-                  <p className="text-xs text-slate-400 mt-0.5">Set your own hourly honorarium (typically {formatInrRange(1299, 2499)} per 60-minute session).</p>
+                  <p className="text-xs text-slate-400 mt-0.5">Flexible honorarium structure — Contact for details.</p>
                 </div>
               </div>
 
@@ -132,7 +132,7 @@ export const EducatorSection: React.FC<EducatorSectionProps> = ({
                   Estimated Part-Time Earnings
                 </div>
                 <div className="text-2xl font-bold text-white">
-                  {formatInrRange(58000, 95000)}{' '}
+                  Contact for details{' '}
                   <span className="text-xs font-normal text-slate-400">/ month</span>
                 </div>
                 <div className="text-[11px] text-slate-400 mt-1 flex items-center gap-2">

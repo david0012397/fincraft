@@ -22,13 +22,11 @@ interface InstantMatchProps {
     chapter?: string;
     learningStyle?: string;
   }) => void;
-  onOpenDiagnostic: () => void;
   onSelectSpecialist: (specialistId: string) => void;
 }
 
 export const InstantMatch: React.FC<InstantMatchProps> = ({
   onFilterChange,
-  onOpenDiagnostic,
   onSelectSpecialist
 }) => {
   const [selectedCert, setSelectedCert] = useState<CertificationId | ''>('US CPA');
@@ -269,18 +267,6 @@ export const InstantMatch: React.FC<InstantMatchProps> = ({
               </div>
             </div>
           )}
-
-          {/* Subtle diagnostic discovery banner link */}
-          <div className="mt-5 pt-4 border-t border-divider/60 text-center text-xs text-slate-muted flex items-center justify-center gap-1.5">
-            <HelpCircle className="w-3.5 h-3.5 text-champagne-dark" />
-            <span>Not sure which chapter is holding back your aggregate score?</span>
-            <button
-              onClick={onOpenDiagnostic}
-              className="font-bold text-midnight hover:text-champagne-dark underline decoration-champagne underline-offset-4 transition-colors"
-            >
-              Take our free 3-minute learning diagnostic &rarr;
-            </button>
-          </div>
 
         </div>
 

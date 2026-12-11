@@ -215,8 +215,15 @@ export const SpecialistDetailModal: React.FC<SpecialistDetailModalProps> = ({
             <div className="text-[10px] text-slate-muted uppercase font-bold tracking-wider">
               1-on-1 Session Investment
             </div>
-            <div className="text-lg font-bold text-midnight">
-              {formatFromInr(specialist.feePerSession)}{' '}
+            <div className="text-sm font-bold text-midnight">
+              <a
+                href="https://wa.me/919811400000?text=Hello%20CRK1%2C%20please%20share%201-on-1%20session%20pricing%20details."
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-champagne-dark hover:text-midnight underline"
+              >
+                Contact for details
+              </a>{' '}
               <span className="text-xs font-normal text-slate-muted">/ 60 minutes</span>
             </div>
           </div>
