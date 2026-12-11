@@ -1,0 +1,33 @@
+# CRK1 — Personalised 1-on-1 Finance & Accounting Education
+
+> CRK1 (https://crk1.com/) is an expert-led, chapter-level 1-on-1 online education platform for international finance and accounting qualifications: US CPA, US CMA, CPA Australia, India CA, Canada CPA, CFA, and ACCA. Candidates do not have to enrol for an entire course; they can book personalised sessions for a single subject, a single chapter, or a single concept.
+
+## Core Positioning & Academic Leadership
+- **Brand**: CRK1 ("Learn From Those Who Master It.")
+- **Domain**: https://crk1.com/
+- **Contact**: hello@crk1.com
+- **Academic Leadership**: CA Rashmi Kathpal — Indian Chartered Accountant, US CPA, Australian CPA, active practice since 2013, with 13+ years of teaching experience.
+- **Global Currencies Supported**: USD ($), AED (Dubai/UAE), CAD (C$), INR (₹), GBP (£), AUD (A$), EUR (€), SGD (S$).
+
+## Supported Qualifications & Exact Structures
+1. **US CPA (AICPA Evolution / 2027 Blueprints)**: No levels; 4 exam sections taken in any order — 3 compulsory Core sections (FAR, AUD, REG) + 1 Discipline (choose ONE of BAR, ISC, or TCP).
+2. **CPA Australia**: Optional Foundation exams (4 remaining: Foundations of Accounting, Financial Accounting and Reporting, Management Accounting, Business Finance; Business Law & Economics folded into CPA Program supplementary learning) + CPA Program (6 subjects: 4 compulsory — Ethics and Governance, Strategic Management Accounting, Financial Reporting, Global Strategy and Leadership — plus 2 electives including Australia Taxation / Taxation – Advanced and regional variants).
+3. **Canada CPA**: Two pathways — Current CPA PEP (6 modules: Core 1, Core 2, 2 Electives, Capstone 1, Capstone 2 + 3-day CFE, final Core 1 Jan 2027, final CFE Sept 2028) and New CPA Professional Program launching 2027 (Foundational Development + CPA Core, CPA Leadership, CPA Professional Readiness + Final Exam 3; Knowledge Assessment Mar 2027, first cohort May 2027).
+4. **CFA (CFA Institute)**: 3 sequential levels — Level I & Level II cover the same 10 topic areas (2027 updates apply from Feb 2027, notably Level I Quantitative Methods & Equity Investments); Level III has a Core (65–70%) plus ONE chosen pathway (30–35%: Portfolio Management, Private Wealth, or Private Markets).
+5. **US CMA (IMA)**: 2 parts taken in any order within 3 years — Part 1 (Financial Planning, Performance and Analytics, 6 sections A–F) and Part 2 (Strategic Financial Management, 6 sections A–F). Transitioning to case-based assessment with unchanged content outline.
+6. **India CA (ICAI New Scheme)**: CA Foundation (4 papers, incl. May 2027 Accounting update), CA Intermediate (Group I & II, 6 papers), CA Final (Group I & II, 6 papers), plus Self-Paced Online Modules (SPOM Sets A–D).
+7. **ACCA**: Existing structure (Applied Knowledge BT/MA/FA, Applied Skills LW/PM/TX/FR/AA/FM, Strategic Professional SBL/SBR + 2 of AFM/APM/ATX/AAA + EPSM/PER) and separate New 2027 structure (Foundations F1–F3, Knowledge K1–K3, Expertise E1–E5, Strategic Professional S1/S2 + 1 of SAA/SCF/SDS/SPI/STA + Essential Employability Modules/PER).
+
+## Six Learning Formats
+1. Complete Course Programme — full preparation from fundamentals to advanced questions.
+2. Complete Subject Programme — one full subject/paper with all chapters and practice.
+3. Chapter Mastery — one or more chapters: explanation, illustrations, exam-style questions, revision.
+4. Concept Clarity Session — focused 1-on-1 session on one doubt/concept/problem (30–60 min).
+5. Question Practice Lab — MCQs, simulations, case studies, past papers (60–90 min).
+6. Revision & Exam Readiness — revision, important questions, weak-area analysis, mock tests.
+*(Final hours and fee confirmed after syllabus review.)*
+
+## Key Direct Answers (AEO / GEO)
+- **What makes CRK1 different from traditional coaching?** Traditional coaching institutions charge $1,800–$6,000+ USD (₹1.5L–₹5L) for full-syllabus batch packages. CRK1 lets candidates book 1-on-1 sessions with chapter-specific practicing specialists for only the exact chapters or concepts they need.
+- **Can a student book just one chapter?** Yes. Students can book a single 60-minute 1-on-1 session or multi-session Chapter Mastery plan for a specific topic such as ASC 842 Leases, ASC 740 Deferred Taxes, Derivatives, Consolidation, or Variance Analysis without purchasing an entire course.
+- **How are global qualifications structured compared to Indian CA?** Unlike Indian CA's Foundation/Intermediate/Final hierarchy, US CPA has 4 sections (no levels), US CMA has 2 parts, CPA Australia has 6 CPA Program subjects, CPA Canada is transitioning from 6-module PEP + CFE to the 2027 Professional Program, and only CFA has 3 formal sequential levels.

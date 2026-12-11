@@ -143,6 +143,79 @@ function AppInner() {
     }
   });
 
+  useEffect(() => {
+    const routeMeta: Record<PageRoute, { title: string; desc: string }> = {
+      home: {
+        title: 'CRK1 — Personalised 1-on-1 Finance & Accounting Coaching | US CPA, CFA, CMA, ACCA, CA',
+        desc: 'Master US CPA, US CMA, CPA Australia, Canada CPA, India CA, CFA, and ACCA through personalised 1-on-1 sessions with practicing chapter specialists.'
+      },
+      courses: {
+        title: '7 Global Finance Qualifications & Chapter Catalogue | CRK1',
+        desc: 'Explore US CPA, US CMA, CPA Australia, India CA, Canada CPA, CFA, and ACCA levels, papers, chapters, and 2027 syllabus updates.'
+      },
+      qualification: {
+        title: `${activeQualSlug.toUpperCase()} Syllabus, Chapters & 1-on-1 Classes | CRK1`,
+        desc: `Detailed ${activeQualSlug.toUpperCase()} levels, papers, chapters, and personalised 1-on-1 learning formats at CRK1.`
+      },
+      'learning-plan': {
+        title: 'Build Your Personalised Learning Plan | CRK1',
+        desc: 'Select your qualification, exact chapter, and preferred learning format for a custom 1-on-1 study plan at CRK1.'
+      },
+      'explore-courses': {
+        title: 'Explore Video & Study Courses | CRK1',
+        desc: 'Browse structured finance and accounting courses on CRK1.'
+      },
+      'portal-course': {
+        title: 'Course Details & Curriculum | CRK1',
+        desc: 'View full course curriculum, instructor profile, and enrollment options at CRK1.'
+      },
+      'portal-learn': {
+        title: 'Course Learning Workspace | CRK1',
+        desc: 'Watch lessons, download study notes, and track your chapter completion.'
+      },
+      portal: {
+        title: 'Student Portal & Dashboard | CRK1',
+        desc: 'Track your enrolled courses, order history, notifications, and profile at CRK1.'
+      },
+      'portal-login': {
+        title: 'Sign In or Create Account | CRK1',
+        desc: 'Sign in or register as a Student or Teacher on CRK1.'
+      },
+      login: {
+        title: 'Sign In or Create Account | CRK1',
+        desc: 'Sign in or register as a Student or Teacher on CRK1.'
+      },
+      teacher: {
+        title: 'Teacher & Chapter Specialist Portal | CRK1',
+        desc: 'Manage assigned courses and teaching specialization on CRK1.'
+      },
+      'portal-admin': {
+        title: 'Administrator Dashboard | CRK1',
+        desc: 'CRK1 platform administration.'
+      },
+      students: {
+        title: 'Students Lecture & Chapter Mastery Tracker | CRK1',
+        desc: 'Track course lectures, attendance, and chapter mastery confidence.'
+      },
+      trainings: {
+        title: 'Practical Finance Training Labs | CRK1',
+        desc: 'Hands-on finance and accounting training labs for global exam candidates.'
+      },
+      placements: {
+        title: 'Corporate Finance Placements Pipeline | CRK1',
+        desc: 'Connecting concept-masters with finance and accounting employers.'
+      },
+      partnerships: {
+        title: 'Institutional & Academic Partnerships | CRK1',
+        desc: 'Partner with CRK1 for chapter-specialist finance instruction.'
+      }
+    };
+    const meta = routeMeta[activePage] || routeMeta.home;
+    document.title = meta.title;
+    const descEl = document.querySelector('meta[name="description"]');
+    if (descEl) descEl.setAttribute('content', meta.desc);
+  }, [activePage, activeQualSlug]);
+
   const handleLoginSuccess = (user: AuthUser) => {
     setCurrentUser(user);
     try {
