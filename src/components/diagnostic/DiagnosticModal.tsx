@@ -45,6 +45,9 @@ export const DiagnosticModal: React.FC<DiagnosticModalProps> = ({
   const [preferredStyle, setPreferredStyle] = useState<LearningStyleId>('real-world');
   const [preferredTiming, setPreferredTiming] = useState<string>('Weekday Evenings (6 PM – 9 PM IST)');
   const [result, setResult] = useState<DiagnosticResult | null>(savedResult);
+  const [showIndianCaComparison, setShowIndianCaComparison] = useState<boolean>(false);
+
+  const selectedCertMeta = CERTIFICATIONS.find((c) => c.id === selectedCert) || CERTIFICATIONS[0];
 
   useEffect(() => {
     const dialog = dialogRef.current;
@@ -190,29 +193,91 @@ export const DiagnosticModal: React.FC<DiagnosticModalProps> = ({
                   Which qualification are you currently preparing for?
                 </h3>
                 <p className="text-xs text-slate-muted mt-1">
-                  We match syllabus frameworks based on current examination specifications.
+                  None of these global qualifications uses Indian CA&apos;s &ldquo;Foundation / Inter / Final&rdquo; structure—only CFA has three formal levels. Select one to inspect its exact structure.
                 </p>
               </div>
 
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
                 {CERTIFICATIONS.map((cert) => (
                   <button
                     key={cert.id}
                     type="button"
                     onClick={() => handleCertSelect(cert.id)}
-                    className={`p-4 rounded-xl border text-left transition-all ${
+                    className={`p-3.5 rounded-xl border text-left transition-all ${
                       selectedCert === cert.id
                         ? 'border-midnight bg-champagne-light/30 shadow-subtle'
                         : 'border-divider bg-white hover:border-slate-300'
                     }`}
                   >
                     <div className="flex items-center justify-between">
-                      <span className="font-bold text-sm text-midnight">{cert.id}</span>
-                      <Award className="w-4 h-4 text-champagne-dark" />
+                      <span className="font-bold text-sm text-midnight">{cert.name}</span>
+                      <Award className="w-4 h-4 text-champagne-dark shrink-0" />
                     </div>
-                    <p className="text-[11px] text-slate-muted mt-1">{cert.name}</p>
+                    <p className="text-[11px] font-medium text-champagne-dark mt-1">{cert.structureSummary}</p>
                   </button>
                 ))}
+              </div>
+
+              {/* Detailed Qualification Breakdown */}
+              <div className="p-4 rounded-xl bg-alabaster border border-divider space-y-3">
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <div>
+                    <span className="text-[10px] font-bold uppercase tracking-wider text-champagne-dark">
+                      Course Structure &amp; Subjects
+                    </span>
+                    <h4 className="text-sm font-bold text-midnight">{selectedCertMeta.name}</h4>
+                  </div>
+                  <button
+                    type="button"
+                    onClick={() => setShowIndianCaComparison((v) => !v)}
+                    className="text-[11px] font-semibold text-midnight underline decoration-champagne hover:text-champagne-dark"
+                  >
+                    {showIndianCaComparison ? 'Hide Indian CA Comparison' : 'Compare vs Indian CA'}
+                  </button>
+                </div>
+
+                <p className="text-xs text-slate leading-relaxed">{selectedCertMeta.description}</p>
+
+                <div className="space-y-2.5">
+                  {selectedCertMeta.groups.map((grp) => (
+                    <div key={grp.title} className="bg-white rounded-lg p-3 border border-divider">
+                      <div className="text-[11px] font-bold text-midnight mb-1">{grp.title}</div>
+                      <ul className="list-disc pl-4 space-y-0.5 text-[11px] text-slate">
+                        {grp.items.map((item) => (
+                          <li key={item}>{item}</li>
+                        ))}
+                      </ul>
+                    </div>
+                  ))}
+                </div>
+
+                <div className="text-[11px] text-slate-muted bg-white/80 rounded-lg p-2.5 border border-divider">
+                  <strong className="text-midnight">Note:</strong> {selectedCertMeta.importantNote}
+                </div>
+
+                {showIndianCaComparison && (
+                  <div className="bg-white rounded-lg p-3 border border-divider overflow-x-auto">
+                    <div className="text-[11px] font-bold text-midnight mb-2">
+                      Quick Comparison to Indian CA (Foundation / Inter / Final)
+                    </div>
+                    <table className="w-full text-left text-[11px] border-collapse">
+                      <thead>
+                        <tr className="border-b border-divider text-slate-muted">
+                          <th className="py-1 pr-3">Qualification</th>
+                          <th className="py-1">Structure</th>
+                        </tr>
+                      </thead>
+                      <tbody className="divide-y divide-divider/60 text-slate">
+                        {CERTIFICATIONS.map((c) => (
+                          <tr key={c.id}>
+                            <td className="py-1.5 pr-3 font-semibold text-midnight whitespace-nowrap">{c.name}</td>
+                            <td className="py-1.5">{c.structureSummary}</td>
+                          </tr>
+                        ))}
+                      </tbody>
+                    </table>
+                  </div>
+                )}
               </div>
             </div>
           )}
