@@ -212,7 +212,7 @@ export const Navbar: React.FC<NavbarProps> = ({
             title="Open Student Dashboard"
           >
             <Calendar className="w-3.5 h-3.5 text-champagne" />
-            <span className="whitespace-nowrap">My Bookings</span>
+            <span className="hidden 2xl:inline whitespace-nowrap">My Bookings</span>
             {bookingCount > 0 && (
               <span className="w-4 h-4 rounded-full bg-midnight text-white text-[10px] font-bold flex items-center justify-center">
                 {bookingCount}
