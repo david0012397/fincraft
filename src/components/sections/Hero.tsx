@@ -11,6 +11,7 @@ import {
   Layers,
   BookOpen
 } from 'lucide-react';
+import { useCurrency } from '../../contexts/CurrencyContext';
 
 interface HeroProps {
   onFindExpert: () => void;
@@ -27,6 +28,7 @@ export const Hero: React.FC<HeroProps> = ({
 }) => {
   const [selectedSlotIndex, setSelectedSlotIndex] = useState(1);
   const [activeTab, setActiveTab] = useState<'preview' | 'breakthrough'>('preview');
+  const { formatFromInr, formatHeroAnchor } = useCurrency();
 
   return (
     <section className="relative pt-8 pb-16 md:pt-14 md:pb-24 overflow-hidden border-b border-divider/60">
@@ -53,7 +55,7 @@ export const Hero: React.FC<HeroProps> = ({
 
             {/* Editorial Main Headline */}
             <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-midnight leading-[1.12] mb-6">
-              Don't Pay ₹5 Lakh for One Teacher to Teach{' '}
+              Don't Pay {formatHeroAnchor()} for One Teacher to Teach{' '}
               <span className="font-serif italic font-normal text-midnight underline decoration-champagne decoration-2 underline-offset-8">
                 Every Chapter.
               </span>
@@ -244,7 +246,7 @@ export const Hero: React.FC<HeroProps> = ({
                           Session Fee
                         </div>
                         <div className="text-lg font-bold text-midnight">
-                          ₹1,499{' '}
+                          {formatFromInr(1499)}{' '}
                           <span className="text-xs font-normal text-slate-muted">/ 60-min 1-on-1</span>
                         </div>
                       </div>

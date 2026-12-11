@@ -19,6 +19,7 @@ import {
 import confetti from 'canvas-confetti';
 import { Specialist, LearningStyleId, Booking } from '../../types';
 import { LEARNING_STYLES } from '../../data/learningStyles';
+import { useCurrency } from '../../contexts/CurrencyContext';
 
 interface BookingDrawerProps {
   specialist: Specialist | null;
@@ -41,6 +42,7 @@ export const BookingDrawer: React.FC<BookingDrawerProps> = ({
   const [selectedTimeSlot, setSelectedTimeSlot] = useState<string>('');
   const [studentNote, setStudentNote] = useState<string>('');
   const [confirmedBooking, setConfirmedBooking] = useState<Booking | null>(null);
+  const { formatFromInr } = useCurrency();
 
   // Initialize slots when specialist is loaded
   useEffect(() => {
@@ -330,7 +332,7 @@ export const BookingDrawer: React.FC<BookingDrawerProps> = ({
                   </div>
                   <div className="text-right">
                     <div className="text-slate-muted">Duration & Rate</div>
-                    <div className="font-bold text-midnight">60 min &bull; ₹{specialist.feePerSession}</div>
+                    <div className="font-bold text-midnight">60 min &bull; {formatFromInr(specialist.feePerSession)}</div>
                   </div>
                 </div>
 
@@ -462,7 +464,7 @@ export const BookingDrawer: React.FC<BookingDrawerProps> = ({
                   <div className="flex justify-between pt-1 text-sm">
                     <span className="text-slate font-semibold">Total Session Investment:</span>
                     <strong className="text-midnight text-base font-bold">
-                      ₹{specialist.feePerSession.toLocaleString('en-IN')}
+                      {formatFromInr(specialist.feePerSession)}
                     </strong>
                   </div>
                 </div>

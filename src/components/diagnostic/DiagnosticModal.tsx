@@ -18,6 +18,7 @@ import { CertificationId, DiagnosticResult, LearningStyleId, Specialist } from '
 import { CERTIFICATIONS, CHAPTERS_DATA } from '../../data/certifications';
 import { LEARNING_STYLES } from '../../data/learningStyles';
 import { SPECIALISTS_DATA } from '../../data/specialists';
+import { useCurrency } from '../../contexts/CurrencyContext';
 
 interface DiagnosticModalProps {
   isOpen: boolean;
@@ -35,6 +36,7 @@ export const DiagnosticModal: React.FC<DiagnosticModalProps> = ({
   onSaveResult
 }) => {
   const dialogRef = useRef<HTMLDialogElement>(null);
+  const { formatFromInr } = useCurrency();
 
   const [step, setStep] = useState<number>(1);
   const [selectedCert, setSelectedCert] = useState<CertificationId>('US CPA');
@@ -422,7 +424,7 @@ export const DiagnosticModal: React.FC<DiagnosticModalProps> = ({
                     </div>
 
                     <div className="text-right shrink-0">
-                      <div className="text-xs font-bold text-midnight">₹{matchingSpecialist.feePerSession}</div>
+                      <div className="text-xs font-bold text-midnight">{formatFromInr(matchingSpecialist.feePerSession)}</div>
                       <div className="text-[10px] text-slate-muted">60-min session</div>
                     </div>
                   </div>

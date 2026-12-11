@@ -29,6 +29,7 @@ import {
 } from '../../types';
 import { SPECIALISTS_DATA } from '../../data/specialists';
 import { CERTIFICATIONS } from '../../data/certifications';
+import { useCurrency } from '../../contexts/CurrencyContext';
 
 interface StudentsPageProps {
   courses: StudentCourseRecord[];
@@ -71,6 +72,7 @@ export const StudentsPage: React.FC<StudentsPageProps> = ({
   onNavigateTrainings
 }) => {
   const [activeTab, setActiveTab] = useState<StudentTab>('lectures');
+  const { formatFromInr } = useCurrency();
   const [selectedCourseId, setSelectedCourseId] = useState<string>('all');
   const [attendanceFilter, setAttendanceFilter] = useState<'all' | LectureAttendanceStatus>('all');
   const [alignmentFilter, setAlignmentFilter] = useState<'all' | LectureAlignmentStatus>('all');
@@ -977,7 +979,7 @@ export const StudentsPage: React.FC<StudentsPageProps> = ({
                           <div className="sm:text-right">
                             <div className="font-bold text-midnight">{booking.date}</div>
                             <div className="text-slate-muted">{booking.timeSlot}</div>
-                            <div className="font-semibold text-emerald-800">₹{booking.feeAmount}</div>
+                            <div className="font-semibold text-emerald-800">{formatFromInr(booking.feeAmount)}</div>
                           </div>
                         </div>
 
@@ -1040,7 +1042,7 @@ export const StudentsPage: React.FC<StudentsPageProps> = ({
                               {s.signatureChapter}
                             </div>
                             <div className="text-[10px] font-semibold text-emerald-700">
-                              ₹{s.feePerSession} / session
+                              {formatFromInr(s.feePerSession)} / session
                             </div>
                           </div>
                         </div>

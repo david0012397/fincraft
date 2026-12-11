@@ -12,6 +12,7 @@ import {
   CheckCircle2
 } from 'lucide-react';
 import { Specialist } from '../../types';
+import { useCurrency } from '../../contexts/CurrencyContext';
 
 interface SpecialistCardProps {
   specialist: Specialist;
@@ -28,6 +29,7 @@ export const SpecialistCard: React.FC<SpecialistCardProps> = ({
   onBook,
   onViewDetails
 }) => {
+  const { formatFromInr } = useCurrency();
   return (
     <div className="bg-white rounded-2xl border border-divider hover:border-champagne-border/80 transition-all duration-200 hover:shadow-floating flex flex-col justify-between p-6 group relative">
       
@@ -133,7 +135,7 @@ export const SpecialistCard: React.FC<SpecialistCardProps> = ({
           <div className="text-right">
             <div className="text-xs text-slate-muted font-normal">Per Session</div>
             <div className="text-base font-bold text-midnight">
-              ₹{specialist.feePerSession.toLocaleString('en-IN')}
+              {formatFromInr(specialist.feePerSession)}
             </div>
           </div>
         </div>

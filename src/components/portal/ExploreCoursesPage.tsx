@@ -1,6 +1,7 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import { ArrowRight, BookOpen, Clock, Search, Sparkles } from 'lucide-react';
 import { usePortalAuth } from '../../contexts/PortalAuthContext';
+import { useCurrency } from '../../contexts/CurrencyContext';
 import {
   fetchPublishedCourses,
   fetchStudentEnrollments
@@ -19,6 +20,7 @@ export const ExploreCoursesPage: React.FC<ExploreCoursesPageProps> = ({
   onBuyNow
 }) => {
   const { firebaseUser, isConfigured } = usePortalAuth();
+  const { formatCoursePrice } = useCurrency();
   const [courses, setCourses] = useState<PortalCourse[]>([]);
   const [enrollments, setEnrollments] = useState<EnrollmentRecord[]>([]);
   const [loading, setLoading] = useState(true);
@@ -228,15 +230,15 @@ export const ExploreCoursesPage: React.FC<ExploreCoursesPageProps> = ({
                       {hasDiscount ? (
                         <div className="flex items-baseline gap-1.5">
                           <span className="text-base font-bold text-midnight">
-                            {course.currency} {course.discountPrice?.toLocaleString()}
+                            {formatCoursePrice(course.discountPrice || 0, course.currency)}
                           </span>
                           <span className="text-xs text-slate-muted line-through">
-                            {course.price.toLocaleString()}
+                            {formatCoursePrice(course.price, course.currency)}
                           </span>
                         </div>
                       ) : (
                         <span className="text-base font-bold text-midnight">
-                          {course.currency} {course.price.toLocaleString()}
+                          {formatCoursePrice(course.price, course.currency)}
                         </span>
                       )}
                     </div>

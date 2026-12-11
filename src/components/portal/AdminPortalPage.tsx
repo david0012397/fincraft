@@ -6,6 +6,7 @@ import {
   Trash2
 } from 'lucide-react';
 import { usePortalAuth } from '../../contexts/PortalAuthContext';
+import { SUPPORTED_CURRENCIES } from '../../lib/currency';
 import {
   deleteCourseAdmin,
   fetchAllCoursesAdmin,
@@ -52,7 +53,8 @@ export const AdminPortalPage: React.FC<{ onBackToPortal: () => void }> = ({ onBa
   const [newTitle, setNewTitle] = useState('');
   const [newCategory, setNewCategory] = useState('US CPA');
   const [newInstructor, setNewInstructor] = useState('CA Rashmi Kathpal');
-  const [newPrice, setNewPrice] = useState('4999');
+  const [newPrice, setNewPrice] = useState('99');
+  const [newCurrency, setNewCurrency] = useState('USD');
   const [newDuration, setNewDuration] = useState('12 Hours');
   const [newShortDesc, setNewShortDesc] = useState('');
 
@@ -131,7 +133,7 @@ export const AdminPortalPage: React.FC<{ onBackToPortal: () => void }> = ({ onBa
       thumbnail: '',
       instructor: newInstructor.trim(),
       price: Number(newPrice || 0),
-      currency: 'INR',
+      currency: newCurrency,
       category: newCategory,
       duration: newDuration,
       published: true,
@@ -405,7 +407,14 @@ export const AdminPortalPage: React.FC<{ onBackToPortal: () => void }> = ({ onBa
                 <input type="text" required placeholder="Course Title" value={newTitle} onChange={(e) => setNewTitle(e.target.value)} className="px-3 py-2 border border-divider rounded-lg" />
                 <input type="text" placeholder="Category (e.g., US CPA)" value={newCategory} onChange={(e) => setNewCategory(e.target.value)} className="px-3 py-2 border border-divider rounded-lg" />
                 <input type="text" placeholder="Instructor" value={newInstructor} onChange={(e) => setNewInstructor(e.target.value)} className="px-3 py-2 border border-divider rounded-lg" />
-                <input type="number" placeholder="Price (INR)" value={newPrice} onChange={(e) => setNewPrice(e.target.value)} className="px-3 py-2 border border-divider rounded-lg" />
+                <div className="flex gap-2">
+                  <select value={newCurrency} onChange={(e) => setNewCurrency(e.target.value)} className="px-2 py-2 border border-divider rounded-lg bg-white">
+                    {SUPPORTED_CURRENCIES.map((c) => (
+                      <option key={c.code} value={c.code}>{c.code}</option>
+                    ))}
+                  </select>
+                  <input type="number" placeholder="Price" value={newPrice} onChange={(e) => setNewPrice(e.target.value)} className="flex-1 px-3 py-2 border border-divider rounded-lg" />
+                </div>
                 <input type="text" placeholder="Duration (e.g., 12 Hours)" value={newDuration} onChange={(e) => setNewDuration(e.target.value)} className="px-3 py-2 border border-divider rounded-lg" />
                 <input type="text" placeholder="Short Description" value={newShortDesc} onChange={(e) => setNewShortDesc(e.target.value)} className="px-3 py-2 border border-divider rounded-lg" />
               </div>

@@ -21,6 +21,7 @@ import { CourseExplorerSection } from './components/courses/CourseExplorerSectio
 import { QualificationDetailPage } from './components/pages/QualificationDetailPage';
 import { LearningPlanBuilder, LearningPlanPrefill } from './components/courses/LearningPlanBuilder';
 import { PortalAuthProvider, usePortalAuth } from './contexts/PortalAuthContext';
+import { CurrencyProvider } from './contexts/CurrencyContext';
 import { PortalAuthPage } from './components/portal/PortalAuthPage';
 import { ExploreCoursesPage } from './components/portal/ExploreCoursesPage';
 import { PortalCourseDetailPage } from './components/portal/PortalCourseDetailPage';
@@ -94,9 +95,11 @@ function resolveRouteFromHash(): { page: PageRoute; qualSlug?: string; portalCou
 
 export function App() {
   return (
-    <PortalAuthProvider>
-      <AppInner />
-    </PortalAuthProvider>
+    <CurrencyProvider>
+      <PortalAuthProvider>
+        <AppInner />
+      </PortalAuthProvider>
+    </CurrencyProvider>
   );
 }
 

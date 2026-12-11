@@ -1,7 +1,9 @@
 import React from 'react';
 import { XCircle, CheckCircle2, ArrowRight, UserX, UserCheck, ShieldAlert, Zap } from 'lucide-react';
+import { useCurrency } from '../../contexts/CurrencyContext';
 
 export const Comparison: React.FC = () => {
+  const { formatInrRange } = useCurrency();
   return (
     <section id="how-it-works" className="py-20 md:py-28 bg-alabaster border-b border-divider">
       <div className="max-w-container mx-auto px-4 sm:px-6 lg:px-8">
@@ -39,7 +41,7 @@ export const Comparison: React.FC = () => {
                 <div className="text-right">
                   <div className="text-xs text-slate-muted">Cost per batch</div>
                   <div className="text-xl font-bold text-slate line-through decoration-slate-400">
-                    ₹1.5L–₹5L
+                    {formatInrRange(150000, 500000)}
                   </div>
                 </div>
               </div>
@@ -119,7 +121,7 @@ export const Comparison: React.FC = () => {
                 <div className="text-right">
                   <div className="text-xs text-slate-muted">Pay per session</div>
                   <div className="text-xl font-bold text-emerald">
-                    ₹1,299–₹1,999
+                    {formatInrRange(1299, 1999)}
                   </div>
                 </div>
               </div>

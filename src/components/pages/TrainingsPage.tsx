@@ -19,6 +19,7 @@ import {
   READINESS_CHECKLIST_ITEMS
 } from '../../data/programs';
 import { TrainingCategory, TrainingInquiry, TrainingTrack } from '../../types';
+import { useCurrency } from '../../contexts/CurrencyContext';
 
 interface TrainingsPageProps {
   inquiries: TrainingInquiry[];
@@ -42,6 +43,14 @@ export const TrainingsPage: React.FC<TrainingsPageProps> = ({
   onNavigateHomeMarketplace
 }) => {
   const [selectedCategory, setSelectedCategory] = useState<TrainingCategory>('All');
+  const { formatFromInr } = useCurrency();
+
+  const formatFeeEstimate = (estimate: string) => {
+    const match = estimate.match(/₹([\d,]+)(.*)/);
+    if (!match) return estimate;
+    const amt = Number(match[1].replace(/,/g, ''));
+    return `${formatFromInr(amt)}${match[2] || ''}`;
+  };
   const [checkedSkills, setCheckedSkills] = useState<string[]>(['rc-2']);
   const [activeTrack, setActiveTrack] = useState<TrainingTrack | null>(null);
 
@@ -387,7 +396,7 @@ export const TrainingsPage: React.FC<TrainingsPageProps> = ({
                       <Clock className="w-3.5 h-3.5 text-champagne-dark" />
                       <span>{track.duration}</span>
                     </div>
-                    <div className="font-bold text-midnight">{track.feeEstimate}</div>
+                    <div className="font-bold text-midnight">{formatFeeEstimate(track.feeEstimate)}</div>
                   </div>
                   <button
                     type="button"

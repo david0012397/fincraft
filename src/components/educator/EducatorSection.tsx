@@ -11,6 +11,7 @@ import {
   BookOpen,
   DollarSign
 } from 'lucide-react';
+import { useCurrency } from '../../contexts/CurrencyContext';
 
 interface EducatorSectionProps {
   onOpenApplication: () => void;
@@ -19,6 +20,7 @@ interface EducatorSectionProps {
 export const EducatorSection: React.FC<EducatorSectionProps> = ({
   onOpenApplication
 }) => {
+  const { formatInrRange } = useCurrency();
   return (
     <section id="experts" className="py-20 md:py-28 bg-midnight text-white relative overflow-hidden">
       {/* Ambient background glows */}
@@ -65,7 +67,7 @@ export const EducatorSection: React.FC<EducatorSectionProps> = ({
                 <CheckCircle2 className="w-5 h-5 text-champagne shrink-0 mt-0.5" />
                 <div>
                   <h3 className="text-xs font-bold text-white uppercase tracking-wider">Independent Session Pricing</h3>
-                  <p className="text-xs text-slate-400 mt-0.5">Set your own hourly honorarium (typically ₹1,299–₹2,499 per 60-minute session).</p>
+                  <p className="text-xs text-slate-400 mt-0.5">Set your own hourly honorarium (typically {formatInrRange(1299, 2499)} per 60-minute session).</p>
                 </div>
               </div>
 
@@ -130,7 +132,7 @@ export const EducatorSection: React.FC<EducatorSectionProps> = ({
                   Estimated Part-Time Earnings
                 </div>
                 <div className="text-2xl font-bold text-white">
-                  ₹58,000 – ₹95,000{' '}
+                  {formatInrRange(58000, 95000)}{' '}
                   <span className="text-xs font-normal text-slate-400">/ month</span>
                 </div>
                 <div className="text-[11px] text-slate-400 mt-1 flex items-center gap-2">

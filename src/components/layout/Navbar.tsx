@@ -9,6 +9,8 @@ import {
 } from 'lucide-react';
 import { AuthUser, PageRoute } from '../../types';
 import { usePortalAuth } from '../../contexts/PortalAuthContext';
+import { useCurrency } from '../../contexts/CurrencyContext';
+import { SUPPORTED_CURRENCIES, type CurrencyCode } from '../../lib/currency';
 
 interface NavbarProps {
   activePage: PageRoute;
@@ -30,6 +32,7 @@ export const Navbar: React.FC<NavbarProps> = ({
   currentUser
 }) => {
   const { firebaseUser, role } = usePortalAuth();
+  const { currency, setCurrency } = useCurrency();
   const [isScrolled, setIsScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
@@ -190,6 +193,18 @@ export const Navbar: React.FC<NavbarProps> = ({
 
         {/* Right CTA Actions */}
         <div className="hidden md:flex items-center gap-1.5 shrink-0">
+          <select
+            aria-label="Select display currency"
+            value={currency}
+            onChange={(e) => setCurrency(e.target.value as CurrencyCode)}
+            className="px-2 py-1.5 text-[11px] xl:text-xs font-semibold text-midnight bg-white border border-divider rounded-full cursor-pointer focus:outline-none focus:ring-2 focus:ring-midnight"
+          >
+            {SUPPORTED_CURRENCIES.map((c) => (
+              <option key={c.code} value={c.code}>
+                {c.code}
+              </option>
+            ))}
+          </select>
           <button
             type="button"
             onClick={onOpenDashboard}
@@ -381,6 +396,23 @@ export const Navbar: React.FC<NavbarProps> = ({
           </nav>
 
           <div className="pt-4 flex flex-col gap-2.5">
+            <div className="flex items-center justify-between gap-2 pb-1">
+              <label htmlFor="mobile-currency" className="text-xs font-semibold text-slate-muted">
+                Display Currency
+              </label>
+              <select
+                id="mobile-currency"
+                value={currency}
+                onChange={(e) => setCurrency(e.target.value as CurrencyCode)}
+                className="px-3 py-1.5 text-xs font-semibold text-midnight bg-alabaster border border-divider rounded-lg"
+              >
+                {SUPPORTED_CURRENCIES.map((c) => (
+                  <option key={c.code} value={c.code}>
+                    {c.label}
+                  </option>
+                ))}
+              </select>
+            </div>
             <button
               type="button"
               onClick={() => {

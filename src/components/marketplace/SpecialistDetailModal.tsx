@@ -14,6 +14,7 @@ import {
   Sparkles
 } from 'lucide-react';
 import { Specialist } from '../../types';
+import { useCurrency } from '../../contexts/CurrencyContext';
 
 interface SpecialistDetailModalProps {
   specialist: Specialist | null;
@@ -28,6 +29,7 @@ export const SpecialistDetailModal: React.FC<SpecialistDetailModalProps> = ({
   onClose,
   onBook
 }) => {
+  const { formatFromInr } = useCurrency();
   const dialogRef = useRef<HTMLDialogElement>(null);
 
   useEffect(() => {
@@ -214,7 +216,7 @@ export const SpecialistDetailModal: React.FC<SpecialistDetailModalProps> = ({
               1-on-1 Session Investment
             </div>
             <div className="text-lg font-bold text-midnight">
-              ₹{specialist.feePerSession.toLocaleString('en-IN')}{' '}
+              {formatFromInr(specialist.feePerSession)}{' '}
               <span className="text-xs font-normal text-slate-muted">/ 60 minutes</span>
             </div>
           </div>

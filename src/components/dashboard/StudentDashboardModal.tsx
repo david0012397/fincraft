@@ -16,6 +16,7 @@ import {
 } from 'lucide-react';
 import { Booking, ChapterMasteryRecord, Specialist, MasteryStatus } from '../../types';
 import { SPECIALISTS_DATA } from '../../data/specialists';
+import { useCurrency } from '../../contexts/CurrencyContext';
 
 interface StudentDashboardModalProps {
   isOpen: boolean;
@@ -40,6 +41,7 @@ export const StudentDashboardModal: React.FC<StudentDashboardModalProps> = ({
   onBookSpecialist,
   onOpenFullStudentsPortal
 }) => {
+  const { formatFromInr } = useCurrency();
   const dialogRef = useRef<HTMLDialogElement>(null);
   const [activeTab, setActiveTab] = useState<'overview' | 'bookings' | 'mastery'>('overview');
 
@@ -227,7 +229,7 @@ export const StudentDashboardModal: React.FC<StudentDashboardModalProps> = ({
                           <div>
                             <div className="font-bold text-midnight">{s.name}</div>
                             <div className="text-[11px] text-slate-muted">{s.signatureChapter}</div>
-                            <div className="text-[10px] text-emerald-700 font-semibold">₹{s.feePerSession} / session</div>
+                            <div className="text-[10px] text-emerald-700 font-semibold">{formatFromInr(s.feePerSession)} / session</div>
                           </div>
                         </div>
 
@@ -298,7 +300,7 @@ export const StudentDashboardModal: React.FC<StudentDashboardModalProps> = ({
                         <div className="text-left sm:text-right">
                           <div className="text-xs font-bold text-midnight">{booking.date}</div>
                           <div className="text-[11px] text-slate-muted">{booking.timeSlot} (IST)</div>
-                          <div className="text-xs font-semibold text-emerald-800 mt-0.5">₹{booking.feeAmount}</div>
+                          <div className="text-xs font-semibold text-emerald-800 mt-0.5">{formatFromInr(booking.feeAmount)}</div>
                         </div>
                       </div>
 
