@@ -153,7 +153,11 @@ export const CourseExplorerSection: React.FC<CourseExplorerSectionProps> = ({
             {qualifications.map((qual) => (
               <div
                 key={qual.id}
-                className="group bg-alabaster/70 hover:bg-white border border-divider hover:border-champagne rounded-2xl p-6 flex flex-col justify-between transition-all duration-200 hover:-translate-y-0.5 hover:shadow-elevated"
+                className={`group border rounded-2xl p-6 flex flex-col justify-between transition-all duration-200 ${
+                  qual.comingSoon
+                    ? 'bg-alabaster/40 border-divider opacity-90'
+                    : 'bg-white border-champagne shadow-subtle hover:-translate-y-0.5 hover:shadow-elevated'
+                }`}
               >
                 <div>
                   <div className="flex items-center justify-between gap-2 mb-4">
@@ -163,9 +167,13 @@ export const CourseExplorerSection: React.FC<CourseExplorerSectionProps> = ({
                     >
                       {qual.monogram}
                     </span>
-                    {qual.has2027Update && (
-                      <span className="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-champagne-light text-midnight border border-champagne-border">
-                        2027 update
+                    {qual.comingSoon ? (
+                      <span className="text-[10px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-slate-200 text-slate-700 border border-slate-300">
+                        Coming Soon
+                      </span>
+                    ) : (
+                      <span className="text-[10px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-emerald-50 text-emerald-800 border border-emerald-200">
+                        Available Now
                       </span>
                     )}
                   </div>
@@ -186,10 +194,18 @@ export const CourseExplorerSection: React.FC<CourseExplorerSectionProps> = ({
                   <button
                     type="button"
                     onClick={() => onSelectQualification(qual.slug)}
-                    className="w-full py-2.5 px-4 rounded-xl bg-midnight hover:bg-midnight-soft text-white text-xs font-semibold flex items-center justify-center gap-2 transition-colors"
+                    className={`w-full py-2.5 px-4 rounded-xl text-xs font-semibold flex items-center justify-center gap-2 transition-colors ${
+                      qual.comingSoon
+                        ? 'bg-white text-slate border border-divider hover:border-midnight hover:text-midnight'
+                        : 'bg-midnight hover:bg-midnight-soft text-white'
+                    }`}
                   >
-                    <span>Explore classes</span>
-                    <ArrowRight className="w-3.5 h-3.5 text-champagne transition-transform group-hover:translate-x-0.5" />
+                    <span>{qual.comingSoon ? 'Coming Soon • Preview' : 'Explore classes'}</span>
+                    <ArrowRight
+                      className={`w-3.5 h-3.5 transition-transform group-hover:translate-x-0.5 ${
+                        qual.comingSoon ? 'text-slate-muted' : 'text-champagne'
+                      }`}
+                    />
                   </button>
                 </div>
               </div>

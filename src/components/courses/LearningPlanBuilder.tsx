@@ -65,7 +65,7 @@ export const LearningPlanBuilder: React.FC<LearningPlanBuilderProps> = ({
   const [guidanceMode, setGuidanceMode] = useState<boolean>(!!prefill?.guidanceMode);
   const [step, setStep] = useState<number>(1);
 
-  const [qualSlug, setQualSlug] = useState<string>(prefill?.qualificationSlug || qualifications[0]?.slug || '');
+  const [qualSlug, setQualSlug] = useState<string>(prefill?.qualificationSlug || 'india-ca');
   const [versionId, setVersionId] = useState<string>(prefill?.versionId || '');
   const [levelId, setLevelId] = useState<string>(prefill?.levelId || '');
   const [selectedSubjectIds, setSelectedSubjectIds] = useState<string[]>(
@@ -545,24 +545,34 @@ export const LearningPlanBuilder: React.FC<LearningPlanBuilderProps> = ({
               {/* STEP 1: Qualification */}
               {step === 1 && (
                 <div>
-                  <h2 className="text-lg font-bold text-midnight mb-4">1. Choose Qualification</h2>
+                  <h2 className="text-lg font-bold text-midnight mb-1">1. Choose Qualification</h2>
+                  <p className="text-xs text-slate-muted mb-4">
+                    Currently enrolling: CA Foundation &amp; CA Intermediate. All other global qualifications are Coming Soon.
+                  </p>
                   <div className="grid sm:grid-cols-2 gap-3">
                     {qualifications.map((q) => (
                       <button
                         key={q.id}
                         type="button"
+                        disabled={!!q.comingSoon}
                         onClick={() => handleQualChange(q.slug)}
                         className={`p-4 text-left rounded-xl border transition-all ${
-                          activeQual?.slug === q.slug
-                            ? 'border-2 border-midnight bg-alabaster'
-                            : 'border-divider hover:border-champagne'
+                          q.comingSoon
+                            ? 'border-divider bg-alabaster/40 opacity-60 cursor-not-allowed'
+                            : activeQual?.slug === q.slug
+                              ? 'border-2 border-midnight bg-alabaster'
+                              : 'border-divider hover:border-champagne'
                         }`}
                       >
                         <div className="flex items-center justify-between gap-2 mb-1">
                           <span className="text-xs font-bold text-midnight">{q.code}</span>
-                          {q.has2027Update && (
-                            <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-champagne-light text-midnight">
-                              2027 update
+                          {q.comingSoon ? (
+                            <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-slate-200 text-slate-700">
+                              Coming Soon
+                            </span>
+                          ) : (
+                            <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-800 border border-emerald-200">
+                              Available Now
                             </span>
                           )}
                         </div>
@@ -609,14 +619,28 @@ export const LearningPlanBuilder: React.FC<LearningPlanBuilderProps> = ({
                         <button
                           key={lvl.id}
                           type="button"
+                          disabled={!!lvl.comingSoon}
                           onClick={() => handleLevelChange(lvl.id)}
                           className={`p-4 text-left rounded-xl border ${
-                            activeLevel?.id === lvl.id
-                              ? 'border-2 border-midnight bg-alabaster'
-                              : 'border-divider hover:border-champagne'
+                            lvl.comingSoon
+                              ? 'border-divider bg-alabaster/40 opacity-60 cursor-not-allowed'
+                              : activeLevel?.id === lvl.id
+                                ? 'border-2 border-midnight bg-alabaster'
+                                : 'border-divider hover:border-champagne'
                           }`}
                         >
-                          <div className="text-xs sm:text-sm font-bold text-midnight">{lvl.name}</div>
+                          <div className="flex items-center justify-between gap-2">
+                            <div className="text-xs sm:text-sm font-bold text-midnight">{lvl.name}</div>
+                            {lvl.comingSoon ? (
+                              <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-slate-200 text-slate-700 shrink-0">
+                                Coming Soon
+                              </span>
+                            ) : (
+                              <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-800 border border-emerald-200 shrink-0">
+                                Available Now
+                              </span>
+                            )}
+                          </div>
                           <p className="text-xs text-slate-muted mt-1">{lvl.description}</p>
                         </button>
                       ))}

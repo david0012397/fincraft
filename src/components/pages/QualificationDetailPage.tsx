@@ -135,6 +135,15 @@ export const QualificationDetailPage: React.FC<QualificationDetailPageProps> = (
             >
               {qual.monogram}
             </span>
+            {qual.comingSoon ? (
+              <span className="text-[11px] font-bold uppercase tracking-wider px-3 py-1 rounded-full bg-slate-200 text-slate-800">
+                Coming Soon
+              </span>
+            ) : (
+              <span className="text-[11px] font-bold uppercase tracking-wider px-3 py-1 rounded-full bg-emerald-500/20 text-emerald-200 border border-emerald-400/40">
+                CA Foundation &amp; Intermediate Live
+              </span>
+            )}
             {qual.has2027Update && (
               <span className="text-[11px] font-bold uppercase tracking-wider px-3 py-1 rounded-full bg-champagne text-midnight">
                 2027 update
@@ -151,20 +160,31 @@ export const QualificationDetailPage: React.FC<QualificationDetailPageProps> = (
           </p>
 
           <div className="mt-7 flex flex-wrap gap-3">
-            <button
-              type="button"
-              onClick={() =>
-                onBookClass({
-                  qualificationSlug: qual.slug,
-                  versionId: activeVersion?.id,
-                  levelId: activeLevel?.id
-                })
-              }
-              className="px-5 py-3 rounded-xl bg-champagne hover:bg-champagne-dark text-midnight text-xs sm:text-sm font-bold inline-flex items-center gap-2 transition-colors"
-            >
-              <Calendar className="w-4 h-4" />
-              Book a class for {qual.code}
-            </button>
+            {qual.comingSoon || activeLevel?.comingSoon ? (
+              <a
+                href={`https://wa.me/919811400000?text=${encodeURIComponent(`Hello CRK1, please notify me when ${qual.code} (${activeLevel?.name || ''}) opens for enrollment.`)}`}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="px-5 py-3 rounded-xl bg-white/10 hover:bg-white/20 text-white border border-white/20 text-xs sm:text-sm font-bold inline-flex items-center gap-2 transition-colors"
+              >
+                Coming Soon — Notify Me on WhatsApp
+              </a>
+            ) : (
+              <button
+                type="button"
+                onClick={() =>
+                  onBookClass({
+                    qualificationSlug: qual.slug,
+                    versionId: activeVersion?.id,
+                    levelId: activeLevel?.id
+                  })
+                }
+                className="px-5 py-3 rounded-xl bg-champagne hover:bg-champagne-dark text-midnight text-xs sm:text-sm font-bold inline-flex items-center gap-2 transition-colors"
+              >
+                <Calendar className="w-4 h-4" />
+                Book a class for {activeLevel?.name || qual.code}
+              </button>
+            )}
           </div>
         </div>
       </section>
@@ -237,8 +257,17 @@ export const QualificationDetailPage: React.FC<QualificationDetailPageProps> = (
                   }`}
                 >
                   {lvl.name}
+                  {lvl.comingSoon ? (
+                    <span className="ml-2 text-[10px] px-1.5 py-0.5 rounded bg-slate-200 text-slate-700 font-bold">
+                      Coming Soon
+                    </span>
+                  ) : (
+                    <span className="ml-2 text-[10px] px-1.5 py-0.5 rounded bg-emerald-100 text-emerald-800 font-bold">
+                      Live
+                    </span>
+                  )}
                   {lvl.isExpandableSubcategory && (
-                    <span className="ml-2 text-[10px] px-1.5 py-0.5 rounded bg-champagne text-midnight font-bold">
+                    <span className="ml-1.5 text-[10px] px-1.5 py-0.5 rounded bg-champagne text-midnight font-bold">
                       SPOM
                     </span>
                   )}
@@ -307,20 +336,26 @@ export const QualificationDetailPage: React.FC<QualificationDetailPageProps> = (
                                     {subj.name}
                                   </h4>
                                 </div>
-                                <button
-                                  type="button"
-                                  onClick={() =>
-                                    onBookClass({
-                                      qualificationSlug: qual.slug,
-                                      versionId: activeVersion?.id,
-                                      levelId: activeLevel.id,
-                                      subjectId: subj.id
-                                    })
-                                  }
-                                  className="shrink-0 px-3 py-1.5 rounded-lg bg-alabaster hover:bg-midnight hover:text-white border border-divider text-[11px] font-semibold text-midnight transition-colors"
-                                >
-                                  Book subject &rarr;
-                                </button>
+                                {qual.comingSoon || activeLevel.comingSoon ? (
+                                  <span className="shrink-0 px-3 py-1.5 rounded-lg bg-slate-100 border border-divider text-[11px] font-semibold text-slate-muted">
+                                    Coming Soon
+                                  </span>
+                                ) : (
+                                  <button
+                                    type="button"
+                                    onClick={() =>
+                                      onBookClass({
+                                        qualificationSlug: qual.slug,
+                                        versionId: activeVersion?.id,
+                                        levelId: activeLevel.id,
+                                        subjectId: subj.id
+                                      })
+                                    }
+                                    className="shrink-0 px-3 py-1.5 rounded-lg bg-alabaster hover:bg-midnight hover:text-white border border-divider text-[11px] font-semibold text-midnight transition-colors"
+                                  >
+                                    Book subject &rarr;
+                                  </button>
+                                )}
                               </div>
 
                               <p className="text-xs text-slate-muted leading-relaxed mb-4">
@@ -364,22 +399,28 @@ export const QualificationDetailPage: React.FC<QualificationDetailPageProps> = (
                                                 <li key={`${ch.id}-sub-${i}`}>{sub}</li>
                                               ))}
                                             </ul>
-                                            <button
-                                              type="button"
-                                              onClick={() =>
-                                                onBookClass({
-                                                  qualificationSlug: qual.slug,
-                                                  versionId: activeVersion?.id,
-                                                  levelId: activeLevel.id,
-                                                  subjectId: subj.id,
-                                                  chapterId: ch.id
-                                                })
-                                              }
-                                              className="inline-flex items-center gap-1 text-[11px] font-bold text-champagne-dark hover:text-midnight"
-                                            >
-                                              <BookOpen className="w-3 h-3" />
-                                              Plan 1-on-1 for this chapter &rarr;
-                                            </button>
+                                            {qual.comingSoon || activeLevel.comingSoon ? (
+                                              <span className="inline-flex items-center gap-1 text-[11px] font-semibold text-slate-muted">
+                                                Coming Soon
+                                              </span>
+                                            ) : (
+                                              <button
+                                                type="button"
+                                                onClick={() =>
+                                                  onBookClass({
+                                                    qualificationSlug: qual.slug,
+                                                    versionId: activeVersion?.id,
+                                                    levelId: activeLevel.id,
+                                                    subjectId: subj.id,
+                                                    chapterId: ch.id
+                                                  })
+                                                }
+                                                className="inline-flex items-center gap-1 text-[11px] font-bold text-champagne-dark hover:text-midnight"
+                                              >
+                                                <BookOpen className="w-3 h-3" />
+                                                Plan 1-on-1 for this chapter &rarr;
+                                              </button>
+                                            )}
                                           </div>
                                         )}
                                       </div>
@@ -411,23 +452,25 @@ export const QualificationDetailPage: React.FC<QualificationDetailPageProps> = (
       </div>
 
       {/* Sticky "Book a class" Bar */}
-      <div className="fixed bottom-4 right-4 left-4 sm:left-auto z-30">
-        <button
-          type="button"
-          onClick={() =>
-            onBookClass({
-              qualificationSlug: qual.slug,
-              versionId: activeVersion?.id,
-              levelId: activeLevel?.id
-            })
-          }
-          className="w-full sm:w-auto px-5 py-3.5 rounded-full bg-midnight hover:bg-midnight-soft text-white text-xs sm:text-sm font-bold shadow-floating border border-champagne/40 flex items-center justify-center gap-2.5 transition-transform hover:scale-[1.02]"
-        >
-          <Calendar className="w-4 h-4 text-champagne" />
-          <span>Book a class ({qual.code})</span>
-          <ArrowRight className="w-4 h-4 text-champagne" />
-        </button>
-      </div>
+      {!qual.comingSoon && !activeLevel?.comingSoon && (
+        <div className="fixed bottom-4 right-4 left-4 sm:left-auto z-30">
+          <button
+            type="button"
+            onClick={() =>
+              onBookClass({
+                qualificationSlug: qual.slug,
+                versionId: activeVersion?.id,
+                levelId: activeLevel?.id
+              })
+            }
+            className="w-full sm:w-auto px-5 py-3.5 rounded-full bg-midnight hover:bg-midnight-soft text-white text-xs sm:text-sm font-bold shadow-floating border border-champagne/40 flex items-center justify-center gap-2.5 transition-transform hover:scale-[1.02]"
+          >
+            <Calendar className="w-4 h-4 text-champagne" />
+            <span>Book a class ({qual.code})</span>
+            <ArrowRight className="w-4 h-4 text-champagne" />
+          </button>
+        </div>
+      )}
     </div>
   );
 };

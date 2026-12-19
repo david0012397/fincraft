@@ -48,6 +48,7 @@ export interface CourseLevelNode {
   description: string;
   syllabusVersion: string;
   available: boolean;
+  comingSoon?: boolean;
   isExpandableSubcategory?: boolean;
   groups: CourseGroupNode[];
 }
@@ -74,6 +75,7 @@ export interface CourseQualificationNode {
   description: string;
   syllabusVersion: string;
   available: boolean;
+  comingSoon?: boolean;
   has2027Update: boolean;
   levelsSummaryLabel: string;
   versions: CourseSyllabusVersionNode[];

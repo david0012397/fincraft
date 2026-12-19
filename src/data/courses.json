@@ -263,7 +263,8 @@
                     }
                   ]
                 }
-              ]
+              ],
+              "comingSoon": true
             },
             {
               "id": "us-cma-part-2",
@@ -439,11 +440,13 @@
                     }
                   ]
                 }
-              ]
+              ],
+              "comingSoon": true
             }
           ]
         }
-      ]
+      ],
+      "comingSoon": true
     },
     {
       "id": "us-cpa",
@@ -497,7 +500,9 @@
                           "description": "AICPA FAR Blueprint Area.",
                           "syllabusVersion": "AICPA 2027 Blueprints",
                           "available": true,
-                          "subtopics": ["US GAAP framework"]
+                          "subtopics": [
+                            "US GAAP framework"
+                          ]
                         },
                         {
                           "id": "us-cpa-far-ch2",
@@ -505,7 +510,10 @@
                           "description": "AICPA FAR Blueprint Area.",
                           "syllabusVersion": "AICPA 2027 Blueprints",
                           "available": true,
-                          "subtopics": ["financial statements", "consolidations"]
+                          "subtopics": [
+                            "financial statements",
+                            "consolidations"
+                          ]
                         },
                         {
                           "id": "us-cpa-far-ch3",
@@ -513,7 +521,10 @@
                           "description": "AICPA FAR Blueprint Area.",
                           "syllabusVersion": "AICPA 2027 Blueprints",
                           "available": true,
-                          "subtopics": ["cash and receivables", "inventory"]
+                          "subtopics": [
+                            "cash and receivables",
+                            "inventory"
+                          ]
                         },
                         {
                           "id": "us-cpa-far-ch4",
@@ -521,7 +532,11 @@
                           "description": "AICPA FAR Blueprint Area.",
                           "syllabusVersion": "AICPA 2027 Blueprints",
                           "available": true,
-                          "subtopics": ["PP&E", "intangible assets", "investments"]
+                          "subtopics": [
+                            "PP&E",
+                            "intangible assets",
+                            "investments"
+                          ]
                         },
                         {
                           "id": "us-cpa-far-ch5",
@@ -529,7 +544,11 @@
                           "description": "AICPA FAR Blueprint Area.",
                           "syllabusVersion": "AICPA 2027 Blueprints",
                           "available": true,
-                          "subtopics": ["bonds and debt", "income taxes", "pensions and post-retirement benefits"]
+                          "subtopics": [
+                            "bonds and debt",
+                            "income taxes",
+                            "pensions and post-retirement benefits"
+                          ]
                         },
                         {
                           "id": "us-cpa-far-ch6",
@@ -537,7 +556,9 @@
                           "description": "AICPA FAR Blueprint Area.",
                           "syllabusVersion": "AICPA 2027 Blueprints",
                           "available": true,
-                          "subtopics": ["stockholders' equity"]
+                          "subtopics": [
+                            "stockholders' equity"
+                          ]
                         },
                         {
                           "id": "us-cpa-far-ch7",
@@ -545,7 +566,9 @@
                           "description": "AICPA FAR Blueprint Area.",
                           "syllabusVersion": "AICPA 2027 Blueprints",
                           "available": true,
-                          "subtopics": ["revenue from contracts"]
+                          "subtopics": [
+                            "revenue from contracts"
+                          ]
                         },
                         {
                           "id": "us-cpa-far-ch8",
@@ -553,7 +576,9 @@
                           "description": "AICPA FAR Blueprint Area.",
                           "syllabusVersion": "AICPA 2027 Blueprints",
                           "available": true,
-                          "subtopics": ["leases"]
+                          "subtopics": [
+                            "leases"
+                          ]
                         },
                         {
                           "id": "us-cpa-far-ch9",
@@ -561,7 +586,9 @@
                           "description": "AICPA FAR Blueprint Area.",
                           "syllabusVersion": "AICPA 2027 Blueprints",
                           "available": true,
-                          "subtopics": ["accounting changes and error corrections"]
+                          "subtopics": [
+                            "accounting changes and error corrections"
+                          ]
                         },
                         {
                           "id": "us-cpa-far-ch10",
@@ -569,7 +596,9 @@
                           "description": "AICPA FAR Blueprint Area.",
                           "syllabusVersion": "AICPA 2027 Blueprints",
                           "available": true,
-                          "subtopics": ["statement of cash flows"]
+                          "subtopics": [
+                            "statement of cash flows"
+                          ]
                         },
                         {
                           "id": "us-cpa-far-ch11",
@@ -577,7 +606,9 @@
                           "description": "AICPA FAR Blueprint Area.",
                           "syllabusVersion": "AICPA 2027 Blueprints",
                           "available": true,
-                          "subtopics": ["government-wide and fund financial statements"]
+                          "subtopics": [
+                            "government-wide and fund financial statements"
+                          ]
                         },
                         {
                           "id": "us-cpa-far-ch12",
@@ -585,7 +616,9 @@
                           "description": "AICPA FAR Blueprint Area.",
                           "syllabusVersion": "AICPA 2027 Blueprints",
                           "available": true,
-                          "subtopics": ["not-for-profit reporting"]
+                          "subtopics": [
+                            "not-for-profit reporting"
+                          ]
                         }
                       ]
                     },
@@ -604,7 +637,10 @@
                           "description": "AICPA AUD Blueprint Area.",
                           "syllabusVersion": "AICPA 2027 Blueprints",
                           "available": true,
-                          "subtopics": ["AICPA Code of Professional Conduct", "independence"]
+                          "subtopics": [
+                            "AICPA Code of Professional Conduct",
+                            "independence"
+                          ]
                         },
                         {
                           "id": "us-cpa-aud-ch2",
@@ -612,7 +648,9 @@
                           "description": "AICPA AUD Blueprint Area.",
                           "syllabusVersion": "AICPA 2027 Blueprints",
                           "available": true,
-                          "subtopics": ["engagement letters"]
+                          "subtopics": [
+                            "engagement letters"
+                          ]
                         },
                         {
                           "id": "us-cpa-aud-ch3",
@@ -620,7 +658,10 @@
                           "description": "AICPA AUD Blueprint Area.",
                           "syllabusVersion": "AICPA 2027 Blueprints",
                           "available": true,
-                          "subtopics": ["audit strategy", "materiality"]
+                          "subtopics": [
+                            "audit strategy",
+                            "materiality"
+                          ]
                         },
                         {
                           "id": "us-cpa-aud-ch4",
@@ -628,7 +669,11 @@
                           "description": "AICPA AUD Blueprint Area.",
                           "syllabusVersion": "AICPA 2027 Blueprints",
                           "available": true,
-                          "subtopics": ["audit risk", "assertions", "fraud considerations"]
+                          "subtopics": [
+                            "audit risk",
+                            "assertions",
+                            "fraud considerations"
+                          ]
                         },
                         {
                           "id": "us-cpa-aud-ch5",
@@ -636,7 +681,9 @@
                           "description": "AICPA AUD Blueprint Area.",
                           "syllabusVersion": "AICPA 2027 Blueprints",
                           "available": true,
-                          "subtopics": ["internal control testing"]
+                          "subtopics": [
+                            "internal control testing"
+                          ]
                         },
                         {
                           "id": "us-cpa-aud-ch6",
@@ -644,7 +691,12 @@
                           "description": "AICPA AUD Blueprint Area.",
                           "syllabusVersion": "AICPA 2027 Blueprints",
                           "available": true,
-                          "subtopics": ["analytical procedures", "confirmations", "subsequent events", "written representations"]
+                          "subtopics": [
+                            "analytical procedures",
+                            "confirmations",
+                            "subsequent events",
+                            "written representations"
+                          ]
                         },
                         {
                           "id": "us-cpa-aud-ch7",
@@ -652,7 +704,9 @@
                           "description": "AICPA AUD Blueprint Area.",
                           "syllabusVersion": "AICPA 2027 Blueprints",
                           "available": true,
-                          "subtopics": ["audit sampling"]
+                          "subtopics": [
+                            "audit sampling"
+                          ]
                         },
                         {
                           "id": "us-cpa-aud-ch8",
@@ -660,7 +714,9 @@
                           "description": "AICPA AUD Blueprint Area.",
                           "syllabusVersion": "AICPA 2027 Blueprints",
                           "available": true,
-                          "subtopics": ["substantive procedures"]
+                          "subtopics": [
+                            "substantive procedures"
+                          ]
                         },
                         {
                           "id": "us-cpa-aud-ch9",
@@ -668,7 +724,9 @@
                           "description": "AICPA AUD Blueprint Area.",
                           "syllabusVersion": "AICPA 2027 Blueprints",
                           "available": true,
-                          "subtopics": ["tests of controls"]
+                          "subtopics": [
+                            "tests of controls"
+                          ]
                         },
                         {
                           "id": "us-cpa-aud-ch10",
@@ -676,7 +734,9 @@
                           "description": "AICPA AUD Blueprint Area.",
                           "syllabusVersion": "AICPA 2027 Blueprints",
                           "available": true,
-                          "subtopics": ["audit documentation"]
+                          "subtopics": [
+                            "audit documentation"
+                          ]
                         },
                         {
                           "id": "us-cpa-aud-ch11",
@@ -684,7 +744,9 @@
                           "description": "AICPA AUD Blueprint Area.",
                           "syllabusVersion": "AICPA 2027 Blueprints",
                           "available": true,
-                          "subtopics": ["audit opinions"]
+                          "subtopics": [
+                            "audit opinions"
+                          ]
                         },
                         {
                           "id": "us-cpa-aud-ch12",
@@ -692,7 +754,10 @@
                           "description": "AICPA AUD Blueprint Area.",
                           "syllabusVersion": "AICPA 2027 Blueprints",
                           "available": true,
-                          "subtopics": ["SOC engagements", "examination and agreed-upon procedures"]
+                          "subtopics": [
+                            "SOC engagements",
+                            "examination and agreed-upon procedures"
+                          ]
                         },
                         {
                           "id": "us-cpa-aud-ch13",
@@ -700,7 +765,9 @@
                           "description": "AICPA AUD Blueprint Area.",
                           "syllabusVersion": "AICPA 2027 Blueprints",
                           "available": true,
-                          "subtopics": ["review and compilation engagements"]
+                          "subtopics": [
+                            "review and compilation engagements"
+                          ]
                         },
                         {
                           "id": "us-cpa-aud-ch14",
@@ -708,7 +775,9 @@
                           "description": "AICPA AUD Blueprint Area.",
                           "syllabusVersion": "AICPA 2027 Blueprints",
                           "available": true,
-                          "subtopics": ["other engagements"]
+                          "subtopics": [
+                            "other engagements"
+                          ]
                         }
                       ]
                     },
@@ -727,7 +796,10 @@
                           "description": "AICPA REG Blueprint Area.",
                           "syllabusVersion": "AICPA 2027 Blueprints",
                           "available": true,
-                          "subtopics": ["tax administration", "taxpayer rights"]
+                          "subtopics": [
+                            "tax administration",
+                            "taxpayer rights"
+                          ]
                         },
                         {
                           "id": "us-cpa-reg-ch2",
@@ -735,7 +807,9 @@
                           "description": "AICPA REG Blueprint Area.",
                           "syllabusVersion": "AICPA 2027 Blueprints",
                           "available": true,
-                          "subtopics": ["filing requirements"]
+                          "subtopics": [
+                            "filing requirements"
+                          ]
                         },
                         {
                           "id": "us-cpa-reg-ch3",
@@ -743,7 +817,9 @@
                           "description": "AICPA REG Blueprint Area.",
                           "syllabusVersion": "AICPA 2027 Blueprints",
                           "available": true,
-                          "subtopics": ["adjusted gross income"]
+                          "subtopics": [
+                            "adjusted gross income"
+                          ]
                         },
                         {
                           "id": "us-cpa-reg-ch4",
@@ -751,7 +827,9 @@
                           "description": "AICPA REG Blueprint Area.",
                           "syllabusVersion": "AICPA 2027 Blueprints",
                           "available": true,
-                          "subtopics": ["gross income inclusions/exclusions"]
+                          "subtopics": [
+                            "gross income inclusions/exclusions"
+                          ]
                         },
                         {
                           "id": "us-cpa-reg-ch5",
@@ -759,7 +837,10 @@
                           "description": "AICPA REG Blueprint Area.",
                           "syllabusVersion": "AICPA 2027 Blueprints",
                           "available": true,
-                          "subtopics": ["itemised deductions", "standard deduction"]
+                          "subtopics": [
+                            "itemised deductions",
+                            "standard deduction"
+                          ]
                         },
                         {
                           "id": "us-cpa-reg-ch6",
@@ -767,7 +848,9 @@
                           "description": "AICPA REG Blueprint Area.",
                           "syllabusVersion": "AICPA 2027 Blueprints",
                           "available": true,
-                          "subtopics": ["tax credits"]
+                          "subtopics": [
+                            "tax credits"
+                          ]
                         },
                         {
                           "id": "us-cpa-reg-ch7",
@@ -775,7 +858,11 @@
                           "description": "AICPA REG Blueprint Area.",
                           "syllabusVersion": "AICPA 2027 Blueprints",
                           "available": true,
-                          "subtopics": ["capital gains and losses", "basis calculations", "depreciation"]
+                          "subtopics": [
+                            "capital gains and losses",
+                            "basis calculations",
+                            "depreciation"
+                          ]
                         },
                         {
                           "id": "us-cpa-reg-ch8",
@@ -783,7 +870,9 @@
                           "description": "AICPA REG Blueprint Area.",
                           "syllabusVersion": "AICPA 2027 Blueprints",
                           "available": true,
-                          "subtopics": ["gift and estate tax concepts"]
+                          "subtopics": [
+                            "gift and estate tax concepts"
+                          ]
                         },
                         {
                           "id": "us-cpa-reg-ch9",
@@ -791,7 +880,9 @@
                           "description": "AICPA REG Blueprint Area.",
                           "syllabusVersion": "AICPA 2027 Blueprints",
                           "available": true,
-                          "subtopics": ["partnership taxation"]
+                          "subtopics": [
+                            "partnership taxation"
+                          ]
                         },
                         {
                           "id": "us-cpa-reg-ch10",
@@ -799,7 +890,9 @@
                           "description": "AICPA REG Blueprint Area.",
                           "syllabusVersion": "AICPA 2027 Blueprints",
                           "available": true,
-                          "subtopics": ["S corporation taxation"]
+                          "subtopics": [
+                            "S corporation taxation"
+                          ]
                         },
                         {
                           "id": "us-cpa-reg-ch11",
@@ -807,7 +900,9 @@
                           "description": "AICPA REG Blueprint Area.",
                           "syllabusVersion": "AICPA 2027 Blueprints",
                           "available": true,
-                          "subtopics": ["corporate taxation"]
+                          "subtopics": [
+                            "corporate taxation"
+                          ]
                         },
                         {
                           "id": "us-cpa-reg-ch12",
@@ -815,7 +910,12 @@
                           "description": "AICPA REG Blueprint Area.",
                           "syllabusVersion": "AICPA 2027 Blueprints",
                           "available": true,
-                          "subtopics": ["agency law", "contracts", "debtor-creditor relationships", "federal securities regulation basics"]
+                          "subtopics": [
+                            "agency law",
+                            "contracts",
+                            "debtor-creditor relationships",
+                            "federal securities regulation basics"
+                          ]
                         },
                         {
                           "id": "us-cpa-reg-ch13",
@@ -823,13 +923,16 @@
                           "description": "AICPA REG Blueprint Area.",
                           "syllabusVersion": "AICPA 2027 Blueprints",
                           "available": true,
-                          "subtopics": ["federal tax compliance"]
+                          "subtopics": [
+                            "federal tax compliance"
+                          ]
                         }
                       ]
                     }
                   ]
                 }
-              ]
+              ],
+              "comingSoon": true
             },
             {
               "id": "us-cpa-discipline",
@@ -947,11 +1050,13 @@
                     }
                   ]
                 }
-              ]
+              ],
+              "comingSoon": true
             }
           ]
         }
-      ]
+      ],
+      "comingSoon": true
     },
     {
       "id": "cpa-australia",
@@ -997,7 +1102,18 @@
                       "description": "Foundation competency subject.",
                       "syllabusVersion": "CPA Australia Current",
                       "available": true,
-                      "chapters": [{ "id": "cpa-au-f1-c1", "name": "Accounting Systems and Processes", "description": "Core syllabus.", "syllabusVersion": "CPA Australia Current", "available": true, "subtopics": ["Accounting Systems and Processes"] }]
+                      "chapters": [
+                        {
+                          "id": "cpa-au-f1-c1",
+                          "name": "Accounting Systems and Processes",
+                          "description": "Core syllabus.",
+                          "syllabusVersion": "CPA Australia Current",
+                          "available": true,
+                          "subtopics": [
+                            "Accounting Systems and Processes"
+                          ]
+                        }
+                      ]
                     },
                     {
                       "id": "cpa-au-f2",
@@ -1005,7 +1121,18 @@
                       "description": "Foundation competency subject.",
                       "syllabusVersion": "CPA Australia Current",
                       "available": true,
-                      "chapters": [{ "id": "cpa-au-f2-c1", "name": "Financial Accounting", "description": "Core syllabus.", "syllabusVersion": "CPA Australia Current", "available": true, "subtopics": ["Financial Accounting"] }]
+                      "chapters": [
+                        {
+                          "id": "cpa-au-f2-c1",
+                          "name": "Financial Accounting",
+                          "description": "Core syllabus.",
+                          "syllabusVersion": "CPA Australia Current",
+                          "available": true,
+                          "subtopics": [
+                            "Financial Accounting"
+                          ]
+                        }
+                      ]
                     },
                     {
                       "id": "cpa-au-f3",
@@ -1013,7 +1140,18 @@
                       "description": "Foundation competency subject.",
                       "syllabusVersion": "CPA Australia Current",
                       "available": true,
-                      "chapters": [{ "id": "cpa-au-f3-c1", "name": "Management Accounting", "description": "Core syllabus.", "syllabusVersion": "CPA Australia Current", "available": true, "subtopics": ["Management Accounting"] }]
+                      "chapters": [
+                        {
+                          "id": "cpa-au-f3-c1",
+                          "name": "Management Accounting",
+                          "description": "Core syllabus.",
+                          "syllabusVersion": "CPA Australia Current",
+                          "available": true,
+                          "subtopics": [
+                            "Management Accounting"
+                          ]
+                        }
+                      ]
                     },
                     {
                       "id": "cpa-au-f4",
@@ -1021,7 +1159,18 @@
                       "description": "Foundation competency subject.",
                       "syllabusVersion": "CPA Australia Current",
                       "available": true,
-                      "chapters": [{ "id": "cpa-au-f4-c1", "name": "Finance", "description": "Core syllabus.", "syllabusVersion": "CPA Australia Current", "available": true, "subtopics": ["Finance"] }]
+                      "chapters": [
+                        {
+                          "id": "cpa-au-f4-c1",
+                          "name": "Finance",
+                          "description": "Core syllabus.",
+                          "syllabusVersion": "CPA Australia Current",
+                          "available": true,
+                          "subtopics": [
+                            "Finance"
+                          ]
+                        }
+                      ]
                     },
                     {
                       "id": "cpa-au-f5",
@@ -1029,7 +1178,18 @@
                       "description": "Foundation competency subject.",
                       "syllabusVersion": "CPA Australia Current",
                       "available": true,
-                      "chapters": [{ "id": "cpa-au-f5-c1", "name": "Business Law", "description": "Core syllabus.", "syllabusVersion": "CPA Australia Current", "available": true, "subtopics": ["Business Law"] }]
+                      "chapters": [
+                        {
+                          "id": "cpa-au-f5-c1",
+                          "name": "Business Law",
+                          "description": "Core syllabus.",
+                          "syllabusVersion": "CPA Australia Current",
+                          "available": true,
+                          "subtopics": [
+                            "Business Law"
+                          ]
+                        }
+                      ]
                     },
                     {
                       "id": "cpa-au-f6",
@@ -1037,7 +1197,18 @@
                       "description": "Foundation competency subject.",
                       "syllabusVersion": "CPA Australia Current",
                       "available": true,
-                      "chapters": [{ "id": "cpa-au-f6-c1", "name": "Economics", "description": "Core syllabus.", "syllabusVersion": "CPA Australia Current", "available": true, "subtopics": ["Economics"] }]
+                      "chapters": [
+                        {
+                          "id": "cpa-au-f6-c1",
+                          "name": "Economics",
+                          "description": "Core syllabus.",
+                          "syllabusVersion": "CPA Australia Current",
+                          "available": true,
+                          "subtopics": [
+                            "Economics"
+                          ]
+                        }
+                      ]
                     },
                     {
                       "id": "cpa-au-f7",
@@ -1045,7 +1216,18 @@
                       "description": "Foundation competency subject.",
                       "syllabusVersion": "CPA Australia Current",
                       "available": true,
-                      "chapters": [{ "id": "cpa-au-f7-c1", "name": "Quantitative Methods", "description": "Core syllabus.", "syllabusVersion": "CPA Australia Current", "available": true, "subtopics": ["Quantitative Methods"] }]
+                      "chapters": [
+                        {
+                          "id": "cpa-au-f7-c1",
+                          "name": "Quantitative Methods",
+                          "description": "Core syllabus.",
+                          "syllabusVersion": "CPA Australia Current",
+                          "available": true,
+                          "subtopics": [
+                            "Quantitative Methods"
+                          ]
+                        }
+                      ]
                     },
                     {
                       "id": "cpa-au-f8",
@@ -1053,7 +1235,18 @@
                       "description": "Foundation competency subject.",
                       "syllabusVersion": "CPA Australia Current",
                       "available": true,
-                      "chapters": [{ "id": "cpa-au-f8-c1", "name": "Information Technology", "description": "Core syllabus.", "syllabusVersion": "CPA Australia Current", "available": true, "subtopics": ["Information Technology"] }]
+                      "chapters": [
+                        {
+                          "id": "cpa-au-f8-c1",
+                          "name": "Information Technology",
+                          "description": "Core syllabus.",
+                          "syllabusVersion": "CPA Australia Current",
+                          "available": true,
+                          "subtopics": [
+                            "Information Technology"
+                          ]
+                        }
+                      ]
                     },
                     {
                       "id": "cpa-au-f9",
@@ -1061,7 +1254,18 @@
                       "description": "Foundation competency subject.",
                       "syllabusVersion": "CPA Australia Current",
                       "available": true,
-                      "chapters": [{ "id": "cpa-au-f9-c1", "name": "Taxation", "description": "Core syllabus.", "syllabusVersion": "CPA Australia Current", "available": true, "subtopics": ["Taxation"] }]
+                      "chapters": [
+                        {
+                          "id": "cpa-au-f9-c1",
+                          "name": "Taxation",
+                          "description": "Core syllabus.",
+                          "syllabusVersion": "CPA Australia Current",
+                          "available": true,
+                          "subtopics": [
+                            "Taxation"
+                          ]
+                        }
+                      ]
                     },
                     {
                       "id": "cpa-au-f10",
@@ -1069,11 +1273,23 @@
                       "description": "Foundation competency subject.",
                       "syllabusVersion": "CPA Australia Current",
                       "available": true,
-                      "chapters": [{ "id": "cpa-au-f10-c1", "name": "Auditing", "description": "Core syllabus.", "syllabusVersion": "CPA Australia Current", "available": true, "subtopics": ["Auditing"] }]
+                      "chapters": [
+                        {
+                          "id": "cpa-au-f10-c1",
+                          "name": "Auditing",
+                          "description": "Core syllabus.",
+                          "syllabusVersion": "CPA Australia Current",
+                          "available": true,
+                          "subtopics": [
+                            "Auditing"
+                          ]
+                        }
+                      ]
                     }
                   ]
                 }
-              ]
+              ],
+              "comingSoon": true
             },
             {
               "id": "cpa-au-l2",
@@ -1224,7 +1440,8 @@
                     }
                   ]
                 }
-              ]
+              ],
+              "comingSoon": true
             },
             {
               "id": "cpa-au-l3",
@@ -1250,7 +1467,23 @@
                       "description": "Audit planning, risk, evidence, internal control, audit reporting, assurance engagements.",
                       "syllabusVersion": "CPA Australia Current",
                       "available": true,
-                      "chapters": [{ "id": "cpa-au-aaa-c1", "name": "Major Topic Areas", "description": "Elective syllabus.", "syllabusVersion": "CPA Australia Current", "available": true, "subtopics": ["Audit planning", "risk", "evidence", "internal control", "audit reporting", "assurance engagements"] }]
+                      "chapters": [
+                        {
+                          "id": "cpa-au-aaa-c1",
+                          "name": "Major Topic Areas",
+                          "description": "Elective syllabus.",
+                          "syllabusVersion": "CPA Australia Current",
+                          "available": true,
+                          "subtopics": [
+                            "Audit planning",
+                            "risk",
+                            "evidence",
+                            "internal control",
+                            "audit reporting",
+                            "assurance engagements"
+                          ]
+                        }
+                      ]
                     },
                     {
                       "id": "cpa-au-cbi",
@@ -1258,7 +1491,22 @@
                       "description": "Global business trends, emerging technologies, sustainability, business transformation, contemporary professional challenges.",
                       "syllabusVersion": "CPA Australia Current",
                       "available": true,
-                      "chapters": [{ "id": "cpa-au-cbi-c1", "name": "Major Topic Areas", "description": "Elective syllabus.", "syllabusVersion": "CPA Australia Current", "available": true, "subtopics": ["Global business trends", "emerging technologies", "sustainability", "business transformation", "contemporary professional challenges"] }]
+                      "chapters": [
+                        {
+                          "id": "cpa-au-cbi-c1",
+                          "name": "Major Topic Areas",
+                          "description": "Elective syllabus.",
+                          "syllabusVersion": "CPA Australia Current",
+                          "available": true,
+                          "subtopics": [
+                            "Global business trends",
+                            "emerging technologies",
+                            "sustainability",
+                            "business transformation",
+                            "contemporary professional challenges"
+                          ]
+                        }
+                      ]
                     },
                     {
                       "id": "cpa-au-frm",
@@ -1266,7 +1514,20 @@
                       "description": "Market, credit, operational, liquidity risk; derivatives; hedging.",
                       "syllabusVersion": "CPA Australia Current",
                       "available": true,
-                      "chapters": [{ "id": "cpa-au-frm-c1", "name": "Major Topic Areas", "description": "Elective syllabus.", "syllabusVersion": "CPA Australia Current", "available": true, "subtopics": ["Market, credit, operational, liquidity risk", "derivatives", "hedging"] }]
+                      "chapters": [
+                        {
+                          "id": "cpa-au-frm-c1",
+                          "name": "Major Topic Areas",
+                          "description": "Elective syllabus.",
+                          "syllabusVersion": "CPA Australia Current",
+                          "available": true,
+                          "subtopics": [
+                            "Market, credit, operational, liquidity risk",
+                            "derivatives",
+                            "hedging"
+                          ]
+                        }
+                      ]
                     },
                     {
                       "id": "cpa-au-df",
@@ -1274,7 +1535,22 @@
                       "description": "Digital transformation, fintech, data, automation, digital financial services.",
                       "syllabusVersion": "CPA Australia Current",
                       "available": true,
-                      "chapters": [{ "id": "cpa-au-df-c1", "name": "Major Topic Areas", "description": "Elective syllabus.", "syllabusVersion": "CPA Australia Current", "available": true, "subtopics": ["Digital transformation", "fintech", "data", "automation", "digital financial services"] }]
+                      "chapters": [
+                        {
+                          "id": "cpa-au-df-c1",
+                          "name": "Major Topic Areas",
+                          "description": "Elective syllabus.",
+                          "syllabusVersion": "CPA Australia Current",
+                          "available": true,
+                          "subtopics": [
+                            "Digital transformation",
+                            "fintech",
+                            "data",
+                            "automation",
+                            "digital financial services"
+                          ]
+                        }
+                      ]
                     },
                     {
                       "id": "cpa-au-tax",
@@ -1282,7 +1558,23 @@
                       "description": "Income tax, assessable income, deductions, capital gains, tax compliance, GST.",
                       "syllabusVersion": "CPA Australia Current",
                       "available": true,
-                      "chapters": [{ "id": "cpa-au-tax-c1", "name": "Major Topic Areas", "description": "Elective syllabus.", "syllabusVersion": "CPA Australia Current", "available": true, "subtopics": ["Income tax", "assessable income", "deductions", "capital gains", "tax compliance", "GST"] }]
+                      "chapters": [
+                        {
+                          "id": "cpa-au-tax-c1",
+                          "name": "Major Topic Areas",
+                          "description": "Elective syllabus.",
+                          "syllabusVersion": "CPA Australia Current",
+                          "available": true,
+                          "subtopics": [
+                            "Income tax",
+                            "assessable income",
+                            "deductions",
+                            "capital gains",
+                            "tax compliance",
+                            "GST"
+                          ]
+                        }
+                      ]
                     },
                     {
                       "id": "cpa-au-tax-adv",
@@ -1290,15 +1582,31 @@
                       "description": "Advanced tax issues, corporate tax, complex transactions, tax planning.",
                       "syllabusVersion": "CPA Australia Current",
                       "available": true,
-                      "chapters": [{ "id": "cpa-au-tax-adv-c1", "name": "Major Topic Areas", "description": "Elective syllabus.", "syllabusVersion": "CPA Australia Current", "available": true, "subtopics": ["Advanced tax issues", "corporate tax", "complex transactions", "tax planning"] }]
+                      "chapters": [
+                        {
+                          "id": "cpa-au-tax-adv-c1",
+                          "name": "Major Topic Areas",
+                          "description": "Elective syllabus.",
+                          "syllabusVersion": "CPA Australia Current",
+                          "available": true,
+                          "subtopics": [
+                            "Advanced tax issues",
+                            "corporate tax",
+                            "complex transactions",
+                            "tax planning"
+                          ]
+                        }
+                      ]
                     }
                   ]
                 }
-              ]
+              ],
+              "comingSoon": true
             }
           ]
         }
-      ]
+      ],
+      "comingSoon": true
     },
     {
       "id": "india-ca",
@@ -1312,7 +1620,7 @@
       "syllabusVersion": "ICAI New Scheme (incl. May 2027 updates)",
       "available": true,
       "has2027Update": true,
-      "levelsSummaryLabel": "Foundation • Intermediate • Final • SPOM",
+      "levelsSummaryLabel": "CA Foundation & CA Intermediate (Live) • Final & SPOM (Coming Soon)",
       "versions": [
         {
           "id": "india-ca-new-scheme",
@@ -1400,7 +1708,7 @@
                       "description": "Section A Business Mathematics, Section B Logical Reasoning, and Section C Statistics.",
                       "syllabusVersion": "ICAI New Scheme",
                       "available": true,
-                          "chapters": [
+                      "chapters": [
                         {
                           "id": "india-ca-fdn-p3-sa",
                           "name": "Section A Business Mathematics",
@@ -1483,7 +1791,8 @@
                     }
                   ]
                 }
-              ]
+              ],
+              "comingSoon": false
             },
             {
               "id": "india-ca-intermediate",
@@ -1753,7 +2062,8 @@
                     }
                   ]
                 }
-              ]
+              ],
+              "comingSoon": false
             },
             {
               "id": "india-ca-final",
@@ -1995,7 +2305,8 @@
                     }
                   ]
                 }
-              ]
+              ],
+              "comingSoon": true
             },
             {
               "id": "india-ca-spom",
@@ -2021,7 +2332,18 @@
                       "description": "Self-Paced Online Module Set A.",
                       "syllabusVersion": "ICAI New Scheme",
                       "available": true,
-                      "chapters": [{ "id": "india-ca-spom-a-c1", "name": "Set A – Corporate and Economic Laws", "description": "SPOM Set A coverage.", "syllabusVersion": "ICAI New Scheme", "available": true, "subtopics": ["Corporate and Economic Laws"] }]
+                      "chapters": [
+                        {
+                          "id": "india-ca-spom-a-c1",
+                          "name": "Set A – Corporate and Economic Laws",
+                          "description": "SPOM Set A coverage.",
+                          "syllabusVersion": "ICAI New Scheme",
+                          "available": true,
+                          "subtopics": [
+                            "Corporate and Economic Laws"
+                          ]
+                        }
+                      ]
                     },
                     {
                       "id": "india-ca-spom-b",
@@ -2030,7 +2352,18 @@
                       "description": "Self-Paced Online Module Set B.",
                       "syllabusVersion": "ICAI New Scheme",
                       "available": true,
-                      "chapters": [{ "id": "india-ca-spom-b-c1", "name": "Set B – Strategic Cost and Performance Management", "description": "SPOM Set B coverage.", "syllabusVersion": "ICAI New Scheme", "available": true, "subtopics": ["Strategic Cost and Performance Management"] }]
+                      "chapters": [
+                        {
+                          "id": "india-ca-spom-b-c1",
+                          "name": "Set B – Strategic Cost and Performance Management",
+                          "description": "SPOM Set B coverage.",
+                          "syllabusVersion": "ICAI New Scheme",
+                          "available": true,
+                          "subtopics": [
+                            "Strategic Cost and Performance Management"
+                          ]
+                        }
+                      ]
                     },
                     {
                       "id": "india-ca-spom-c",
@@ -2039,7 +2372,18 @@
                       "description": "Expandable subcategory with its own subject choices and competency coverage.",
                       "syllabusVersion": "ICAI New Scheme",
                       "available": true,
-                      "chapters": [{ "id": "india-ca-spom-c-c1", "name": "Set C – Optional Subjects (Expandable)", "description": "SPOM Set C subject choices.", "syllabusVersion": "ICAI New Scheme", "available": true, "subtopics": ["Subject choices and competency coverage per ICAI Set C list"] }]
+                      "chapters": [
+                        {
+                          "id": "india-ca-spom-c-c1",
+                          "name": "Set C – Optional Subjects (Expandable)",
+                          "description": "SPOM Set C subject choices.",
+                          "syllabusVersion": "ICAI New Scheme",
+                          "available": true,
+                          "subtopics": [
+                            "Subject choices and competency coverage per ICAI Set C list"
+                          ]
+                        }
+                      ]
                     },
                     {
                       "id": "india-ca-spom-d",
@@ -2048,15 +2392,28 @@
                       "description": "Expandable subcategory with its own subject choices and competency coverage.",
                       "syllabusVersion": "ICAI New Scheme",
                       "available": true,
-                      "chapters": [{ "id": "india-ca-spom-d-c1", "name": "Set D – Multidisciplinary Case Studies (Expandable)", "description": "SPOM Set D competency coverage.", "syllabusVersion": "ICAI New Scheme", "available": true, "subtopics": ["Multidisciplinary case studies and competency coverage"] }]
+                      "chapters": [
+                        {
+                          "id": "india-ca-spom-d-c1",
+                          "name": "Set D – Multidisciplinary Case Studies (Expandable)",
+                          "description": "SPOM Set D competency coverage.",
+                          "syllabusVersion": "ICAI New Scheme",
+                          "available": true,
+                          "subtopics": [
+                            "Multidisciplinary case studies and competency coverage"
+                          ]
+                        }
+                      ]
                     }
                   ]
                 }
-              ]
+              ],
+              "comingSoon": true
             }
           ]
         }
-      ]
+      ],
+      "comingSoon": false
     },
     {
       "id": "canada-cpa",
@@ -2123,7 +2480,8 @@
                     }
                   ]
                 }
-              ]
+              ],
+              "comingSoon": true
             },
             {
               "id": "canada-cpa-l2",
@@ -2273,7 +2631,8 @@
                     }
                   ]
                 }
-              ]
+              ],
+              "comingSoon": true
             }
           ]
         },
@@ -2307,7 +2666,21 @@
                       "description": "Legacy PEP Core 1.",
                       "syllabusVersion": "Legacy CPA PEP",
                       "available": true,
-                      "chapters": [{ "id": "canada-pep-core1-c1", "name": "Core 1 Modules", "description": "Legacy PEP Core 1.", "syllabusVersion": "Legacy CPA PEP", "available": true, "subtopics": ["Financial Reporting", "Audit", "Finance", "Taxation"] }]
+                      "chapters": [
+                        {
+                          "id": "canada-pep-core1-c1",
+                          "name": "Core 1 Modules",
+                          "description": "Legacy PEP Core 1.",
+                          "syllabusVersion": "Legacy CPA PEP",
+                          "available": true,
+                          "subtopics": [
+                            "Financial Reporting",
+                            "Audit",
+                            "Finance",
+                            "Taxation"
+                          ]
+                        }
+                      ]
                     },
                     {
                       "id": "canada-pep-core2",
@@ -2316,7 +2689,20 @@
                       "description": "Legacy PEP Core 2.",
                       "syllabusVersion": "Legacy CPA PEP",
                       "available": true,
-                      "chapters": [{ "id": "canada-pep-core2-c1", "name": "Core 2 Modules", "description": "Legacy PEP Core 2.", "syllabusVersion": "Legacy CPA PEP", "available": true, "subtopics": ["Management Accounting", "Finance", "Strategy and Governance"] }]
+                      "chapters": [
+                        {
+                          "id": "canada-pep-core2-c1",
+                          "name": "Core 2 Modules",
+                          "description": "Legacy PEP Core 2.",
+                          "syllabusVersion": "Legacy CPA PEP",
+                          "available": true,
+                          "subtopics": [
+                            "Management Accounting",
+                            "Finance",
+                            "Strategy and Governance"
+                          ]
+                        }
+                      ]
                     },
                     {
                       "id": "canada-pep-elec1",
@@ -2325,7 +2711,21 @@
                       "description": "Public accounting candidates require Assurance and Taxation electives.",
                       "syllabusVersion": "Legacy CPA PEP",
                       "available": true,
-                      "chapters": [{ "id": "canada-pep-elec1-c1", "name": "Elective 1 Options", "description": "Choose applicable elective.", "syllabusVersion": "Legacy CPA PEP", "available": true, "subtopics": ["Assurance", "Finance", "Taxation", "Performance Management"] }]
+                      "chapters": [
+                        {
+                          "id": "canada-pep-elec1-c1",
+                          "name": "Elective 1 Options",
+                          "description": "Choose applicable elective.",
+                          "syllabusVersion": "Legacy CPA PEP",
+                          "available": true,
+                          "subtopics": [
+                            "Assurance",
+                            "Finance",
+                            "Taxation",
+                            "Performance Management"
+                          ]
+                        }
+                      ]
                     },
                     {
                       "id": "canada-pep-elec2",
@@ -2334,7 +2734,21 @@
                       "description": "Public accounting candidates require Assurance and Taxation electives.",
                       "syllabusVersion": "Legacy CPA PEP",
                       "available": true,
-                      "chapters": [{ "id": "canada-pep-elec2-c1", "name": "Elective 2 Options", "description": "Choose applicable elective.", "syllabusVersion": "Legacy CPA PEP", "available": true, "subtopics": ["Assurance", "Finance", "Taxation", "Performance Management"] }]
+                      "chapters": [
+                        {
+                          "id": "canada-pep-elec2-c1",
+                          "name": "Elective 2 Options",
+                          "description": "Choose applicable elective.",
+                          "syllabusVersion": "Legacy CPA PEP",
+                          "available": true,
+                          "subtopics": [
+                            "Assurance",
+                            "Finance",
+                            "Taxation",
+                            "Performance Management"
+                          ]
+                        }
+                      ]
                     },
                     {
                       "id": "canada-pep-cap1",
@@ -2343,7 +2757,18 @@
                       "description": "Legacy PEP Capstone 1.",
                       "syllabusVersion": "Legacy CPA PEP",
                       "available": true,
-                      "chapters": [{ "id": "canada-pep-cap1-c1", "name": "Integrative Business Case", "description": "Capstone 1.", "syllabusVersion": "Legacy CPA PEP", "available": true, "subtopics": ["Integrative Business Case"] }]
+                      "chapters": [
+                        {
+                          "id": "canada-pep-cap1-c1",
+                          "name": "Integrative Business Case",
+                          "description": "Capstone 1.",
+                          "syllabusVersion": "Legacy CPA PEP",
+                          "available": true,
+                          "subtopics": [
+                            "Integrative Business Case"
+                          ]
+                        }
+                      ]
                     },
                     {
                       "id": "canada-pep-cap2",
@@ -2352,7 +2777,18 @@
                       "description": "Legacy PEP Capstone 2.",
                       "syllabusVersion": "Legacy CPA PEP",
                       "available": true,
-                      "chapters": [{ "id": "canada-pep-cap2-c1", "name": "CFE Examination Preparation", "description": "Capstone 2.", "syllabusVersion": "Legacy CPA PEP", "available": true, "subtopics": ["CFE Examination Preparation"] }]
+                      "chapters": [
+                        {
+                          "id": "canada-pep-cap2-c1",
+                          "name": "CFE Examination Preparation",
+                          "description": "Capstone 2.",
+                          "syllabusVersion": "Legacy CPA PEP",
+                          "available": true,
+                          "subtopics": [
+                            "CFE Examination Preparation"
+                          ]
+                        }
+                      ]
                     },
                     {
                       "id": "canada-pep-cfe",
@@ -2361,15 +2797,28 @@
                       "description": "Legacy PEP Common Final Examination.",
                       "syllabusVersion": "Legacy CPA PEP",
                       "available": true,
-                      "chapters": [{ "id": "canada-pep-cfe-c1", "name": "Common Final Examination (CFE)", "description": "Final exam.", "syllabusVersion": "Legacy CPA PEP", "available": true, "subtopics": ["Common Final Examination (CFE)"] }]
+                      "chapters": [
+                        {
+                          "id": "canada-pep-cfe-c1",
+                          "name": "Common Final Examination (CFE)",
+                          "description": "Final exam.",
+                          "syllabusVersion": "Legacy CPA PEP",
+                          "available": true,
+                          "subtopics": [
+                            "Common Final Examination (CFE)"
+                          ]
+                        }
+                      ]
                     }
                   ]
                 }
-              ]
+              ],
+              "comingSoon": true
             }
           ]
         }
-      ]
+      ],
+      "comingSoon": true
     },
     {
       "id": "cfa",
@@ -2415,7 +2864,22 @@
                       "description": "Ethics, Code of Ethics, Standards of Professional Conduct, and application.",
                       "syllabusVersion": "CFA 2027 Curriculum",
                       "available": true,
-                      "chapters": [{ "id": "cfa-27-l1-1-c1", "name": "Ethical and Professional Standards", "description": "Level I.", "syllabusVersion": "CFA 2027 Curriculum", "available": true, "subtopics": ["ethics and trust", "Code of Ethics", "Standards of Professional Conduct", "Guidance for Standards", "Application of the Standards"] }]
+                      "chapters": [
+                        {
+                          "id": "cfa-27-l1-1-c1",
+                          "name": "Ethical and Professional Standards",
+                          "description": "Level I.",
+                          "syllabusVersion": "CFA 2027 Curriculum",
+                          "available": true,
+                          "subtopics": [
+                            "ethics and trust",
+                            "Code of Ethics",
+                            "Standards of Professional Conduct",
+                            "Guidance for Standards",
+                            "Application of the Standards"
+                          ]
+                        }
+                      ]
                     },
                     {
                       "id": "cfa-27-l1-2",
@@ -2424,7 +2888,26 @@
                       "description": "Rates, TVM, probability, hypothesis testing, linear regression, and FinTech.",
                       "syllabusVersion": "CFA 2027 Curriculum",
                       "available": true,
-                      "chapters": [{ "id": "cfa-27-l1-2-c1", "name": "Quantitative Methods", "description": "Level I.", "syllabusVersion": "CFA 2027 Curriculum", "available": true, "subtopics": ["rates and returns", "time value of money", "statistical measures", "probability", "probability distributions", "sampling and estimation", "hypothesis testing", "introduction to linear regression", "big data and FinTech applications"] }]
+                      "chapters": [
+                        {
+                          "id": "cfa-27-l1-2-c1",
+                          "name": "Quantitative Methods",
+                          "description": "Level I.",
+                          "syllabusVersion": "CFA 2027 Curriculum",
+                          "available": true,
+                          "subtopics": [
+                            "rates and returns",
+                            "time value of money",
+                            "statistical measures",
+                            "probability",
+                            "probability distributions",
+                            "sampling and estimation",
+                            "hypothesis testing",
+                            "introduction to linear regression",
+                            "big data and FinTech applications"
+                          ]
+                        }
+                      ]
                     },
                     {
                       "id": "cfa-27-l1-3",
@@ -2433,7 +2916,25 @@
                       "description": "Supply and demand, market structures, business cycles, monetary/fiscal policy, geopolitics, trade, and FX.",
                       "syllabusVersion": "CFA 2027 Curriculum",
                       "available": true,
-                      "chapters": [{ "id": "cfa-27-l1-3-c1", "name": "Economics", "description": "Level I.", "syllabusVersion": "CFA 2027 Curriculum", "available": true, "subtopics": ["supply and demand", "the firm and market structures", "business cycles", "monetary policy", "fiscal policy", "geopolitics", "international trade", "currency exchange rates"] }]
+                      "chapters": [
+                        {
+                          "id": "cfa-27-l1-3-c1",
+                          "name": "Economics",
+                          "description": "Level I.",
+                          "syllabusVersion": "CFA 2027 Curriculum",
+                          "available": true,
+                          "subtopics": [
+                            "supply and demand",
+                            "the firm and market structures",
+                            "business cycles",
+                            "monetary policy",
+                            "fiscal policy",
+                            "geopolitics",
+                            "international trade",
+                            "currency exchange rates"
+                          ]
+                        }
+                      ]
                     },
                     {
                       "id": "cfa-27-l1-4",
@@ -2442,7 +2943,27 @@
                       "description": "Income statements, balance sheets, cash flows, inventories, taxes, debt, and reporting quality.",
                       "syllabusVersion": "CFA 2027 Curriculum",
                       "available": true,
-                      "chapters": [{ "id": "cfa-27-l1-4-c1", "name": "Financial Statement Analysis", "description": "Level I.", "syllabusVersion": "CFA 2027 Curriculum", "available": true, "subtopics": ["analysis framework", "income statements", "balance sheets", "cash flow statements", "inventories", "long-lived assets", "income taxes", "long-term liabilities", "financial reporting quality", "financial analysis techniques"] }]
+                      "chapters": [
+                        {
+                          "id": "cfa-27-l1-4-c1",
+                          "name": "Financial Statement Analysis",
+                          "description": "Level I.",
+                          "syllabusVersion": "CFA 2027 Curriculum",
+                          "available": true,
+                          "subtopics": [
+                            "analysis framework",
+                            "income statements",
+                            "balance sheets",
+                            "cash flow statements",
+                            "inventories",
+                            "long-lived assets",
+                            "income taxes",
+                            "long-term liabilities",
+                            "financial reporting quality",
+                            "financial analysis techniques"
+                          ]
+                        }
+                      ]
                     },
                     {
                       "id": "cfa-27-l1-5",
@@ -2451,7 +2972,23 @@
                       "description": "2027 naming update (formerly Corporate Issuers).",
                       "syllabusVersion": "CFA 2027 Curriculum",
                       "available": true,
-                      "chapters": [{ "id": "cfa-27-l1-5-c1", "name": "Corporate Finance (formerly Corporate Issuers)", "description": "Level I.", "syllabusVersion": "CFA 2027 Curriculum", "available": true, "subtopics": ["organizational forms", "corporate governance", "capital budgeting", "cost of capital", "capital structure", "working capital management"] }]
+                      "chapters": [
+                        {
+                          "id": "cfa-27-l1-5-c1",
+                          "name": "Corporate Finance (formerly Corporate Issuers)",
+                          "description": "Level I.",
+                          "syllabusVersion": "CFA 2027 Curriculum",
+                          "available": true,
+                          "subtopics": [
+                            "organizational forms",
+                            "corporate governance",
+                            "capital budgeting",
+                            "cost of capital",
+                            "capital structure",
+                            "working capital management"
+                          ]
+                        }
+                      ]
                     },
                     {
                       "id": "cfa-27-l1-6",
@@ -2460,7 +2997,24 @@
                       "description": "2027 naming update (formerly Equity Investments).",
                       "syllabusVersion": "CFA 2027 Curriculum",
                       "available": true,
-                      "chapters": [{ "id": "cfa-27-l1-6-c1", "name": "Equities (formerly Equity Investments)", "description": "Level I.", "syllabusVersion": "CFA 2027 Curriculum", "available": true, "subtopics": ["market organisation and structure", "security market indexes", "market efficiency", "equity securities", "company analysis", "industry analysis", "equity valuation"] }]
+                      "chapters": [
+                        {
+                          "id": "cfa-27-l1-6-c1",
+                          "name": "Equities (formerly Equity Investments)",
+                          "description": "Level I.",
+                          "syllabusVersion": "CFA 2027 Curriculum",
+                          "available": true,
+                          "subtopics": [
+                            "market organisation and structure",
+                            "security market indexes",
+                            "market efficiency",
+                            "equity securities",
+                            "company analysis",
+                            "industry analysis",
+                            "equity valuation"
+                          ]
+                        }
+                      ]
                     },
                     {
                       "id": "cfa-27-l1-7",
@@ -2469,7 +3023,23 @@
                       "description": "Bond features, valuation, yield measures, term structure, credit analysis, and markets.",
                       "syllabusVersion": "CFA 2027 Curriculum",
                       "available": true,
-                      "chapters": [{ "id": "cfa-27-l1-7-c1", "name": "Fixed Income", "description": "Level I.", "syllabusVersion": "CFA 2027 Curriculum", "available": true, "subtopics": ["bond features", "bond valuation", "yield measures", "term structure of interest rates", "credit analysis", "fixed income markets"] }]
+                      "chapters": [
+                        {
+                          "id": "cfa-27-l1-7-c1",
+                          "name": "Fixed Income",
+                          "description": "Level I.",
+                          "syllabusVersion": "CFA 2027 Curriculum",
+                          "available": true,
+                          "subtopics": [
+                            "bond features",
+                            "bond valuation",
+                            "yield measures",
+                            "term structure of interest rates",
+                            "credit analysis",
+                            "fixed income markets"
+                          ]
+                        }
+                      ]
                     },
                     {
                       "id": "cfa-27-l1-8",
@@ -2478,7 +3048,22 @@
                       "description": "2027 naming update (formerly Derivatives).",
                       "syllabusVersion": "CFA 2027 Curriculum",
                       "available": true,
-                      "chapters": [{ "id": "cfa-27-l1-8-c1", "name": "Derivatives and Risk Management (formerly Derivatives)", "description": "Level I.", "syllabusVersion": "CFA 2027 Curriculum", "available": true, "subtopics": ["derivative instruments", "forward commitments", "options", "swaps", "derivative valuation"] }]
+                      "chapters": [
+                        {
+                          "id": "cfa-27-l1-8-c1",
+                          "name": "Derivatives and Risk Management (formerly Derivatives)",
+                          "description": "Level I.",
+                          "syllabusVersion": "CFA 2027 Curriculum",
+                          "available": true,
+                          "subtopics": [
+                            "derivative instruments",
+                            "forward commitments",
+                            "options",
+                            "swaps",
+                            "derivative valuation"
+                          ]
+                        }
+                      ]
                     },
                     {
                       "id": "cfa-27-l1-9",
@@ -2487,7 +3072,23 @@
                       "description": "Real estate, private equity, hedge funds, commodities, infrastructure, and digital assets.",
                       "syllabusVersion": "CFA 2027 Curriculum",
                       "available": true,
-                      "chapters": [{ "id": "cfa-27-l1-9-c1", "name": "Alternative Investments", "description": "Level I.", "syllabusVersion": "CFA 2027 Curriculum", "available": true, "subtopics": ["real estate", "private equity", "hedge funds", "commodities", "infrastructure", "digital assets"] }]
+                      "chapters": [
+                        {
+                          "id": "cfa-27-l1-9-c1",
+                          "name": "Alternative Investments",
+                          "description": "Level I.",
+                          "syllabusVersion": "CFA 2027 Curriculum",
+                          "available": true,
+                          "subtopics": [
+                            "real estate",
+                            "private equity",
+                            "hedge funds",
+                            "commodities",
+                            "infrastructure",
+                            "digital assets"
+                          ]
+                        }
+                      ]
                     },
                     {
                       "id": "cfa-27-l1-10",
@@ -2496,11 +3097,27 @@
                       "description": "2027 naming update (formerly Portfolio Management).",
                       "syllabusVersion": "CFA 2027 Curriculum",
                       "available": true,
-                      "chapters": [{ "id": "cfa-27-l1-10-c1", "name": "Portfolio Construction (formerly Portfolio Management)", "description": "Level I.", "syllabusVersion": "CFA 2027 Curriculum", "available": true, "subtopics": ["portfolio risk and return", "diversification", "investment policy statements", "behavioural finance", "introduction to portfolio construction"] }]
+                      "chapters": [
+                        {
+                          "id": "cfa-27-l1-10-c1",
+                          "name": "Portfolio Construction (formerly Portfolio Management)",
+                          "description": "Level I.",
+                          "syllabusVersion": "CFA 2027 Curriculum",
+                          "available": true,
+                          "subtopics": [
+                            "portfolio risk and return",
+                            "diversification",
+                            "investment policy statements",
+                            "behavioural finance",
+                            "introduction to portfolio construction"
+                          ]
+                        }
+                      ]
                     }
                   ]
                 }
-              ]
+              ],
+              "comingSoon": true
             },
             {
               "id": "cfa-2027-l2",
@@ -2549,7 +3166,8 @@
                     }
                   ]
                 }
-              ]
+              ],
+              "comingSoon": true
             },
             {
               "id": "cfa-2027-l3",
@@ -2611,7 +3229,18 @@
                       "description": "Level III Specialised Pathway.",
                       "syllabusVersion": "CFA 2027 Curriculum",
                       "available": true,
-                      "chapters": [{ "id": "cfa-27-l3-pm-c1", "name": "Portfolio Management Pathway", "description": "Specialised pathway.", "syllabusVersion": "CFA 2027 Curriculum", "available": true, "subtopics": ["Portfolio Management"] }]
+                      "chapters": [
+                        {
+                          "id": "cfa-27-l3-pm-c1",
+                          "name": "Portfolio Management Pathway",
+                          "description": "Specialised pathway.",
+                          "syllabusVersion": "CFA 2027 Curriculum",
+                          "available": true,
+                          "subtopics": [
+                            "Portfolio Management"
+                          ]
+                        }
+                      ]
                     },
                     {
                       "id": "cfa-27-l3-pw",
@@ -2620,7 +3249,18 @@
                       "description": "Level III Specialised Pathway.",
                       "syllabusVersion": "CFA 2027 Curriculum",
                       "available": true,
-                      "chapters": [{ "id": "cfa-27-l3-pw-c1", "name": "Private Wealth Pathway", "description": "Specialised pathway.", "syllabusVersion": "CFA 2027 Curriculum", "available": true, "subtopics": ["Private Wealth"] }]
+                      "chapters": [
+                        {
+                          "id": "cfa-27-l3-pw-c1",
+                          "name": "Private Wealth Pathway",
+                          "description": "Specialised pathway.",
+                          "syllabusVersion": "CFA 2027 Curriculum",
+                          "available": true,
+                          "subtopics": [
+                            "Private Wealth"
+                          ]
+                        }
+                      ]
                     },
                     {
                       "id": "cfa-27-l3-pmkt",
@@ -2629,11 +3269,23 @@
                       "description": "Level III Specialised Pathway.",
                       "syllabusVersion": "CFA 2027 Curriculum",
                       "available": true,
-                      "chapters": [{ "id": "cfa-27-l3-pmkt-c1", "name": "Private Markets Pathway", "description": "Specialised pathway.", "syllabusVersion": "CFA 2027 Curriculum", "available": true, "subtopics": ["Private Markets"] }]
+                      "chapters": [
+                        {
+                          "id": "cfa-27-l3-pmkt-c1",
+                          "name": "Private Markets Pathway",
+                          "description": "Specialised pathway.",
+                          "syllabusVersion": "CFA 2027 Curriculum",
+                          "available": true,
+                          "subtopics": [
+                            "Private Markets"
+                          ]
+                        }
+                      ]
                     }
                   ]
                 }
-              ]
+              ],
+              "comingSoon": true
             }
           ]
         },
@@ -2667,7 +3319,22 @@
                       "description": "Ethics, Code of Ethics, Standards of Professional Conduct, and application.",
                       "syllabusVersion": "CFA 2026 Curriculum",
                       "available": true,
-                      "chapters": [{ "id": "cfa-26-l1-1-c1", "name": "Ethical and Professional Standards", "description": "Level I.", "syllabusVersion": "CFA 2026 Curriculum", "available": true, "subtopics": ["ethics and trust", "Code of Ethics", "Standards of Professional Conduct", "Guidance for Standards", "Application of the Standards"] }]
+                      "chapters": [
+                        {
+                          "id": "cfa-26-l1-1-c1",
+                          "name": "Ethical and Professional Standards",
+                          "description": "Level I.",
+                          "syllabusVersion": "CFA 2026 Curriculum",
+                          "available": true,
+                          "subtopics": [
+                            "ethics and trust",
+                            "Code of Ethics",
+                            "Standards of Professional Conduct",
+                            "Guidance for Standards",
+                            "Application of the Standards"
+                          ]
+                        }
+                      ]
                     },
                     {
                       "id": "cfa-26-l1-2",
@@ -2676,7 +3343,26 @@
                       "description": "Rates, TVM, probability, hypothesis testing, linear regression, and FinTech.",
                       "syllabusVersion": "CFA 2026 Curriculum",
                       "available": true,
-                      "chapters": [{ "id": "cfa-26-l1-2-c1", "name": "Quantitative Methods", "description": "Level I.", "syllabusVersion": "CFA 2026 Curriculum", "available": true, "subtopics": ["rates and returns", "time value of money", "statistical measures", "probability", "probability distributions", "sampling and estimation", "hypothesis testing", "introduction to linear regression", "big data and FinTech applications"] }]
+                      "chapters": [
+                        {
+                          "id": "cfa-26-l1-2-c1",
+                          "name": "Quantitative Methods",
+                          "description": "Level I.",
+                          "syllabusVersion": "CFA 2026 Curriculum",
+                          "available": true,
+                          "subtopics": [
+                            "rates and returns",
+                            "time value of money",
+                            "statistical measures",
+                            "probability",
+                            "probability distributions",
+                            "sampling and estimation",
+                            "hypothesis testing",
+                            "introduction to linear regression",
+                            "big data and FinTech applications"
+                          ]
+                        }
+                      ]
                     },
                     {
                       "id": "cfa-26-l1-3",
@@ -2685,7 +3371,25 @@
                       "description": "Supply and demand, market structures, business cycles, policy, geopolitics, trade, and FX.",
                       "syllabusVersion": "CFA 2026 Curriculum",
                       "available": true,
-                      "chapters": [{ "id": "cfa-26-l1-3-c1", "name": "Economics", "description": "Level I.", "syllabusVersion": "CFA 2026 Curriculum", "available": true, "subtopics": ["supply and demand", "the firm and market structures", "business cycles", "monetary policy", "fiscal policy", "geopolitics", "international trade", "currency exchange rates"] }]
+                      "chapters": [
+                        {
+                          "id": "cfa-26-l1-3-c1",
+                          "name": "Economics",
+                          "description": "Level I.",
+                          "syllabusVersion": "CFA 2026 Curriculum",
+                          "available": true,
+                          "subtopics": [
+                            "supply and demand",
+                            "the firm and market structures",
+                            "business cycles",
+                            "monetary policy",
+                            "fiscal policy",
+                            "geopolitics",
+                            "international trade",
+                            "currency exchange rates"
+                          ]
+                        }
+                      ]
                     },
                     {
                       "id": "cfa-26-l1-4",
@@ -2694,7 +3398,27 @@
                       "description": "Income statements, balance sheets, cash flows, inventories, taxes, debt, and reporting quality.",
                       "syllabusVersion": "CFA 2026 Curriculum",
                       "available": true,
-                      "chapters": [{ "id": "cfa-26-l1-4-c1", "name": "Financial Statement Analysis", "description": "Level I.", "syllabusVersion": "CFA 2026 Curriculum", "available": true, "subtopics": ["analysis framework", "income statements", "balance sheets", "cash flow statements", "inventories", "long-lived assets", "income taxes", "long-term liabilities", "financial reporting quality", "financial analysis techniques"] }]
+                      "chapters": [
+                        {
+                          "id": "cfa-26-l1-4-c1",
+                          "name": "Financial Statement Analysis",
+                          "description": "Level I.",
+                          "syllabusVersion": "CFA 2026 Curriculum",
+                          "available": true,
+                          "subtopics": [
+                            "analysis framework",
+                            "income statements",
+                            "balance sheets",
+                            "cash flow statements",
+                            "inventories",
+                            "long-lived assets",
+                            "income taxes",
+                            "long-term liabilities",
+                            "financial reporting quality",
+                            "financial analysis techniques"
+                          ]
+                        }
+                      ]
                     },
                     {
                       "id": "cfa-26-l1-5",
@@ -2703,7 +3427,23 @@
                       "description": "Organizational forms, governance, capital budgeting, cost of capital, and working capital.",
                       "syllabusVersion": "CFA 2026 Curriculum",
                       "available": true,
-                      "chapters": [{ "id": "cfa-26-l1-5-c1", "name": "Corporate Issuers", "description": "Level I.", "syllabusVersion": "CFA 2026 Curriculum", "available": true, "subtopics": ["organizational forms", "corporate governance", "capital budgeting", "cost of capital", "capital structure", "working capital management"] }]
+                      "chapters": [
+                        {
+                          "id": "cfa-26-l1-5-c1",
+                          "name": "Corporate Issuers",
+                          "description": "Level I.",
+                          "syllabusVersion": "CFA 2026 Curriculum",
+                          "available": true,
+                          "subtopics": [
+                            "organizational forms",
+                            "corporate governance",
+                            "capital budgeting",
+                            "cost of capital",
+                            "capital structure",
+                            "working capital management"
+                          ]
+                        }
+                      ]
                     },
                     {
                       "id": "cfa-26-l1-6",
@@ -2712,7 +3452,24 @@
                       "description": "Market organisation, indexes, efficiency, equity securities, company/industry analysis, and valuation.",
                       "syllabusVersion": "CFA 2026 Curriculum",
                       "available": true,
-                      "chapters": [{ "id": "cfa-26-l1-6-c1", "name": "Equity Investments", "description": "Level I.", "syllabusVersion": "CFA 2026 Curriculum", "available": true, "subtopics": ["market organisation and structure", "security market indexes", "market efficiency", "equity securities", "company analysis", "industry analysis", "equity valuation"] }]
+                      "chapters": [
+                        {
+                          "id": "cfa-26-l1-6-c1",
+                          "name": "Equity Investments",
+                          "description": "Level I.",
+                          "syllabusVersion": "CFA 2026 Curriculum",
+                          "available": true,
+                          "subtopics": [
+                            "market organisation and structure",
+                            "security market indexes",
+                            "market efficiency",
+                            "equity securities",
+                            "company analysis",
+                            "industry analysis",
+                            "equity valuation"
+                          ]
+                        }
+                      ]
                     },
                     {
                       "id": "cfa-26-l1-7",
@@ -2721,7 +3478,23 @@
                       "description": "Bond features, valuation, yield measures, term structure, credit analysis, and markets.",
                       "syllabusVersion": "CFA 2026 Curriculum",
                       "available": true,
-                      "chapters": [{ "id": "cfa-26-l1-7-c1", "name": "Fixed Income", "description": "Level I.", "syllabusVersion": "CFA 2026 Curriculum", "available": true, "subtopics": ["bond features", "bond valuation", "yield measures", "term structure of interest rates", "credit analysis", "fixed income markets"] }]
+                      "chapters": [
+                        {
+                          "id": "cfa-26-l1-7-c1",
+                          "name": "Fixed Income",
+                          "description": "Level I.",
+                          "syllabusVersion": "CFA 2026 Curriculum",
+                          "available": true,
+                          "subtopics": [
+                            "bond features",
+                            "bond valuation",
+                            "yield measures",
+                            "term structure of interest rates",
+                            "credit analysis",
+                            "fixed income markets"
+                          ]
+                        }
+                      ]
                     },
                     {
                       "id": "cfa-26-l1-8",
@@ -2730,7 +3503,22 @@
                       "description": "Derivative instruments, forward commitments, options, swaps, and valuation.",
                       "syllabusVersion": "CFA 2026 Curriculum",
                       "available": true,
-                      "chapters": [{ "id": "cfa-26-l1-8-c1", "name": "Derivatives", "description": "Level I.", "syllabusVersion": "CFA 2026 Curriculum", "available": true, "subtopics": ["derivative instruments", "forward commitments", "options", "swaps", "derivative valuation"] }]
+                      "chapters": [
+                        {
+                          "id": "cfa-26-l1-8-c1",
+                          "name": "Derivatives",
+                          "description": "Level I.",
+                          "syllabusVersion": "CFA 2026 Curriculum",
+                          "available": true,
+                          "subtopics": [
+                            "derivative instruments",
+                            "forward commitments",
+                            "options",
+                            "swaps",
+                            "derivative valuation"
+                          ]
+                        }
+                      ]
                     },
                     {
                       "id": "cfa-26-l1-9",
@@ -2739,7 +3527,23 @@
                       "description": "Real estate, private equity, hedge funds, commodities, infrastructure, and digital assets.",
                       "syllabusVersion": "CFA 2026 Curriculum",
                       "available": true,
-                      "chapters": [{ "id": "cfa-26-l1-9-c1", "name": "Alternative Investments", "description": "Level I.", "syllabusVersion": "CFA 2026 Curriculum", "available": true, "subtopics": ["real estate", "private equity", "hedge funds", "commodities", "infrastructure", "digital assets"] }]
+                      "chapters": [
+                        {
+                          "id": "cfa-26-l1-9-c1",
+                          "name": "Alternative Investments",
+                          "description": "Level I.",
+                          "syllabusVersion": "CFA 2026 Curriculum",
+                          "available": true,
+                          "subtopics": [
+                            "real estate",
+                            "private equity",
+                            "hedge funds",
+                            "commodities",
+                            "infrastructure",
+                            "digital assets"
+                          ]
+                        }
+                      ]
                     },
                     {
                       "id": "cfa-26-l1-10",
@@ -2748,11 +3552,27 @@
                       "description": "Portfolio risk/return, diversification, IPS, behavioural finance, and portfolio construction.",
                       "syllabusVersion": "CFA 2026 Curriculum",
                       "available": true,
-                      "chapters": [{ "id": "cfa-26-l1-10-c1", "name": "Portfolio Management", "description": "Level I.", "syllabusVersion": "CFA 2026 Curriculum", "available": true, "subtopics": ["portfolio risk and return", "diversification", "investment policy statements", "behavioural finance", "introduction to portfolio construction"] }]
+                      "chapters": [
+                        {
+                          "id": "cfa-26-l1-10-c1",
+                          "name": "Portfolio Management",
+                          "description": "Level I.",
+                          "syllabusVersion": "CFA 2026 Curriculum",
+                          "available": true,
+                          "subtopics": [
+                            "portfolio risk and return",
+                            "diversification",
+                            "investment policy statements",
+                            "behavioural finance",
+                            "introduction to portfolio construction"
+                          ]
+                        }
+                      ]
                     }
                   ]
                 }
-              ]
+              ],
+              "comingSoon": true
             },
             {
               "id": "cfa-2026-l2",
@@ -2801,7 +3621,8 @@
                     }
                   ]
                 }
-              ]
+              ],
+              "comingSoon": true
             },
             {
               "id": "cfa-2026-l3",
@@ -2862,7 +3683,18 @@
                       "description": "Level III Specialised Pathway.",
                       "syllabusVersion": "CFA 2026 Curriculum",
                       "available": true,
-                      "chapters": [{ "id": "cfa-26-l3-pm-c1", "name": "Portfolio Management Pathway", "description": "Specialised pathway.", "syllabusVersion": "CFA 2026 Curriculum", "available": true, "subtopics": ["Portfolio Management"] }]
+                      "chapters": [
+                        {
+                          "id": "cfa-26-l3-pm-c1",
+                          "name": "Portfolio Management Pathway",
+                          "description": "Specialised pathway.",
+                          "syllabusVersion": "CFA 2026 Curriculum",
+                          "available": true,
+                          "subtopics": [
+                            "Portfolio Management"
+                          ]
+                        }
+                      ]
                     },
                     {
                       "id": "cfa-26-l3-pw",
@@ -2871,7 +3703,18 @@
                       "description": "Level III Specialised Pathway.",
                       "syllabusVersion": "CFA 2026 Curriculum",
                       "available": true,
-                      "chapters": [{ "id": "cfa-26-l3-pw-c1", "name": "Private Wealth Pathway", "description": "Specialised pathway.", "syllabusVersion": "CFA 2026 Curriculum", "available": true, "subtopics": ["Private Wealth"] }]
+                      "chapters": [
+                        {
+                          "id": "cfa-26-l3-pw-c1",
+                          "name": "Private Wealth Pathway",
+                          "description": "Specialised pathway.",
+                          "syllabusVersion": "CFA 2026 Curriculum",
+                          "available": true,
+                          "subtopics": [
+                            "Private Wealth"
+                          ]
+                        }
+                      ]
                     },
                     {
                       "id": "cfa-26-l3-pmkt",
@@ -2880,15 +3723,28 @@
                       "description": "Level III Specialised Pathway.",
                       "syllabusVersion": "CFA 2026 Curriculum",
                       "available": true,
-                      "chapters": [{ "id": "cfa-26-l3-pmkt-c1", "name": "Private Markets Pathway", "description": "Specialised pathway.", "syllabusVersion": "CFA 2026 Curriculum", "available": true, "subtopics": ["Private Markets"] }]
+                      "chapters": [
+                        {
+                          "id": "cfa-26-l3-pmkt-c1",
+                          "name": "Private Markets Pathway",
+                          "description": "Specialised pathway.",
+                          "syllabusVersion": "CFA 2026 Curriculum",
+                          "available": true,
+                          "subtopics": [
+                            "Private Markets"
+                          ]
+                        }
+                      ]
                     }
                   ]
                 }
-              ]
+              ],
+              "comingSoon": true
             }
           ]
         }
-      ]
+      ],
+      "comingSoon": true
     },
     {
       "id": "acca",
@@ -2938,7 +3794,25 @@
                       "description": "Business organisations, environment, functions, governance, accounting/finance, leadership, and ethics.",
                       "syllabusVersion": "ACCA Existing Structure",
                       "available": true,
-                      "chapters": [{ "id": "acca-bt-c1", "name": "BT Syllabus Chapters", "description": "Complete BT coverage.", "syllabusVersion": "ACCA Existing Structure", "available": true, "subtopics": ["business organisations and structure", "business environment", "business functions", "organisation culture and governance", "accounting and finance functions", "leadership and management", "personal effectiveness", "professional ethics"] }]
+                      "chapters": [
+                        {
+                          "id": "acca-bt-c1",
+                          "name": "BT Syllabus Chapters",
+                          "description": "Complete BT coverage.",
+                          "syllabusVersion": "ACCA Existing Structure",
+                          "available": true,
+                          "subtopics": [
+                            "business organisations and structure",
+                            "business environment",
+                            "business functions",
+                            "organisation culture and governance",
+                            "accounting and finance functions",
+                            "leadership and management",
+                            "personal effectiveness",
+                            "professional ethics"
+                          ]
+                        }
+                      ]
                     },
                     {
                       "id": "acca-ma",
@@ -2947,7 +3821,27 @@
                       "description": "Management information, costing techniques, ABC, budgeting, standard costing, variance analysis, and performance.",
                       "syllabusVersion": "ACCA Existing Structure",
                       "available": true,
-                      "chapters": [{ "id": "acca-ma-c1", "name": "MA Syllabus Chapters", "description": "Complete MA coverage.", "syllabusVersion": "ACCA Existing Structure", "available": true, "subtopics": ["management information", "data analysis and statistical techniques", "cost accounting techniques", "cost classification", "absorption and marginal costing", "ABC", "budgeting", "standard costing", "variance analysis", "performance measurement"] }]
+                      "chapters": [
+                        {
+                          "id": "acca-ma-c1",
+                          "name": "MA Syllabus Chapters",
+                          "description": "Complete MA coverage.",
+                          "syllabusVersion": "ACCA Existing Structure",
+                          "available": true,
+                          "subtopics": [
+                            "management information",
+                            "data analysis and statistical techniques",
+                            "cost accounting techniques",
+                            "cost classification",
+                            "absorption and marginal costing",
+                            "ABC",
+                            "budgeting",
+                            "standard costing",
+                            "variance analysis",
+                            "performance measurement"
+                          ]
+                        }
+                      ]
                     },
                     {
                       "id": "acca-fa",
@@ -2956,11 +3850,36 @@
                       "description": "Accounting principles, double-entry, trial balance, inventory, non-current assets, reconciliations, and financial statements.",
                       "syllabusVersion": "ACCA Existing Structure",
                       "available": true,
-                      "chapters": [{ "id": "acca-fa-c1", "name": "FA Syllabus Chapters", "description": "Complete FA coverage.", "syllabusVersion": "ACCA Existing Structure", "available": true, "subtopics": ["accounting principles and concepts", "regulatory framework", "accounting systems", "double-entry bookkeeping", "trial balance", "accruals and prepayments", "inventory", "non-current assets", "depreciation", "receivables and payables", "bank reconciliation", "control accounts", "preparation of financial statements", "incomplete records"] }]
+                      "chapters": [
+                        {
+                          "id": "acca-fa-c1",
+                          "name": "FA Syllabus Chapters",
+                          "description": "Complete FA coverage.",
+                          "syllabusVersion": "ACCA Existing Structure",
+                          "available": true,
+                          "subtopics": [
+                            "accounting principles and concepts",
+                            "regulatory framework",
+                            "accounting systems",
+                            "double-entry bookkeeping",
+                            "trial balance",
+                            "accruals and prepayments",
+                            "inventory",
+                            "non-current assets",
+                            "depreciation",
+                            "receivables and payables",
+                            "bank reconciliation",
+                            "control accounts",
+                            "preparation of financial statements",
+                            "incomplete records"
+                          ]
+                        }
+                      ]
                     }
                   ]
                 }
-              ]
+              ],
+              "comingSoon": true
             },
             {
               "id": "acca-old-l2",
@@ -2984,7 +3903,24 @@
                       "description": "Legal systems, international trade, company formation, capital, insolvency, and fraudulent behaviour.",
                       "syllabusVersion": "ACCA Existing Structure",
                       "available": true,
-                      "chapters": [{ "id": "acca-lw-c1", "name": "LW Syllabus Chapters", "description": "Complete LW coverage.", "syllabusVersion": "ACCA Existing Structure", "available": true, "subtopics": ["essential elements of legal systems", "international business transactions", "formation and constitution of business organisations", "capital and financing", "management and administration", "insolvency and administration", "fraudulent and criminal behaviour"] }]
+                      "chapters": [
+                        {
+                          "id": "acca-lw-c1",
+                          "name": "LW Syllabus Chapters",
+                          "description": "Complete LW coverage.",
+                          "syllabusVersion": "ACCA Existing Structure",
+                          "available": true,
+                          "subtopics": [
+                            "essential elements of legal systems",
+                            "international business transactions",
+                            "formation and constitution of business organisations",
+                            "capital and financing",
+                            "management and administration",
+                            "insolvency and administration",
+                            "fraudulent and criminal behaviour"
+                          ]
+                        }
+                      ]
                     },
                     {
                       "id": "acca-pm",
@@ -2993,7 +3929,24 @@
                       "description": "MIS, specialist costing, decision-making, budgeting, variance analysis, performance control, and transfer pricing.",
                       "syllabusVersion": "ACCA Existing Structure",
                       "available": true,
-                      "chapters": [{ "id": "acca-pm-c1", "name": "PM Syllabus Chapters", "description": "Complete PM coverage.", "syllabusVersion": "ACCA Existing Structure", "available": true, "subtopics": ["management information systems", "specialist cost and management accounting techniques", "decision-making techniques", "budgeting and control", "standard costing and variance analysis", "performance measurement and control", "divisional performance and transfer pricing"] }]
+                      "chapters": [
+                        {
+                          "id": "acca-pm-c1",
+                          "name": "PM Syllabus Chapters",
+                          "description": "Complete PM coverage.",
+                          "syllabusVersion": "ACCA Existing Structure",
+                          "available": true,
+                          "subtopics": [
+                            "management information systems",
+                            "specialist cost and management accounting techniques",
+                            "decision-making techniques",
+                            "budgeting and control",
+                            "standard costing and variance analysis",
+                            "performance measurement and control",
+                            "divisional performance and transfer pricing"
+                          ]
+                        }
+                      ]
                     },
                     {
                       "id": "acca-tx",
@@ -3003,7 +3956,26 @@
                       "syllabusVersion": "ACCA Existing Structure",
                       "available": true,
                       "note": "Variant-specific: UK, India (where available), and other ACCA tax jurisdictions.",
-                      "chapters": [{ "id": "acca-tx-c1", "name": "TX Syllabus Chapters (UK / India / Other Variants)", "description": "Complete TX coverage.", "syllabusVersion": "ACCA Existing Structure", "available": true, "subtopics": ["tax system and administration", "income tax", "corporation tax", "capital gains tax", "inheritance tax", "national insurance contributions", "VAT", "tax computations", "tax planning and compliance"] }]
+                      "chapters": [
+                        {
+                          "id": "acca-tx-c1",
+                          "name": "TX Syllabus Chapters (UK / India / Other Variants)",
+                          "description": "Complete TX coverage.",
+                          "syllabusVersion": "ACCA Existing Structure",
+                          "available": true,
+                          "subtopics": [
+                            "tax system and administration",
+                            "income tax",
+                            "corporation tax",
+                            "capital gains tax",
+                            "inheritance tax",
+                            "national insurance contributions",
+                            "VAT",
+                            "tax computations",
+                            "tax planning and compliance"
+                          ]
+                        }
+                      ]
                     },
                     {
                       "id": "acca-fr",
@@ -3012,7 +3984,27 @@
                       "description": "Framework, financial statements, consolidations, associates, ratio interpretation, revenue, leases, and instruments.",
                       "syllabusVersion": "ACCA Existing Structure",
                       "available": true,
-                      "chapters": [{ "id": "acca-fr-c1", "name": "FR Syllabus Chapters", "description": "Complete FR coverage.", "syllabusVersion": "ACCA Existing Structure", "available": true, "subtopics": ["conceptual and regulatory framework", "accounting for transactions", "preparation of financial statements", "statements of cash flows", "consolidated financial statements", "associates and joint arrangements", "interpretation of financial statements", "revenue recognition", "leases", "financial instruments"] }]
+                      "chapters": [
+                        {
+                          "id": "acca-fr-c1",
+                          "name": "FR Syllabus Chapters",
+                          "description": "Complete FR coverage.",
+                          "syllabusVersion": "ACCA Existing Structure",
+                          "available": true,
+                          "subtopics": [
+                            "conceptual and regulatory framework",
+                            "accounting for transactions",
+                            "preparation of financial statements",
+                            "statements of cash flows",
+                            "consolidated financial statements",
+                            "associates and joint arrangements",
+                            "interpretation of financial statements",
+                            "revenue recognition",
+                            "leases",
+                            "financial instruments"
+                          ]
+                        }
+                      ]
                     },
                     {
                       "id": "acca-aa",
@@ -3021,7 +4013,26 @@
                       "description": "Audit framework, risk assessment, internal control, evidence, sampling, documentation, reporting, and ethics.",
                       "syllabusVersion": "ACCA Existing Structure",
                       "available": true,
-                      "chapters": [{ "id": "acca-aa-c1", "name": "AA Syllabus Chapters", "description": "Complete AA coverage.", "syllabusVersion": "ACCA Existing Structure", "available": true, "subtopics": ["audit framework and regulation", "planning and risk assessment", "internal control", "audit evidence", "audit procedures", "audit sampling", "audit documentation", "audit reporting", "professional ethics"] }]
+                      "chapters": [
+                        {
+                          "id": "acca-aa-c1",
+                          "name": "AA Syllabus Chapters",
+                          "description": "Complete AA coverage.",
+                          "syllabusVersion": "ACCA Existing Structure",
+                          "available": true,
+                          "subtopics": [
+                            "audit framework and regulation",
+                            "planning and risk assessment",
+                            "internal control",
+                            "audit evidence",
+                            "audit procedures",
+                            "audit sampling",
+                            "audit documentation",
+                            "audit reporting",
+                            "professional ethics"
+                          ]
+                        }
+                      ]
                     },
                     {
                       "id": "acca-fm",
@@ -3030,11 +4041,31 @@
                       "description": "FM function, markets, investment appraisal, business finance, cost of capital, valuation, risk, and working capital.",
                       "syllabusVersion": "ACCA Existing Structure",
                       "available": true,
-                      "chapters": [{ "id": "acca-fm-c1", "name": "FM Syllabus Chapters", "description": "Complete FM coverage.", "syllabusVersion": "ACCA Existing Structure", "available": true, "subtopics": ["financial management function", "financial markets", "investment appraisal", "business finance", "cost of capital", "business valuation", "risk management", "working capital management", "dividend policy"] }]
+                      "chapters": [
+                        {
+                          "id": "acca-fm-c1",
+                          "name": "FM Syllabus Chapters",
+                          "description": "Complete FM coverage.",
+                          "syllabusVersion": "ACCA Existing Structure",
+                          "available": true,
+                          "subtopics": [
+                            "financial management function",
+                            "financial markets",
+                            "investment appraisal",
+                            "business finance",
+                            "cost of capital",
+                            "business valuation",
+                            "risk management",
+                            "working capital management",
+                            "dividend policy"
+                          ]
+                        }
+                      ]
                     }
                   ]
                 }
-              ]
+              ],
+              "comingSoon": true
             },
             {
               "id": "acca-old-l3",
@@ -3059,7 +4090,28 @@
                       "syllabusVersion": "ACCA Existing Structure",
                       "available": true,
                       "isCompulsory": true,
-                      "chapters": [{ "id": "acca-sbl-c1", "name": "SBL Syllabus Chapters", "description": "Complete SBL coverage.", "syllabusVersion": "ACCA Existing Structure", "available": true, "subtopics": ["leadership", "governance", "strategy", "risk management", "organisational control", "technology and data analytics", "organisational culture", "change management", "project management", "professional skills", "integrated case studies"] }]
+                      "chapters": [
+                        {
+                          "id": "acca-sbl-c1",
+                          "name": "SBL Syllabus Chapters",
+                          "description": "Complete SBL coverage.",
+                          "syllabusVersion": "ACCA Existing Structure",
+                          "available": true,
+                          "subtopics": [
+                            "leadership",
+                            "governance",
+                            "strategy",
+                            "risk management",
+                            "organisational control",
+                            "technology and data analytics",
+                            "organisational culture",
+                            "change management",
+                            "project management",
+                            "professional skills",
+                            "integrated case studies"
+                          ]
+                        }
+                      ]
                     },
                     {
                       "id": "acca-sbr",
@@ -3069,7 +4121,29 @@
                       "syllabusVersion": "ACCA Existing Structure",
                       "available": true,
                       "isCompulsory": true,
-                      "chapters": [{ "id": "acca-sbr-c1", "name": "SBR Syllabus Chapters", "description": "Complete SBR coverage.", "syllabusVersion": "ACCA Existing Structure", "available": true, "subtopics": ["professional and ethical duties", "financial reporting framework", "revenue recognition", "non-current assets", "leases", "financial instruments", "employee benefits", "income taxes", "group accounting", "foreign currency transactions", "reporting performance", "sustainability and integrated reporting"] }]
+                      "chapters": [
+                        {
+                          "id": "acca-sbr-c1",
+                          "name": "SBR Syllabus Chapters",
+                          "description": "Complete SBR coverage.",
+                          "syllabusVersion": "ACCA Existing Structure",
+                          "available": true,
+                          "subtopics": [
+                            "professional and ethical duties",
+                            "financial reporting framework",
+                            "revenue recognition",
+                            "non-current assets",
+                            "leases",
+                            "financial instruments",
+                            "employee benefits",
+                            "income taxes",
+                            "group accounting",
+                            "foreign currency transactions",
+                            "reporting performance",
+                            "sustainability and integrated reporting"
+                          ]
+                        }
+                      ]
                     }
                   ]
                 },
@@ -3091,7 +4165,25 @@
                       "description": "Financial strategy, investment appraisal, M&A, reconstruction, treasury, risk, international FM, and valuation.",
                       "syllabusVersion": "ACCA Existing Structure",
                       "available": true,
-                      "chapters": [{ "id": "acca-afm-c1", "name": "AFM Syllabus Chapters", "description": "Complete AFM coverage.", "syllabusVersion": "ACCA Existing Structure", "available": true, "subtopics": ["financial strategy", "advanced investment appraisal", "acquisitions and mergers", "corporate reconstruction", "treasury management", "risk management", "international financial management", "business valuation"] }]
+                      "chapters": [
+                        {
+                          "id": "acca-afm-c1",
+                          "name": "AFM Syllabus Chapters",
+                          "description": "Complete AFM coverage.",
+                          "syllabusVersion": "ACCA Existing Structure",
+                          "available": true,
+                          "subtopics": [
+                            "financial strategy",
+                            "advanced investment appraisal",
+                            "acquisitions and mergers",
+                            "corporate reconstruction",
+                            "treasury management",
+                            "risk management",
+                            "international financial management",
+                            "business valuation"
+                          ]
+                        }
+                      ]
                     },
                     {
                       "id": "acca-apm",
@@ -3100,7 +4192,25 @@
                       "description": "Strategic performance management, measurement systems, budgeting, divisional performance, transfer pricing, and evaluation.",
                       "syllabusVersion": "ACCA Existing Structure",
                       "available": true,
-                      "chapters": [{ "id": "acca-apm-c1", "name": "APM Syllabus Chapters", "description": "Complete APM coverage.", "syllabusVersion": "ACCA Existing Structure", "available": true, "subtopics": ["strategic performance management", "performance measurement systems", "strategic planning", "budgeting and control", "divisional performance", "transfer pricing", "performance evaluation", "emerging performance management issues"] }]
+                      "chapters": [
+                        {
+                          "id": "acca-apm-c1",
+                          "name": "APM Syllabus Chapters",
+                          "description": "Complete APM coverage.",
+                          "syllabusVersion": "ACCA Existing Structure",
+                          "available": true,
+                          "subtopics": [
+                            "strategic performance management",
+                            "performance measurement systems",
+                            "strategic planning",
+                            "budgeting and control",
+                            "divisional performance",
+                            "transfer pricing",
+                            "performance evaluation",
+                            "emerging performance management issues"
+                          ]
+                        }
+                      ]
                     },
                     {
                       "id": "acca-atx",
@@ -3109,7 +4219,25 @@
                       "description": "Advanced tax planning, income tax, corporation tax, capital gains, inheritance tax, international tax, and ethics.",
                       "syllabusVersion": "ACCA Existing Structure",
                       "available": true,
-                      "chapters": [{ "id": "acca-atx-c1", "name": "ATX Syllabus Chapters", "description": "Complete ATX coverage.", "syllabusVersion": "ACCA Existing Structure", "available": true, "subtopics": ["advanced tax planning", "income tax", "corporation tax", "capital gains tax", "inheritance tax", "international taxation", "tax administration", "tax compliance and ethics"] }]
+                      "chapters": [
+                        {
+                          "id": "acca-atx-c1",
+                          "name": "ATX Syllabus Chapters",
+                          "description": "Complete ATX coverage.",
+                          "syllabusVersion": "ACCA Existing Structure",
+                          "available": true,
+                          "subtopics": [
+                            "advanced tax planning",
+                            "income tax",
+                            "corporation tax",
+                            "capital gains tax",
+                            "inheritance tax",
+                            "international taxation",
+                            "tax administration",
+                            "tax compliance and ethics"
+                          ]
+                        }
+                      ]
                     },
                     {
                       "id": "acca-aaa",
@@ -3118,11 +4246,32 @@
                       "description": "Regulatory environment, ethics, audit planning, risk, group audits, due diligence, forensic audits, and reporting.",
                       "syllabusVersion": "ACCA Existing Structure",
                       "available": true,
-                      "chapters": [{ "id": "acca-aaa-c1", "name": "AAA Syllabus Chapters", "description": "Complete AAA coverage.", "syllabusVersion": "ACCA Existing Structure", "available": true, "subtopics": ["regulatory environment", "professional ethics", "audit planning", "audit risk", "group audits", "due diligence", "forensic audits", "audit reporting", "assurance engagements", "professional judgement"] }]
+                      "chapters": [
+                        {
+                          "id": "acca-aaa-c1",
+                          "name": "AAA Syllabus Chapters",
+                          "description": "Complete AAA coverage.",
+                          "syllabusVersion": "ACCA Existing Structure",
+                          "available": true,
+                          "subtopics": [
+                            "regulatory environment",
+                            "professional ethics",
+                            "audit planning",
+                            "audit risk",
+                            "group audits",
+                            "due diligence",
+                            "forensic audits",
+                            "audit reporting",
+                            "assurance engagements",
+                            "professional judgement"
+                          ]
+                        }
+                      ]
                     }
                   ]
                 }
-              ]
+              ],
+              "comingSoon": true
             }
           ]
         },
@@ -3154,12 +4303,70 @@
                   "selectionRule": "optional-any",
                   "selectionBadge": "Where Required",
                   "subjects": [
-                    { "id": "acca-27-f1", "code": "F1", "name": "Accounts Preparation", "description": "Foundations entry route.", "syllabusVersion": "ACCA New 2027 Structure", "available": true, "chapters": [{ "id": "acca-27-f1-c1", "name": "F1 – Accounts Preparation", "description": "Entry route.", "syllabusVersion": "ACCA New 2027 Structure", "available": true, "subtopics": ["Accounts Preparation"] }] },
-                    { "id": "acca-27-f2", "code": "F2", "name": "Management Information and Costing", "description": "Foundations entry route.", "syllabusVersion": "ACCA New 2027 Structure", "available": true, "chapters": [{ "id": "acca-27-f2-c1", "name": "F2 – Management Information and Costing", "description": "Entry route.", "syllabusVersion": "ACCA New 2027 Structure", "available": true, "subtopics": ["Management Information and Costing"] }] },
-                    { "id": "acca-27-f3", "code": "F3", "name": "Decision Making with Data", "description": "Foundations entry route.", "syllabusVersion": "ACCA New 2027 Structure", "available": true, "chapters": [{ "id": "acca-27-f3-c1", "name": "F3 – Decision Making with Data", "description": "Entry route.", "syllabusVersion": "ACCA New 2027 Structure", "available": true, "subtopics": ["Decision Making with Data"] }] }
+                    {
+                      "id": "acca-27-f1",
+                      "code": "F1",
+                      "name": "Accounts Preparation",
+                      "description": "Foundations entry route.",
+                      "syllabusVersion": "ACCA New 2027 Structure",
+                      "available": true,
+                      "chapters": [
+                        {
+                          "id": "acca-27-f1-c1",
+                          "name": "F1 – Accounts Preparation",
+                          "description": "Entry route.",
+                          "syllabusVersion": "ACCA New 2027 Structure",
+                          "available": true,
+                          "subtopics": [
+                            "Accounts Preparation"
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "id": "acca-27-f2",
+                      "code": "F2",
+                      "name": "Management Information and Costing",
+                      "description": "Foundations entry route.",
+                      "syllabusVersion": "ACCA New 2027 Structure",
+                      "available": true,
+                      "chapters": [
+                        {
+                          "id": "acca-27-f2-c1",
+                          "name": "F2 – Management Information and Costing",
+                          "description": "Entry route.",
+                          "syllabusVersion": "ACCA New 2027 Structure",
+                          "available": true,
+                          "subtopics": [
+                            "Management Information and Costing"
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "id": "acca-27-f3",
+                      "code": "F3",
+                      "name": "Decision Making with Data",
+                      "description": "Foundations entry route.",
+                      "syllabusVersion": "ACCA New 2027 Structure",
+                      "available": true,
+                      "chapters": [
+                        {
+                          "id": "acca-27-f3-c1",
+                          "name": "F3 – Decision Making with Data",
+                          "description": "Entry route.",
+                          "syllabusVersion": "ACCA New 2027 Structure",
+                          "available": true,
+                          "subtopics": [
+                            "Decision Making with Data"
+                          ]
+                        }
+                      ]
+                    }
                   ]
                 }
-              ]
+              ],
+              "comingSoon": true
             },
             {
               "id": "acca-27-knowledge",
@@ -3176,12 +4383,70 @@
                   "available": true,
                   "selectionRule": "compulsory",
                   "subjects": [
-                    { "id": "acca-27-k1", "code": "K1", "name": "Financial Accounting", "description": "2027 Knowledge level.", "syllabusVersion": "ACCA New 2027 Structure", "available": true, "chapters": [{ "id": "acca-27-k1-c1", "name": "K1 – Financial Accounting", "description": "Knowledge level.", "syllabusVersion": "ACCA New 2027 Structure", "available": true, "subtopics": ["Financial Accounting"] }] },
-                    { "id": "acca-27-k2", "code": "K2", "name": "Management Accounting", "description": "2027 Knowledge level.", "syllabusVersion": "ACCA New 2027 Structure", "available": true, "chapters": [{ "id": "acca-27-k2-c1", "name": "K2 – Management Accounting", "description": "Knowledge level.", "syllabusVersion": "ACCA New 2027 Structure", "available": true, "subtopics": ["Management Accounting"] }] },
-                    { "id": "acca-27-k3", "code": "K3", "name": "Business Law", "description": "2027 Knowledge level.", "syllabusVersion": "ACCA New 2027 Structure", "available": true, "chapters": [{ "id": "acca-27-k3-c1", "name": "K3 – Business Law", "description": "Knowledge level.", "syllabusVersion": "ACCA New 2027 Structure", "available": true, "subtopics": ["Business Law"] }] }
+                    {
+                      "id": "acca-27-k1",
+                      "code": "K1",
+                      "name": "Financial Accounting",
+                      "description": "2027 Knowledge level.",
+                      "syllabusVersion": "ACCA New 2027 Structure",
+                      "available": true,
+                      "chapters": [
+                        {
+                          "id": "acca-27-k1-c1",
+                          "name": "K1 – Financial Accounting",
+                          "description": "Knowledge level.",
+                          "syllabusVersion": "ACCA New 2027 Structure",
+                          "available": true,
+                          "subtopics": [
+                            "Financial Accounting"
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "id": "acca-27-k2",
+                      "code": "K2",
+                      "name": "Management Accounting",
+                      "description": "2027 Knowledge level.",
+                      "syllabusVersion": "ACCA New 2027 Structure",
+                      "available": true,
+                      "chapters": [
+                        {
+                          "id": "acca-27-k2-c1",
+                          "name": "K2 – Management Accounting",
+                          "description": "Knowledge level.",
+                          "syllabusVersion": "ACCA New 2027 Structure",
+                          "available": true,
+                          "subtopics": [
+                            "Management Accounting"
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "id": "acca-27-k3",
+                      "code": "K3",
+                      "name": "Business Law",
+                      "description": "2027 Knowledge level.",
+                      "syllabusVersion": "ACCA New 2027 Structure",
+                      "available": true,
+                      "chapters": [
+                        {
+                          "id": "acca-27-k3-c1",
+                          "name": "K3 – Business Law",
+                          "description": "Knowledge level.",
+                          "syllabusVersion": "ACCA New 2027 Structure",
+                          "available": true,
+                          "subtopics": [
+                            "Business Law"
+                          ]
+                        }
+                      ]
+                    }
                   ]
                 }
-              ]
+              ],
+              "comingSoon": true
             },
             {
               "id": "acca-27-expertise",
@@ -3198,14 +4463,110 @@
                   "available": true,
                   "selectionRule": "compulsory",
                   "subjects": [
-                    { "id": "acca-27-e1", "code": "E1", "name": "Taxation", "description": "2027 Expertise level.", "syllabusVersion": "ACCA New 2027 Structure", "available": true, "chapters": [{ "id": "acca-27-e1-c1", "name": "E1 – Taxation", "description": "Expertise level.", "syllabusVersion": "ACCA New 2027 Structure", "available": true, "subtopics": ["Taxation"] }] },
-                    { "id": "acca-27-e2", "code": "E2", "name": "Financial Reporting", "description": "2027 Expertise level.", "syllabusVersion": "ACCA New 2027 Structure", "available": true, "chapters": [{ "id": "acca-27-e2-c1", "name": "E2 – Financial Reporting", "description": "Expertise level.", "syllabusVersion": "ACCA New 2027 Structure", "available": true, "subtopics": ["Financial Reporting"] }] },
-                    { "id": "acca-27-e3", "code": "E3", "name": "Audit, Risk and Control", "description": "2027 Expertise level.", "syllabusVersion": "ACCA New 2027 Structure", "available": true, "chapters": [{ "id": "acca-27-e3-c1", "name": "E3 – Audit, Risk and Control", "description": "Expertise level.", "syllabusVersion": "ACCA New 2027 Structure", "available": true, "subtopics": ["Audit, Risk and Control"] }] },
-                    { "id": "acca-27-e4", "code": "E4", "name": "Finance and Investment", "description": "2027 Expertise level.", "syllabusVersion": "ACCA New 2027 Structure", "available": true, "chapters": [{ "id": "acca-27-e4-c1", "name": "E4 – Finance and Investment", "description": "Expertise level.", "syllabusVersion": "ACCA New 2027 Structure", "available": true, "subtopics": ["Finance and Investment"] }] },
-                    { "id": "acca-27-e5", "code": "E5", "name": "Performance with Data Analysis", "description": "2027 Expertise level.", "syllabusVersion": "ACCA New 2027 Structure", "available": true, "chapters": [{ "id": "acca-27-e5-c1", "name": "E5 – Performance with Data Analysis", "description": "Expertise level.", "syllabusVersion": "ACCA New 2027 Structure", "available": true, "subtopics": ["Performance with Data Analysis"] }] }
+                    {
+                      "id": "acca-27-e1",
+                      "code": "E1",
+                      "name": "Taxation",
+                      "description": "2027 Expertise level.",
+                      "syllabusVersion": "ACCA New 2027 Structure",
+                      "available": true,
+                      "chapters": [
+                        {
+                          "id": "acca-27-e1-c1",
+                          "name": "E1 – Taxation",
+                          "description": "Expertise level.",
+                          "syllabusVersion": "ACCA New 2027 Structure",
+                          "available": true,
+                          "subtopics": [
+                            "Taxation"
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "id": "acca-27-e2",
+                      "code": "E2",
+                      "name": "Financial Reporting",
+                      "description": "2027 Expertise level.",
+                      "syllabusVersion": "ACCA New 2027 Structure",
+                      "available": true,
+                      "chapters": [
+                        {
+                          "id": "acca-27-e2-c1",
+                          "name": "E2 – Financial Reporting",
+                          "description": "Expertise level.",
+                          "syllabusVersion": "ACCA New 2027 Structure",
+                          "available": true,
+                          "subtopics": [
+                            "Financial Reporting"
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "id": "acca-27-e3",
+                      "code": "E3",
+                      "name": "Audit, Risk and Control",
+                      "description": "2027 Expertise level.",
+                      "syllabusVersion": "ACCA New 2027 Structure",
+                      "available": true,
+                      "chapters": [
+                        {
+                          "id": "acca-27-e3-c1",
+                          "name": "E3 – Audit, Risk and Control",
+                          "description": "Expertise level.",
+                          "syllabusVersion": "ACCA New 2027 Structure",
+                          "available": true,
+                          "subtopics": [
+                            "Audit, Risk and Control"
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "id": "acca-27-e4",
+                      "code": "E4",
+                      "name": "Finance and Investment",
+                      "description": "2027 Expertise level.",
+                      "syllabusVersion": "ACCA New 2027 Structure",
+                      "available": true,
+                      "chapters": [
+                        {
+                          "id": "acca-27-e4-c1",
+                          "name": "E4 – Finance and Investment",
+                          "description": "Expertise level.",
+                          "syllabusVersion": "ACCA New 2027 Structure",
+                          "available": true,
+                          "subtopics": [
+                            "Finance and Investment"
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "id": "acca-27-e5",
+                      "code": "E5",
+                      "name": "Performance with Data Analysis",
+                      "description": "2027 Expertise level.",
+                      "syllabusVersion": "ACCA New 2027 Structure",
+                      "available": true,
+                      "chapters": [
+                        {
+                          "id": "acca-27-e5-c1",
+                          "name": "E5 – Performance with Data Analysis",
+                          "description": "Expertise level.",
+                          "syllabusVersion": "ACCA New 2027 Structure",
+                          "available": true,
+                          "subtopics": [
+                            "Performance with Data Analysis"
+                          ]
+                        }
+                      ]
+                    }
                   ]
                 }
-              ]
+              ],
+              "comingSoon": true
             },
             {
               "id": "acca-27-strategic",
@@ -3222,8 +4583,48 @@
                   "available": true,
                   "selectionRule": "compulsory",
                   "subjects": [
-                    { "id": "acca-27-s1", "code": "S1", "name": "Business and Sustainability Reporting", "description": "Compulsory Strategic Professional paper.", "syllabusVersion": "ACCA New 2027 Structure", "available": true, "isCompulsory": true, "chapters": [{ "id": "acca-27-s1-c1", "name": "S1 – Business and Sustainability Reporting", "description": "Compulsory.", "syllabusVersion": "ACCA New 2027 Structure", "available": true, "subtopics": ["Business and Sustainability Reporting"] }] },
-                    { "id": "acca-27-s2", "code": "S2", "name": "Strategic Business Leader", "description": "Compulsory Strategic Professional paper.", "syllabusVersion": "ACCA New 2027 Structure", "available": true, "isCompulsory": true, "chapters": [{ "id": "acca-27-s2-c1", "name": "S2 – Strategic Business Leader", "description": "Compulsory.", "syllabusVersion": "ACCA New 2027 Structure", "available": true, "subtopics": ["Strategic Business Leader"] }] }
+                    {
+                      "id": "acca-27-s1",
+                      "code": "S1",
+                      "name": "Business and Sustainability Reporting",
+                      "description": "Compulsory Strategic Professional paper.",
+                      "syllabusVersion": "ACCA New 2027 Structure",
+                      "available": true,
+                      "isCompulsory": true,
+                      "chapters": [
+                        {
+                          "id": "acca-27-s1-c1",
+                          "name": "S1 – Business and Sustainability Reporting",
+                          "description": "Compulsory.",
+                          "syllabusVersion": "ACCA New 2027 Structure",
+                          "available": true,
+                          "subtopics": [
+                            "Business and Sustainability Reporting"
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "id": "acca-27-s2",
+                      "code": "S2",
+                      "name": "Strategic Business Leader",
+                      "description": "Compulsory Strategic Professional paper.",
+                      "syllabusVersion": "ACCA New 2027 Structure",
+                      "available": true,
+                      "isCompulsory": true,
+                      "chapters": [
+                        {
+                          "id": "acca-27-s2-c1",
+                          "name": "S2 – Strategic Business Leader",
+                          "description": "Compulsory.",
+                          "syllabusVersion": "ACCA New 2027 Structure",
+                          "available": true,
+                          "subtopics": [
+                            "Strategic Business Leader"
+                          ]
+                        }
+                      ]
+                    }
                   ]
                 },
                 {
@@ -3237,18 +4638,115 @@
                   "minSelect": 1,
                   "maxSelect": 1,
                   "subjects": [
-                    { "id": "acca-27-saa", "code": "SAA", "name": "Audit and Assurance Professional", "description": "Strategic Professional option.", "syllabusVersion": "ACCA New 2027 Structure", "available": true, "chapters": [{ "id": "acca-27-saa-c1", "name": "SAA – Audit and Assurance Professional", "description": "Option.", "syllabusVersion": "ACCA New 2027 Structure", "available": true, "subtopics": ["Audit and Assurance Professional"] }] },
-                    { "id": "acca-27-scf", "code": "SCF", "name": "Corporate Finance Professional", "description": "Strategic Professional option.", "syllabusVersion": "ACCA New 2027 Structure", "available": true, "chapters": [{ "id": "acca-27-scf-c1", "name": "SCF – Corporate Finance Professional", "description": "Option.", "syllabusVersion": "ACCA New 2027 Structure", "available": true, "subtopics": ["Corporate Finance Professional"] }] },
-                    { "id": "acca-27-sds", "code": "SDS", "name": "Data Science Professional", "description": "Strategic Professional option.", "syllabusVersion": "ACCA New 2027 Structure", "available": true, "chapters": [{ "id": "acca-27-sds-c1", "name": "SDS – Data Science Professional", "description": "Option.", "syllabusVersion": "ACCA New 2027 Structure", "available": true, "subtopics": ["Data Science Professional"] }] },
-                    { "id": "acca-27-spi", "code": "SPI", "name": "Performance and Insights Professional", "description": "Strategic Professional option.", "syllabusVersion": "ACCA New 2027 Structure", "available": true, "chapters": [{ "id": "acca-27-spi-c1", "name": "SPI – Performance and Insights Professional", "description": "Option.", "syllabusVersion": "ACCA New 2027 Structure", "available": true, "subtopics": ["Performance and Insights Professional"] }] },
-                    { "id": "acca-27-sta", "code": "STA", "name": "Taxation Advisory Professional", "description": "Strategic Professional option.", "syllabusVersion": "ACCA New 2027 Structure", "available": true, "chapters": [{ "id": "acca-27-sta-c1", "name": "STA – Taxation Advisory Professional", "description": "Option.", "syllabusVersion": "ACCA New 2027 Structure", "available": true, "subtopics": ["Taxation Advisory Professional"] }] }
+                    {
+                      "id": "acca-27-saa",
+                      "code": "SAA",
+                      "name": "Audit and Assurance Professional",
+                      "description": "Strategic Professional option.",
+                      "syllabusVersion": "ACCA New 2027 Structure",
+                      "available": true,
+                      "chapters": [
+                        {
+                          "id": "acca-27-saa-c1",
+                          "name": "SAA – Audit and Assurance Professional",
+                          "description": "Option.",
+                          "syllabusVersion": "ACCA New 2027 Structure",
+                          "available": true,
+                          "subtopics": [
+                            "Audit and Assurance Professional"
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "id": "acca-27-scf",
+                      "code": "SCF",
+                      "name": "Corporate Finance Professional",
+                      "description": "Strategic Professional option.",
+                      "syllabusVersion": "ACCA New 2027 Structure",
+                      "available": true,
+                      "chapters": [
+                        {
+                          "id": "acca-27-scf-c1",
+                          "name": "SCF – Corporate Finance Professional",
+                          "description": "Option.",
+                          "syllabusVersion": "ACCA New 2027 Structure",
+                          "available": true,
+                          "subtopics": [
+                            "Corporate Finance Professional"
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "id": "acca-27-sds",
+                      "code": "SDS",
+                      "name": "Data Science Professional",
+                      "description": "Strategic Professional option.",
+                      "syllabusVersion": "ACCA New 2027 Structure",
+                      "available": true,
+                      "chapters": [
+                        {
+                          "id": "acca-27-sds-c1",
+                          "name": "SDS – Data Science Professional",
+                          "description": "Option.",
+                          "syllabusVersion": "ACCA New 2027 Structure",
+                          "available": true,
+                          "subtopics": [
+                            "Data Science Professional"
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "id": "acca-27-spi",
+                      "code": "SPI",
+                      "name": "Performance and Insights Professional",
+                      "description": "Strategic Professional option.",
+                      "syllabusVersion": "ACCA New 2027 Structure",
+                      "available": true,
+                      "chapters": [
+                        {
+                          "id": "acca-27-spi-c1",
+                          "name": "SPI – Performance and Insights Professional",
+                          "description": "Option.",
+                          "syllabusVersion": "ACCA New 2027 Structure",
+                          "available": true,
+                          "subtopics": [
+                            "Performance and Insights Professional"
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "id": "acca-27-sta",
+                      "code": "STA",
+                      "name": "Taxation Advisory Professional",
+                      "description": "Strategic Professional option.",
+                      "syllabusVersion": "ACCA New 2027 Structure",
+                      "available": true,
+                      "chapters": [
+                        {
+                          "id": "acca-27-sta-c1",
+                          "name": "STA – Taxation Advisory Professional",
+                          "description": "Option.",
+                          "syllabusVersion": "ACCA New 2027 Structure",
+                          "available": true,
+                          "subtopics": [
+                            "Taxation Advisory Professional"
+                          ]
+                        }
+                      ]
+                    }
                   ]
                 }
-              ]
+              ],
+              "comingSoon": true
             }
           ]
         }
-      ]
+      ],
+      "comingSoon": true
     }
   ]
 }
