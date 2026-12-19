@@ -2,8 +2,10 @@ import React, { useMemo, useState } from 'react';
 import {
   ArrowRight,
   BookOpen,
+  CheckCircle2,
   Compass,
   Layers,
+  MessageCircle,
   Search,
   Sparkles,
   X
@@ -27,6 +29,12 @@ export const CourseExplorerSection: React.FC<CourseExplorerSectionProps> = ({
   onRequestGuidance
 }) => {
   const [searchQuery, setSearchQuery] = useState('');
+  const [waitlistOpen, setWaitlistOpen] = useState(false);
+  const [wlName, setWlName] = useState('');
+  const [wlEmail, setWlEmail] = useState('');
+  const [wlWhatsapp, setWlWhatsapp] = useState('');
+  const [wlCourse, setWlCourse] = useState('US CPA');
+  const [wlSubmittedRef, setWlSubmittedRef] = useState<string | null>(null);
   const qualifications = useMemo(() => getAvailableQualifications(), []);
   const formats = useMemo(
     () => MASTER_CATALOGUE.learningFormats.filter((f) => f.available),
@@ -210,6 +218,141 @@ export const CourseExplorerSection: React.FC<CourseExplorerSectionProps> = ({
                 </div>
               </div>
             ))}
+          </div>
+
+          {/* Priority Waitlist Callout */}
+          <div className="mt-8 bg-midnight text-white rounded-2xl p-6 sm:p-8 border border-midnight-soft shadow-elevated relative overflow-hidden">
+            <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-6">
+              <div className="max-w-2xl">
+                <span className="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-widest text-champagne mb-2.5">
+                  <Sparkles className="w-3.5 h-3.5" />
+                  Priority Enrollment Access
+                </span>
+                <h3 className="text-xl sm:text-2xl font-bold leading-snug">
+                  Reserve Your Spot Before Slots Fill
+                </h3>
+                <p className="text-sm text-slate-300 mt-2 leading-relaxed">
+                  We are opening one subject at a time with hand-picked teachers. Join the waitlist — first students get first slots
+                </p>
+              </div>
+              <div className="shrink-0">
+                <button
+                  type="button"
+                  onClick={() => {
+                    setWaitlistOpen((prev) => !prev);
+                    setWlSubmittedRef(null);
+                  }}
+                  className="w-full sm:w-auto px-6 py-3.5 rounded-xl bg-champagne hover:bg-champagne-dark text-midnight text-xs sm:text-sm font-bold tracking-wider uppercase inline-flex items-center justify-center gap-2 shadow-subtle transition-all hover:scale-[1.02]"
+                >
+                  <span>JOIN WAITLIST</span>
+                  <ArrowRight className="w-4 h-4" />
+                </button>
+              </div>
+            </div>
+
+            {waitlistOpen && (
+              <div className="mt-6 pt-6 border-t border-white/15">
+                {wlSubmittedRef ? (
+                  <div className="bg-white/10 border border-champagne/40 rounded-xl p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                    <div className="flex items-start gap-3">
+                      <CheckCircle2 className="w-5 h-5 text-champagne shrink-0 mt-0.5" />
+                      <div>
+                        <p className="text-sm font-bold text-white">
+                          You&apos;re on the Priority Waitlist ({wlSubmittedRef})
+                        </p>
+                        <p className="text-xs text-slate-300 mt-0.5">
+                          We&apos;ll notify {wlName} ({wlEmail}) as soon as {wlCourse} opens.
+                        </p>
+                      </div>
+                    </div>
+                    <a
+                      href={`https://wa.me/919811400000?text=${encodeURIComponent(`Hello CRK1, I joined the waitlist (${wlSubmittedRef}) for ${wlCourse}. Name: ${wlName}, Email: ${wlEmail}`)}`}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold inline-flex items-center justify-center gap-1.5 shrink-0"
+                    >
+                      <MessageCircle className="w-4 h-4" />
+                      Confirm on WhatsApp
+                    </a>
+                  </div>
+                ) : (
+                  <form
+                    onSubmit={(e) => {
+                      e.preventDefault();
+                      if (!wlName.trim() || !wlEmail.trim() || !wlWhatsapp.trim()) return;
+                      const ref = `WL-${Math.floor(10000 + Math.random() * 90000)}`;
+                      try {
+                        const existing = JSON.parse(localStorage.getItem('crk1_waitlist') || '[]');
+                        localStorage.setItem(
+                          'crk1_waitlist',
+                          JSON.stringify([
+                            {
+                              ref,
+                              name: wlName.trim(),
+                              email: wlEmail.trim(),
+                              whatsapp: wlWhatsapp.trim(),
+                              course: wlCourse,
+                              createdAt: new Date().toISOString()
+                            },
+                            ...existing
+                          ])
+                        );
+                      } catch {
+                        // ignore storage error
+                      }
+                      setWlSubmittedRef(ref);
+                    }}
+                    className="grid sm:grid-cols-2 lg:grid-cols-5 gap-3"
+                  >
+                    <input
+                      type="text"
+                      required
+                      placeholder="Full Name *"
+                      value={wlName}
+                      onChange={(e) => setWlName(e.target.value)}
+                      className="px-3.5 py-2.5 rounded-xl bg-white text-midnight text-xs sm:text-sm border border-white/20 focus:outline-none focus:ring-2 focus:ring-champagne"
+                    />
+                    <input
+                      type="email"
+                      required
+                      placeholder="Email Address *"
+                      value={wlEmail}
+                      onChange={(e) => setWlEmail(e.target.value)}
+                      className="px-3.5 py-2.5 rounded-xl bg-white text-midnight text-xs sm:text-sm border border-white/20 focus:outline-none focus:ring-2 focus:ring-champagne"
+                    />
+                    <input
+                      type="tel"
+                      required
+                      placeholder="WhatsApp Number *"
+                      value={wlWhatsapp}
+                      onChange={(e) => setWlWhatsapp(e.target.value)}
+                      className="px-3.5 py-2.5 rounded-xl bg-white text-midnight text-xs sm:text-sm border border-white/20 focus:outline-none focus:ring-2 focus:ring-champagne"
+                    />
+                    <select
+                      aria-label="Waitlist course"
+                      value={wlCourse}
+                      onChange={(e) => setWlCourse(e.target.value)}
+                      className="px-3.5 py-2.5 rounded-xl bg-white text-midnight text-xs sm:text-sm border border-white/20 focus:outline-none focus:ring-2 focus:ring-champagne"
+                    >
+                      <option value="CA Final">CA Final</option>
+                      <option value="US CPA">US CPA</option>
+                      <option value="US CMA">US CMA</option>
+                      <option value="CPA Australia">CPA Australia</option>
+                      <option value="Canada CPA">Canada CPA</option>
+                      <option value="CFA">CFA</option>
+                      <option value="ACCA">ACCA</option>
+                      <option value="CA Foundation / Intermediate">CA Foundation / Intermediate</option>
+                    </select>
+                    <button
+                      type="submit"
+                      className="px-4 py-2.5 rounded-xl bg-champagne hover:bg-champagne-dark text-midnight text-xs sm:text-sm font-bold transition-colors"
+                    >
+                      Reserve First Slot
+                    </button>
+                  </form>
+                )}
+              </div>
+            )}
           </div>
         </div>
 

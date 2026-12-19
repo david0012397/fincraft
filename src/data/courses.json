@@ -1620,7 +1620,7 @@
       "syllabusVersion": "ICAI New Scheme (incl. May 2027 updates)",
       "available": true,
       "has2027Update": true,
-      "levelsSummaryLabel": "CA Foundation & CA Intermediate (Live) • Final & SPOM (Coming Soon)",
+      "levelsSummaryLabel": "CA Foundation & CA Intermediate (Live) • CA Final (Coming Soon)",
       "versions": [
         {
           "id": "india-ca-new-scheme",
@@ -2299,108 +2299,6 @@
                             "Business Valuation",
                             "Corporate Restructuring",
                             "Integrated Case Studies and Decision-making"
-                          ]
-                        }
-                      ]
-                    }
-                  ]
-                }
-              ],
-              "comingSoon": true
-            },
-            {
-              "id": "india-ca-spom",
-              "name": "Level 4 – Self-Paced Online Modules (SPOM)",
-              "description": "Expandable SPOM sub-category (separate from the six CA Final examination papers). Set C and D have their own subject choices and competency coverage.",
-              "syllabusVersion": "ICAI New Scheme",
-              "available": true,
-              "isExpandableSubcategory": true,
-              "groups": [
-                {
-                  "id": "india-ca-spom-grp",
-                  "name": "SPOM Modules (Sets A–D)",
-                  "description": "Expandable sub-category; not additional CA Final papers.",
-                  "syllabusVersion": "ICAI New Scheme",
-                  "available": true,
-                  "selectionRule": "expandable",
-                  "selectionBadge": "Expandable SPOM",
-                  "subjects": [
-                    {
-                      "id": "india-ca-spom-a",
-                      "code": "Set A",
-                      "name": "Corporate and Economic Laws",
-                      "description": "Self-Paced Online Module Set A.",
-                      "syllabusVersion": "ICAI New Scheme",
-                      "available": true,
-                      "chapters": [
-                        {
-                          "id": "india-ca-spom-a-c1",
-                          "name": "Set A – Corporate and Economic Laws",
-                          "description": "SPOM Set A coverage.",
-                          "syllabusVersion": "ICAI New Scheme",
-                          "available": true,
-                          "subtopics": [
-                            "Corporate and Economic Laws"
-                          ]
-                        }
-                      ]
-                    },
-                    {
-                      "id": "india-ca-spom-b",
-                      "code": "Set B",
-                      "name": "Strategic Cost and Performance Management",
-                      "description": "Self-Paced Online Module Set B.",
-                      "syllabusVersion": "ICAI New Scheme",
-                      "available": true,
-                      "chapters": [
-                        {
-                          "id": "india-ca-spom-b-c1",
-                          "name": "Set B – Strategic Cost and Performance Management",
-                          "description": "SPOM Set B coverage.",
-                          "syllabusVersion": "ICAI New Scheme",
-                          "available": true,
-                          "subtopics": [
-                            "Strategic Cost and Performance Management"
-                          ]
-                        }
-                      ]
-                    },
-                    {
-                      "id": "india-ca-spom-c",
-                      "code": "Set C",
-                      "name": "Optional Subjects",
-                      "description": "Expandable subcategory with its own subject choices and competency coverage.",
-                      "syllabusVersion": "ICAI New Scheme",
-                      "available": true,
-                      "chapters": [
-                        {
-                          "id": "india-ca-spom-c-c1",
-                          "name": "Set C – Optional Subjects (Expandable)",
-                          "description": "SPOM Set C subject choices.",
-                          "syllabusVersion": "ICAI New Scheme",
-                          "available": true,
-                          "subtopics": [
-                            "Subject choices and competency coverage per ICAI Set C list"
-                          ]
-                        }
-                      ]
-                    },
-                    {
-                      "id": "india-ca-spom-d",
-                      "code": "Set D",
-                      "name": "Multidisciplinary Case Studies",
-                      "description": "Expandable subcategory with its own subject choices and competency coverage.",
-                      "syllabusVersion": "ICAI New Scheme",
-                      "available": true,
-                      "chapters": [
-                        {
-                          "id": "india-ca-spom-d-c1",
-                          "name": "Set D – Multidisciplinary Case Studies (Expandable)",
-                          "description": "SPOM Set D competency coverage.",
-                          "syllabusVersion": "ICAI New Scheme",
-                          "available": true,
-                          "subtopics": [
-                            "Multidisciplinary case studies and competency coverage"
                           ]
                         }
                       ]
