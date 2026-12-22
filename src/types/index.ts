@@ -14,7 +14,10 @@ export type PageRoute =
   | 'portal-course'
   | 'portal-learn'
   | 'portal-admin'
-  | 'teacher';
+  | 'teacher'
+  | 'privacy-policy'
+  | 'terms'
+  | 'refund-policy';
 
 export type AuthRole = 'student' | 'teacher';
 
@@ -27,12 +30,36 @@ export interface AuthUser {
   signedInAt: string;
 }
 
-export type CertificationId = 
+export type CertificationId =
+  | 'CA Foundation'
   | 'US CPA'
   | 'Australian CPA'
   | 'Canadian CPA'
   | 'CFA'
   | 'US CMA';
+
+export interface RescuePack {
+  id: 'group-rescue' | 'one-on-one-rescue' | 'mastery-pack';
+  name: string;
+  priceInr: number;
+  priceLabel: string;
+  durationLabel: string;
+  durationMinutes: number;
+  description: string;
+  badge?: string;
+}
+
+export interface DiagnosticLead {
+  id: string;
+  studentName: string;
+  mobileNumber: string;
+  level: string;
+  chapter: string;
+  score: string;
+  weakAreas: string;
+  date: string;
+  followUpStatus: 'Pending Follow-up' | 'Contacted on WhatsApp' | 'Booked Rescue Session' | 'Completed';
+}
 
 export type LearningStyleId = 
   | 'real-world'
@@ -84,11 +111,13 @@ export interface Specialist {
   certifications: CertificationId[];
   signatureChapter: string;
   learningStyles: string[];
-  rating: number;
-  reviewCount: number;
-  completedSessions: number;
+  rating?: number;
+  reviewCount?: number;
+  completedSessions?: number;
   feePerSession: number; // in INR
   sessionDurationMins: number;
+  liveStatus?: 'Live Now';
+  assignedChapters?: string[];
   promise: string;
   bio: string;
   teachingPhilosophy: string;

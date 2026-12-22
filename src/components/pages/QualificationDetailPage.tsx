@@ -167,7 +167,7 @@ export const QualificationDetailPage: React.FC<QualificationDetailPageProps> = (
                 rel="noopener noreferrer"
                 className="px-5 py-3 rounded-xl bg-white/10 hover:bg-white/20 text-white border border-white/20 text-xs sm:text-sm font-bold inline-flex items-center gap-2 transition-colors"
               >
-                Coming Soon — Notify Me on WhatsApp
+                Opening January 2027 — Join Waitlist
               </a>
             ) : (
               <button

@@ -123,9 +123,9 @@ export const Navbar: React.FC<NavbarProps> = ({
           <button
             type="button"
             onClick={onOpenDiagnostic}
-            className="py-1.5 border-b-2 border-transparent text-champagne-dark hover:text-midnight font-bold transition-colors duration-150 whitespace-nowrap"
+            className="px-3 py-1.5 rounded-full bg-midnight text-white hover:bg-midnight-soft text-[11px] xl:text-xs font-bold transition-colors duration-150 whitespace-nowrap shadow-subtle"
           >
-            Diagnostic
+            Start Free Diagnostic
           </button>
           <a
             href="#/marketplace"
@@ -214,6 +214,13 @@ export const Navbar: React.FC<NavbarProps> = ({
           </select>
           <button
             type="button"
+            onClick={onOpenDiagnostic}
+            className="px-2.5 py-1.5 rounded-lg bg-midnight text-white text-[11px] font-bold whitespace-nowrap"
+          >
+            Start Free Diagnostic
+          </button>
+          <button
+            type="button"
             onClick={onOpenDashboard}
             className="relative flex items-center gap-1 px-2.5 py-1.5 text-[11px] xl:text-xs font-semibold text-midnight bg-white hover:bg-slate-50 border border-divider rounded-full transition-colors duration-150 shadow-subtle shrink-0"
             title="Open Student Dashboard"
@@ -270,6 +277,13 @@ export const Navbar: React.FC<NavbarProps> = ({
 
         {/* Mobile Hamburger Toggle */}
         <div className="flex md:hidden items-center gap-2">
+          <button
+            type="button"
+            onClick={onOpenDiagnostic}
+            className="px-2.5 py-1.5 rounded-lg bg-midnight text-white text-[11px] font-bold whitespace-nowrap"
+          >
+            Start Free Diagnostic
+          </button>
           <button
             type="button"
             onClick={onOpenDashboard}

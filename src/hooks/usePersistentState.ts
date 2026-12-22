@@ -13,29 +13,7 @@ import {
   LectureAlignmentStatus
 } from '../types';
 
-const INITIAL_BOOKINGS: Booking[] = [
-  {
-    id: 'demo-b1',
-    reference: 'FC-2026-9182',
-    specialistId: 'ananya-mehta',
-    specialistName: 'Ananya Mehta',
-    specialistTitle: 'Senior Technical Accounting Specialist',
-    specialistCredentials: ['CA', 'US CPA'],
-    chapter: 'Cash Flow Statements',
-    certification: 'US CPA',
-    learningStyle: 'visual',
-    date: '2026-11-27',
-    timeSlot: '05:30 PM',
-    timezone: 'Asia/Kolkata (IST)',
-    durationMinutes: 60,
-    feeAmount: 1499,
-    status: 'confirmed',
-    createdAt: '2026-11-25T14:20:00Z',
-    studentNote: 'Need help with indirect method operating activities reconciliation and non-cash items.',
-    meetingLinkPlaceholder: 'https://meet.crk1.example/fc-2026-9182',
-    isDemo: true
-  }
-];
+const INITIAL_BOOKINGS: Booking[] = [];
 
 const INITIAL_MASTERY: ChapterMasteryRecord[] = [
   {

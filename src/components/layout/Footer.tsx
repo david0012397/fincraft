@@ -126,66 +126,48 @@ export const Footer: React.FC<FooterProps> = ({
             </ul>
           </div>
 
-          {/* Col 4: Qualifications Supported */}
+          {/* Col 4: Legal & Policies */}
           <div>
             <h4 className="text-xs font-bold uppercase tracking-wider text-midnight mb-3.5">
-              Certifications
+              Legal &amp; Policies
             </h4>
             <ul className="space-y-2 text-xs text-slate-muted font-medium">
               <li>
                 <button
-                  onClick={() => {
-                    onSelectCertification('US CPA');
-                    onNavigate('home', 'marketplace');
-                  }}
+                  type="button"
+                  onClick={() => onNavigate('privacy-policy')}
                   className="hover:text-midnight transition-colors"
                 >
-                  US CPA
+                  Privacy Policy
                 </button>
               </li>
               <li>
                 <button
-                  onClick={() => {
-                    onSelectCertification('Australian CPA');
-                    onNavigate('home', 'marketplace');
-                  }}
+                  type="button"
+                  onClick={() => onNavigate('terms')}
                   className="hover:text-midnight transition-colors"
                 >
-                  Australian CPA
+                  Terms &amp; Conditions
                 </button>
               </li>
               <li>
                 <button
-                  onClick={() => {
-                    onSelectCertification('Canadian CPA');
-                    onNavigate('home', 'marketplace');
-                  }}
+                  type="button"
+                  onClick={() => onNavigate('refund-policy')}
                   className="hover:text-midnight transition-colors"
                 >
-                  Canadian CPA
+                  Refund Policy
                 </button>
               </li>
               <li>
-                <button
-                  onClick={() => {
-                    onSelectCertification('CFA');
-                    onNavigate('home', 'marketplace');
-                  }}
+                <a
+                  href="https://wa.me/919811400000"
+                  target="_blank"
+                  rel="noopener noreferrer"
                   className="hover:text-midnight transition-colors"
                 >
-                  CFA
-                </button>
-              </li>
-              <li>
-                <button
-                  onClick={() => {
-                    onSelectCertification('US CMA');
-                    onNavigate('home', 'marketplace');
-                  }}
-                  className="hover:text-midnight transition-colors"
-                >
-                  US CMA
-                </button>
+                  WhatsApp Support
+                </a>
               </li>
             </ul>
           </div>
@@ -198,7 +180,7 @@ export const Footer: React.FC<FooterProps> = ({
           </div>
 
           <div className="max-w-xl text-[10px] leading-relaxed text-slate-light">
-            CRK1 is an independent education marketplace. CPA, CFA, CMA, and other certification trademarks are the property of AICPA, CFA Institute, CPA Australia, CPA Canada, and IMA respectively. CRK1 is not affiliated with or endorsed by these bodies. All profiles and bookings on this site represent demonstrative prototype content.
+            CRK1 is an independent education platform. ICAI, CPA, CFA, CMA, and ACCA trademarks belong to their respective examination bodies. CRK1 does not guarantee specific examination marks or pass outcomes.
           </div>
         </div>
       </div>

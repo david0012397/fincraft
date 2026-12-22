@@ -1,151 +1,191 @@
-import React, { useState, useEffect } from 'react';
-import { 
-  X, 
-  ArrowLeft, 
-  ArrowRight, 
-  Check, 
-  Briefcase, 
-  Layers, 
-  Target, 
-  Eye, 
-  Calendar, 
-  Clock, 
-  ShieldCheck, 
-  Sparkles,
+import React, { useState, useEffect, useMemo } from 'react';
+import {
+  X,
+  ArrowLeft,
+  ArrowRight,
+  Calendar,
+  Clock,
+  ShieldCheck,
   BookOpen,
-  Info,
-  CheckCircle2
+  CheckCircle2,
+  MessageCircle,
+  UserCheck
 } from 'lucide-react';
 import confetti from 'canvas-confetti';
-import { Specialist, LearningStyleId, Booking } from '../../types';
-import { LEARNING_STYLES } from '../../data/learningStyles';
-import { useCurrency } from '../../contexts/CurrencyContext';
+import { Specialist, Booking, PageRoute } from '../../types';
+import {
+  CA_FOUNDATION_CHAPTERS,
+  RESCUE_PACKS,
+  assignRescuerForChapter
+} from '../../data/specialists';
 
 interface BookingDrawerProps {
   specialist: Specialist | null;
+  initialChapter?: string;
+  initialPackId?: string;
   isOpen: boolean;
   onClose: () => void;
   onBookingConfirmed: (booking: Booking) => void;
   onOpenDashboard: () => void;
+  onNavigatePolicy?: (page: PageRoute) => void;
 }
+
+const WHATSAPP_NUMBER = '919811400000';
 
 export const BookingDrawer: React.FC<BookingDrawerProps> = ({
   specialist,
+  initialChapter,
+  initialPackId,
   isOpen,
   onClose,
   onBookingConfirmed,
-  onOpenDashboard
+  onOpenDashboard,
+  onNavigatePolicy
 }) => {
   const [currentStep, setCurrentStep] = useState<1 | 2 | 3 | 4>(1);
-  const [selectedStyle, setSelectedStyle] = useState<LearningStyleId>('real-world');
+  const [selectedChapter, setSelectedChapter] = useState<string>(CA_FOUNDATION_CHAPTERS[0]);
+  const [selectedPackId, setSelectedPackId] = useState<string>('one-on-one-rescue');
   const [selectedDate, setSelectedDate] = useState<string>('');
   const [selectedTimeSlot, setSelectedTimeSlot] = useState<string>('');
+  const [studentName, setStudentName] = useState<string>('');
+  const [studentMobile, setStudentMobile] = useState<string>('');
+  const [studentEmail, setStudentEmail] = useState<string>('');
   const [studentNote, setStudentNote] = useState<string>('');
+  const [acceptedPolicies, setAcceptedPolicies] = useState<boolean>(false);
+  const [validationError, setValidationError] = useState<string>('');
   const [confirmedBooking, setConfirmedBooking] = useState<Booking | null>(null);
-  const { formatFromInr } = useCurrency();
 
-  // Initialize slots when specialist is loaded
+  const selectedPack = useMemo(
+    () => RESCUE_PACKS.find((p) => p.id === selectedPackId) || RESCUE_PACKS[1],
+    [selectedPackId]
+  );
+
+  // Assigned rescuer determined by CRK1 based on chosen chapter & slot (not chosen by student)
+  const assignedRescuer = useMemo(() => {
+    const slotHash = selectedTimeSlot ? selectedTimeSlot.length : 0;
+    return assignRescuerForChapter(selectedChapter, slotHash);
+  }, [selectedChapter, selectedTimeSlot]);
+
   useEffect(() => {
-    if (specialist && specialist.availableSlots.length > 0) {
-      setSelectedDate(specialist.availableSlots[0].date);
-      if (specialist.availableSlots[0].slots.length > 0) {
-        setSelectedTimeSlot(specialist.availableSlots[0].slots[0]);
-      }
+    if (!isOpen) return;
+    const ch =
+      initialChapter && CA_FOUNDATION_CHAPTERS.includes(initialChapter as (typeof CA_FOUNDATION_CHAPTERS)[number])
+        ? initialChapter
+        : CA_FOUNDATION_CHAPTERS[0];
+    setSelectedChapter(ch);
+    if (initialPackId) {
+      setSelectedPackId(initialPackId);
     }
-    // Reset step
+    const baseSpec = specialist || assignRescuerForChapter(ch, 0);
+    if (baseSpec.availableSlots.length > 0) {
+      setSelectedDate(baseSpec.availableSlots[0].date);
+      setSelectedTimeSlot(baseSpec.availableSlots[0].slots[0] || '04:00 PM IST');
+    }
     setCurrentStep(1);
+    setAcceptedPolicies(false);
+    setValidationError('');
     setConfirmedBooking(null);
-  }, [specialist, isOpen]);
+  }, [isOpen, specialist, initialChapter, initialPackId]);
 
-  // Escape key handling
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
-      if (e.key === 'Escape' && isOpen) {
-        onClose();
-      }
+      if (e.key === 'Escape' && isOpen) onClose();
     };
     window.addEventListener('keydown', handleKeyDown);
     return () => window.removeEventListener('keydown', handleKeyDown);
   }, [isOpen, onClose]);
 
-  if (!isOpen || !specialist) return null;
+  if (!isOpen) return null;
 
-  const currentSlotGroup = specialist.availableSlots.find((g) => g.date === selectedDate);
+  const currentSlotGroup =
+    assignedRescuer.availableSlots.find((g) => g.date === selectedDate) ||
+    assignedRescuer.availableSlots[0];
 
   const handleConfirmBooking = () => {
+    if (!acceptedPolicies) {
+      setValidationError('Please accept the Privacy Policy, Terms & Conditions, and Refund Policy before payment.');
+      return;
+    }
+    setValidationError('');
+
     const randomSuffix = Math.floor(1000 + Math.random() * 9000);
-    const newRef = `FC-2026-${randomSuffix}`;
+    const newRef = `CRK1-${new Date().getFullYear()}-${randomSuffix}`;
 
     const newBooking: Booking = {
       id: `booking-${Date.now()}`,
       reference: newRef,
-      specialistId: specialist.id,
-      specialistName: specialist.name,
-      specialistTitle: specialist.title,
-      specialistCredentials: specialist.credentials,
-      chapter: specialist.signatureChapter,
-      certification: specialist.certifications[0],
-      learningStyle: selectedStyle,
+      specialistId: assignedRescuer.id,
+      specialistName: assignedRescuer.name,
+      specialistTitle: assignedRescuer.title,
+      specialistCredentials: assignedRescuer.credentials,
+      chapter: selectedChapter,
+      certification: 'CA Foundation',
+      learningStyle: 'fundamentals',
       date: selectedDate,
       timeSlot: selectedTimeSlot,
       timezone: 'Asia/Kolkata (IST)',
-      durationMinutes: 60,
-      feeAmount: specialist.feePerSession,
+      durationMinutes: selectedPack.durationMinutes,
+      feeAmount: selectedPack.priceInr,
       status: 'confirmed',
       createdAt: new Date().toISOString(),
-      studentNote: studentNote.trim() || undefined,
-      meetingLinkPlaceholder: `https://meet.crk1.example/${newRef.toLowerCase()}`,
-      isDemo: true
+      studentNote: [
+        studentName ? `Student: ${studentName}` : '',
+        studentMobile ? `Mobile: ${studentMobile}` : '',
+        studentEmail ? `Email: ${studentEmail}` : '',
+        studentNote.trim(),
+      ]
+        .filter(Boolean)
+        .join(' | '),
+      meetingLinkPlaceholder: `https://crk1.com/#/portal`,
+      isDemo: true,
     };
 
     setConfirmedBooking(newBooking);
     onBookingConfirmed(newBooking);
     setCurrentStep(4);
 
-    // Confetti celebration
     try {
-      confetti({
-        particleCount: 75,
-        spread: 60,
-        origin: { y: 0.6 }
-      });
-    } catch (e) {
+      confetti({ particleCount: 65, spread: 55, origin: { y: 0.6 } });
+    } catch {
       // safe fallback
     }
   };
 
-  const getStyleData = (styleId: LearningStyleId) => {
-    return LEARNING_STYLES.find((s) => s.id === styleId) || LEARNING_STYLES[0];
-  };
-
-  const activeStyle = getStyleData(selectedStyle);
+  const whatsappBookingLink = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(
+    `Hello CRK1 Team, I want to confirm my chapter rescue booking (${confirmedBooking?.reference || 'Pre-Booking'}).\n` +
+      `Student: ${studentName || 'Student'}\n` +
+      `Mobile: ${studentMobile || 'N/A'}\n` +
+      `Level: CA Foundation\n` +
+      `Subject: Paper 1 - Accounting\n` +
+      `Chapter: ${selectedChapter}\n` +
+      `Pack: ${selectedPack.name} (${selectedPack.priceLabel}, ${selectedPack.durationLabel})\n` +
+      `Date & Time: ${selectedDate} at ${selectedTimeSlot}\n` +
+      `Assigned Rescuer: ${assignedRescuer.name} (${assignedRescuer.title})`
+  )}`;
 
   return (
     <div className="fixed inset-0 z-50 overflow-hidden">
-      {/* Backdrop */}
-      <div 
-        className="fixed inset-0 bg-midnight/40 backdrop-blur-sm transition-opacity" 
+      <div
+        className="fixed inset-0 bg-midnight/40 backdrop-blur-sm transition-opacity"
         onClick={onClose}
         aria-hidden="true"
       />
 
       <div className="fixed inset-y-0 right-0 max-w-full flex pl-0 md:pl-10">
         <div className="w-screen max-w-xl bg-white shadow-drawer flex flex-col justify-between">
-          
-          {/* Drawer Header */}
-          <div className="p-6 border-b border-divider bg-alabaster flex items-center justify-between">
+
+          {/* Header */}
+          <div className="p-5 sm:p-6 border-b border-divider bg-alabaster flex items-center justify-between">
             <div>
-              <div className="flex items-center gap-2">
-                <span className="text-xs font-bold uppercase tracking-wider text-slate-muted">
-                  Smart Booking Experience
-                </span>
-                <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-emerald-light text-[10px] font-bold text-emerald-800">
-                  <ShieldCheck className="w-3 h-3 text-emerald" />
-                  <span>Demo Flow</span>
-                </span>
-              </div>
+              <span className="text-[11px] font-bold uppercase tracking-wider text-champagne-dark">
+                CA Foundation Accounting &bull; Chapter Rescue Booking
+              </span>
               <h2 className="text-lg font-bold text-midnight mt-0.5">
-                {currentStep === 4 ? 'Session Confirmed' : `Book with ${specialist.name}`}
+                {currentStep === 4
+                  ? 'Rescue Slot Confirmed'
+                  : currentStep === 3
+                    ? 'Review Details & Assigned Rescuer Before Payment'
+                    : 'Book Your Chapter Rescue'}
               </h2>
             </div>
 
@@ -159,460 +199,400 @@ export const BookingDrawer: React.FC<BookingDrawerProps> = ({
             </button>
           </div>
 
-          {/* Stepper Indicator */}
+          {/* Progress Bar */}
           {currentStep < 4 && (
-            <div className="px-6 py-3 bg-white border-b border-divider">
-              <div className="flex items-center justify-between text-xs font-semibold text-slate-muted">
-                <span className={currentStep === 1 ? 'text-midnight font-bold' : ''}>
-                  01. Learning Style
-                </span>
-                <span>&bull;</span>
-                <span className={currentStep === 2 ? 'text-midnight font-bold' : ''}>
-                  02. Date & Time
-                </span>
-                <span>&bull;</span>
-                <span className={currentStep === 3 ? 'text-midnight font-bold' : ''}>
-                  03. Session Plan
-                </span>
-              </div>
-              {/* Progress bar */}
-              <div className="w-full bg-slate-100 h-1.5 rounded-full mt-2 overflow-hidden">
-                <div 
-                  className="bg-midnight h-full transition-all duration-300"
-                  style={{ width: `${(currentStep / 3) * 100}%` }}
-                />
-              </div>
+            <div className="px-6 py-3 bg-white border-b border-divider flex items-center justify-between text-xs font-bold">
+              {[
+                { step: 1, label: 'Chapter & Pack' },
+                { step: 2, label: 'Slot & Details' },
+                { step: 3, label: 'Review & Pay' },
+              ].map((item) => (
+                <div
+                  key={item.step}
+                  className={`flex items-center gap-1.5 ${
+                    currentStep >= item.step ? 'text-midnight' : 'text-slate-400'
+                  }`}
+                >
+                  <span
+                    className={`w-5 h-5 rounded-full text-[11px] flex items-center justify-center ${
+                      currentStep >= item.step ? 'bg-midnight text-champagne' : 'bg-slate-200 text-slate-500'
+                    }`}
+                  >
+                    {item.step}
+                  </span>
+                  <span>{item.label}</span>
+                </div>
+              ))}
             </div>
           )}
 
-          {/* Body Content */}
-          <div className="p-6 overflow-y-auto flex-1 space-y-6">
-            
-            {/* STEP 1: Select Your Learning Style */}
+          {/* Body */}
+          <div className="flex-1 overflow-y-auto p-5 sm:p-6 space-y-5">
             {currentStep === 1 && (
-              <div className="space-y-4">
-                <div>
-                  <h3 className="text-xl font-bold text-midnight tracking-tight">
-                    How Do You Learn Best?
-                  </h3>
-                  <p className="text-xs text-slate-muted mt-1">
-                    Your specialist will adapt their pedagogy to your preferred cognitive approach.
-                  </p>
+              <div className="space-y-5">
+                <div className="p-3.5 rounded-xl bg-alabaster border border-divider text-xs text-slate-muted">
+                  <strong className="text-midnight">Level &amp; Subject:</strong> CA Foundation &rarr; Paper 1: Accounting.{' '}
+                  <span className="text-champagne-dark font-semibold">Other subjects: Opening January 2027 — Join Waitlist.</span>
                 </div>
 
-                <div className="space-y-3">
-                  {/* Real-World Learner */}
-                  <label
-                    onClick={() => setSelectedStyle('real-world')}
-                    className={`block p-4 rounded-xl border cursor-pointer transition-all ${
-                      selectedStyle === 'real-world'
-                        ? 'border-midnight bg-champagne-light/30 shadow-subtle'
-                        : 'border-divider bg-white hover:border-slate-300'
-                    }`}
-                  >
-                    <div className="flex items-start gap-3.5">
-                      <div className={`p-2.5 rounded-lg shrink-0 ${selectedStyle === 'real-world' ? 'bg-midnight text-champagne' : 'bg-slate-100 text-slate'}`}>
-                        <Briefcase className="w-5 h-5" />
-                      </div>
-                      <div className="flex-1">
-                        <div className="flex items-center justify-between">
-                          <span className="font-bold text-sm text-midnight">Real-World Learner</span>
-                          {selectedStyle === 'real-world' && (
-                            <Check className="w-4 h-4 text-emerald" />
-                          )}
-                        </div>
-                        <p className="text-xs text-slate-muted mt-1 leading-relaxed">
-                          "I understand concepts better through practical business examples and real financial scenarios."
-                        </p>
-                      </div>
-                    </div>
+                <div>
+                  <label className="block text-xs font-bold uppercase tracking-wider text-slate-muted mb-2">
+                    1. Choose CA Foundation Accounting Chapter
                   </label>
+                  <div className="space-y-2">
+                    {CA_FOUNDATION_CHAPTERS.map((chapter) => {
+                      const active = selectedChapter === chapter;
+                      return (
+                        <button
+                          key={chapter}
+                          type="button"
+                          onClick={() => setSelectedChapter(chapter)}
+                          className={`w-full text-left px-4 py-3 rounded-xl border text-xs font-semibold flex items-center justify-between transition-all ${
+                            active
+                              ? 'bg-midnight text-white border-midnight shadow-sm'
+                              : 'bg-white text-midnight border-divider hover:border-champagne-dark'
+                          }`}
+                        >
+                          <span className="flex items-center gap-2">
+                            <BookOpen className={`w-4 h-4 ${active ? 'text-champagne' : 'text-champagne-dark'}`} />
+                            <span>{chapter}</span>
+                          </span>
+                          {active && <CheckCircle2 className="w-4 h-4 text-champagne" />}
+                        </button>
+                      );
+                    })}
+                  </div>
+                </div>
 
-                  {/* Fundamentals First */}
-                  <label
-                    onClick={() => setSelectedStyle('fundamentals')}
-                    className={`block p-4 rounded-xl border cursor-pointer transition-all ${
-                      selectedStyle === 'fundamentals'
-                        ? 'border-midnight bg-champagne-light/30 shadow-subtle'
-                        : 'border-divider bg-white hover:border-slate-300'
-                    }`}
-                  >
-                    <div className="flex items-start gap-3.5">
-                      <div className={`p-2.5 rounded-lg shrink-0 ${selectedStyle === 'fundamentals' ? 'bg-midnight text-champagne' : 'bg-slate-100 text-slate'}`}>
-                        <Layers className="w-5 h-5" />
-                      </div>
-                      <div className="flex-1">
-                        <div className="flex items-center justify-between">
-                          <span className="font-bold text-sm text-midnight">Fundamentals First</span>
-                          {selectedStyle === 'fundamentals' && (
-                            <Check className="w-4 h-4 text-emerald" />
-                          )}
-                        </div>
-                        <p className="text-xs text-slate-muted mt-1 leading-relaxed">
-                          "I prefer slow, structured explanations that build understanding from the foundational definitions."
-                        </p>
-                      </div>
-                    </div>
+                <div>
+                  <label className="block text-xs font-bold uppercase tracking-wider text-slate-muted mb-2">
+                    2. Choose Rescue Format &amp; Clear Price
                   </label>
-
-                  {/* Exam-Focused Learner */}
-                  <label
-                    onClick={() => setSelectedStyle('exam-focused')}
-                    className={`block p-4 rounded-xl border cursor-pointer transition-all ${
-                      selectedStyle === 'exam-focused'
-                        ? 'border-midnight bg-champagne-light/30 shadow-subtle'
-                        : 'border-divider bg-white hover:border-slate-300'
-                    }`}
-                  >
-                    <div className="flex items-start gap-3.5">
-                      <div className={`p-2.5 rounded-lg shrink-0 ${selectedStyle === 'exam-focused' ? 'bg-midnight text-champagne' : 'bg-slate-100 text-slate'}`}>
-                        <Target className="w-5 h-5" />
-                      </div>
-                      <div className="flex-1">
-                        <div className="flex items-center justify-between">
-                          <span className="font-bold text-sm text-midnight">Exam-Focused Learner</span>
-                          {selectedStyle === 'exam-focused' && (
-                            <Check className="w-4 h-4 text-emerald" />
-                          )}
-                        </div>
-                        <p className="text-xs text-slate-muted mt-1 leading-relaxed">
-                          "I understand the fundamentals and want to focus on exam simulations, time management, and problem solving."
-                        </p>
-                      </div>
-                    </div>
-                  </label>
-
-                  {/* Visual & Intuitive */}
-                  <label
-                    onClick={() => setSelectedStyle('visual')}
-                    className={`block p-4 rounded-xl border cursor-pointer transition-all ${
-                      selectedStyle === 'visual'
-                        ? 'border-midnight bg-champagne-light/30 shadow-subtle'
-                        : 'border-divider bg-white hover:border-slate-300'
-                    }`}
-                  >
-                    <div className="flex items-start gap-3.5">
-                      <div className={`p-2.5 rounded-lg shrink-0 ${selectedStyle === 'visual' ? 'bg-midnight text-champagne' : 'bg-slate-100 text-slate'}`}>
-                        <Eye className="w-5 h-5" />
-                      </div>
-                      <div className="flex-1">
-                        <div className="flex items-center justify-between">
-                          <span className="font-bold text-sm text-midnight">Visual & Intuitive</span>
-                          {selectedStyle === 'visual' && (
-                            <Check className="w-4 h-4 text-emerald" />
-                          )}
-                        </div>
-                        <p className="text-xs text-slate-muted mt-1 leading-relaxed">
-                          "I need visual mental models, flowcharts, and color-coded transaction mechanics to retain complex rules."
-                        </p>
-                      </div>
-                    </div>
-                  </label>
+                  <div className="space-y-2.5">
+                    {RESCUE_PACKS.map((pack) => {
+                      const active = selectedPackId === pack.id;
+                      return (
+                        <button
+                          key={pack.id}
+                          type="button"
+                          onClick={() => setSelectedPackId(pack.id)}
+                          className={`w-full text-left p-4 rounded-xl border transition-all ${
+                            active
+                              ? 'border-2 border-champagne bg-champagne-light/40 shadow-subtle'
+                              : 'border-divider bg-white hover:border-champagne-dark'
+                          }`}
+                        >
+                          <div className="flex items-center justify-between gap-2">
+                            <span className="text-sm font-bold text-midnight">{pack.name}</span>
+                            <span className="text-sm font-bold text-midnight">{pack.priceLabel}</span>
+                          </div>
+                          <div className="text-[11px] font-semibold text-champagne-dark mt-0.5">
+                            {pack.durationLabel}
+                          </div>
+                          <p className="text-xs text-slate-muted mt-1">{pack.description}</p>
+                        </button>
+                      );
+                    })}
+                  </div>
+                  <p className="mt-3 text-xs font-semibold text-midnight bg-alabaster border border-divider rounded-xl px-3.5 py-2.5 flex items-center gap-2">
+                    <Clock className="w-4 h-4 text-champagne-dark shrink-0" />
+                    <span>60 minutes = weak topic rescue. Full chapter = 3-session Mastery Pack.</span>
+                  </p>
                 </div>
               </div>
             )}
 
-            {/* STEP 2: Select Date & Time Slot */}
             {currentStep === 2 && (
               <div className="space-y-5">
                 <div>
-                  <h3 className="text-xl font-bold text-midnight tracking-tight">
-                    Select Your Session Schedule
-                  </h3>
-                  <p className="text-xs text-slate-muted mt-1">
-                    All times displayed in <strong className="text-midnight">Asia/Kolkata (IST)</strong>. Accommodates international candidates upon reservation.
-                  </p>
-                </div>
-
-                {/* Specialist and Chapter Mini Banner */}
-                <div className="p-3.5 rounded-xl bg-alabaster border border-divider flex items-center justify-between text-xs">
-                  <div>
-                    <div className="text-slate-muted">Focus Chapter</div>
-                    <div className="font-bold text-midnight">{specialist.signatureChapter}</div>
-                  </div>
-                  <div className="text-right">
-                    <div className="text-slate-muted">Duration & Rate</div>
-                    <div className="font-bold text-midnight">60 min &bull; Contact for details</div>
-                  </div>
-                </div>
-
-                {/* Date Selection */}
-                <div>
                   <label className="block text-xs font-bold uppercase tracking-wider text-slate-muted mb-2">
-                    Available Dates
+                    1. Select Date (Asia/Kolkata IST)
                   </label>
                   <div className="grid grid-cols-3 gap-2">
-                    {specialist.availableSlots.map((g) => (
+                    {assignedRescuer.availableSlots.map((group) => (
                       <button
-                        key={g.date}
+                        key={group.date}
                         type="button"
                         onClick={() => {
-                          setSelectedDate(g.date);
-                          if (g.slots.length > 0) setSelectedTimeSlot(g.slots[0]);
+                          setSelectedDate(group.date);
+                          if (group.slots.length > 0) setSelectedTimeSlot(group.slots[0]);
                         }}
                         className={`p-3 rounded-xl border text-center transition-all ${
-                          selectedDate === g.date
-                            ? 'bg-midnight text-white border-midnight shadow-subtle'
-                            : 'bg-white text-slate border-divider hover:border-slate-300'
+                          selectedDate === group.date
+                            ? 'bg-midnight text-white border-midnight'
+                            : 'bg-white text-midnight border-divider hover:border-champagne-dark'
                         }`}
                       >
-                        <div className="text-[10px] text-slate-light font-medium">{g.dayLabel}</div>
-                        <div className="text-xs font-bold mt-0.5">{g.date}</div>
+                        <div className="text-[10px] opacity-80">{group.dayLabel}</div>
+                        <div className="text-xs font-bold mt-0.5">{group.date}</div>
                       </button>
                     ))}
                   </div>
                 </div>
 
-                {/* Slot Selection */}
                 <div>
                   <label className="block text-xs font-bold uppercase tracking-wider text-slate-muted mb-2">
-                    Available Time Slots (IST)
+                    2. Select Time Slot
                   </label>
-                  {currentSlotGroup && currentSlotGroup.slots.length > 0 ? (
-                    <div className="grid grid-cols-2 gap-2">
-                      {currentSlotGroup.slots.map((slot) => (
-                        <button
-                          key={slot}
-                          type="button"
-                          onClick={() => setSelectedTimeSlot(slot)}
-                          className={`p-3 rounded-xl border text-center font-bold text-xs transition-all ${
-                            selectedTimeSlot === slot
-                              ? 'bg-champagne-light text-midnight border-champagne-border shadow-subtle'
-                              : 'bg-white text-slate border-divider hover:border-slate-300'
-                          }`}
-                        >
-                          <div className="flex items-center justify-center gap-1.5">
-                            <Clock className="w-3.5 h-3.5 text-champagne-dark" />
-                            <span>{slot}</span>
-                          </div>
-                        </button>
-                      ))}
-                    </div>
-                  ) : (
-                    <p className="text-xs text-slate-muted">No open slots on this date.</p>
-                  )}
+                  <div className="grid grid-cols-3 gap-2">
+                    {(currentSlotGroup?.slots || []).map((slot) => (
+                      <button
+                        key={slot}
+                        type="button"
+                        onClick={() => setSelectedTimeSlot(slot)}
+                        className={`py-2.5 px-2 rounded-xl border text-xs font-bold transition-all ${
+                          selectedTimeSlot === slot
+                            ? 'bg-midnight text-white border-midnight'
+                            : 'bg-white text-midnight border-divider hover:border-champagne-dark'
+                        }`}
+                      >
+                        {slot}
+                      </button>
+                    ))}
+                  </div>
                 </div>
 
-                {/* Optional Note */}
-                <div>
-                  <label className="block text-xs font-bold uppercase tracking-wider text-slate-muted mb-1.5">
-                    What specific question or simulation would you like to solve? (Optional)
-                  </label>
+                <div className="space-y-3 pt-2 border-t border-divider">
+                  <div className="text-xs font-bold uppercase tracking-wider text-slate-muted">
+                    3. Student Contact Details
+                  </div>
+                  <input
+                    type="text"
+                    required
+                    value={studentName}
+                    onChange={(e) => setStudentName(e.target.value)}
+                    placeholder="Student Full Name *"
+                    className="w-full px-3.5 py-2.5 text-xs bg-alabaster border border-divider rounded-xl text-midnight"
+                  />
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <input
+                      type="tel"
+                      required
+                      value={studentMobile}
+                      onChange={(e) => setStudentMobile(e.target.value)}
+                      placeholder="Mobile / WhatsApp Number *"
+                      className="w-full px-3.5 py-2.5 text-xs bg-alabaster border border-divider rounded-xl text-midnight"
+                    />
+                    <input
+                      type="email"
+                      value={studentEmail}
+                      onChange={(e) => setStudentEmail(e.target.value)}
+                      placeholder="Email Address (Optional)"
+                      className="w-full px-3.5 py-2.5 text-xs bg-alabaster border border-divider rounded-xl text-midnight"
+                    />
+                  </div>
                   <textarea
                     rows={2}
                     value={studentNote}
                     onChange={(e) => setStudentNote(e.target.value)}
-                    placeholder="e.g., I keep messing up operating vs financing classification for leases, or need help on a tricky 10-K MCQ."
-                    className="w-full bg-alabaster border border-divider rounded-xl p-3 text-xs text-midnight focus:bg-white focus:border-midnight focus:outline-none"
+                    placeholder="Specific weak topic or diagnostic mistake you want rescued (Optional)"
+                    className="w-full px-3.5 py-2.5 text-xs bg-alabaster border border-divider rounded-xl text-midnight"
                   />
                 </div>
               </div>
             )}
 
-            {/* STEP 3: Personalized Session Plan Preview */}
             {currentStep === 3 && (
               <div className="space-y-5">
-                <div>
-                  <h3 className="text-xl font-bold text-midnight tracking-tight">
-                    Your Personalized Session Plan
-                  </h3>
-                  <p className="text-xs text-slate-muted mt-1">
-                    Review your tailored session blueprint before completing the reservation.
-                  </p>
+                <div className="p-4 rounded-xl bg-emerald-50 border border-emerald-200 text-xs text-emerald-900">
+                  <strong className="font-bold">Pre-Payment Transparency:</strong> Review your exact chapter, date, time, price, and CRK1-assigned rescuer below before proceeding.
                 </div>
 
-                {/* Dynamic Adaptation Card */}
-                <div className="p-4 rounded-xl bg-champagne-light/50 border border-champagne-border">
-                  <div className="text-[11px] font-bold uppercase tracking-wider text-champagne-dark mb-1 flex items-center gap-1.5">
-                    <Sparkles className="w-3.5 h-3.5 text-champagne-dark" />
-                    <span>Specialist Adaptation Strategy</span>
+                <div className="bg-alabaster rounded-2xl border border-divider p-5 space-y-3 text-xs">
+                  <div className="flex justify-between gap-2 pb-2 border-b border-divider">
+                    <span className="text-slate-muted">Level &amp; Subject</span>
+                    <span className="font-bold text-midnight">CA Foundation &bull; Accounting</span>
                   </div>
-                  <div className="text-sm font-bold text-midnight mb-2">
-                    {specialist.signatureChapter} &times; {activeStyle.title}
+                  <div className="flex justify-between gap-2 pb-2 border-b border-divider">
+                    <span className="text-slate-muted">Chapter</span>
+                    <span className="font-bold text-midnight text-right">{selectedChapter}</span>
                   </div>
-                  <p className="text-xs text-slate leading-relaxed">
-                    {activeStyle.sessionBenefit}
-                  </p>
+                  <div className="flex justify-between gap-2 pb-2 border-b border-divider">
+                    <span className="text-slate-muted">Date &amp; Time</span>
+                    <span className="font-bold text-midnight">{selectedDate} &bull; {selectedTimeSlot}</span>
+                  </div>
+                  <div className="flex justify-between gap-2 pb-2 border-b border-divider">
+                    <span className="text-slate-muted">Assigned Teacher (CRK1 Assigned)</span>
+                    <span className="font-bold text-midnight text-right">
+                      {assignedRescuer.name}
+                      <span className="block text-[11px] font-medium text-champagne-dark">
+                        {assignedRescuer.title}
+                      </span>
+                    </span>
+                  </div>
+                  <div className="flex justify-between gap-2 pb-2 border-b border-divider">
+                    <span className="text-slate-muted">Selected Pack</span>
+                    <span className="font-bold text-midnight text-right">
+                      {selectedPack.name} ({selectedPack.durationLabel})
+                    </span>
+                  </div>
+                  <div className="flex justify-between items-center pt-1">
+                    <span className="font-bold text-midnight text-sm">Total Price</span>
+                    <span className="text-xl font-bold text-midnight">{selectedPack.priceLabel}</span>
+                  </div>
                 </div>
 
-                {/* Session Breakdown Details */}
-                <div className="bg-white rounded-xl border border-divider p-4 space-y-3 text-xs">
-                  <div className="flex justify-between pb-2 border-b border-divider">
-                    <span className="text-slate-muted">Target Qualification:</span>
-                    <strong className="text-midnight">{specialist.certifications[0]}</strong>
-                  </div>
-                  <div className="flex justify-between pb-2 border-b border-divider">
-                    <span className="text-slate-muted">Selected Specialist:</span>
-                    <strong className="text-midnight">{specialist.name} ({specialist.credentials.join(', ')})</strong>
-                  </div>
-                  <div className="flex justify-between pb-2 border-b border-divider">
-                    <span className="text-slate-muted">Specific Chapter:</span>
-                    <strong className="text-midnight">{specialist.signatureChapter}</strong>
-                  </div>
-                  <div className="flex justify-between pb-2 border-b border-divider">
-                    <span className="text-slate-muted">Learning Style:</span>
-                    <strong className="text-midnight">{activeStyle.title}</strong>
-                  </div>
-                  <div className="flex justify-between pb-2 border-b border-divider">
-                    <span className="text-slate-muted">Scheduled Slot:</span>
-                    <strong className="text-midnight">{selectedDate} at {selectedTimeSlot} (IST)</strong>
-                  </div>
-                  <div className="flex justify-between pb-2 border-b border-divider">
-                    <span className="text-slate-muted">Duration:</span>
-                    <strong className="text-midnight">60 Minutes Live 1-on-1</strong>
-                  </div>
-                  <div className="flex justify-between pt-1 text-sm">
-                    <span className="text-slate font-semibold">Total Session Investment:</span>
-                    <a
-                      href="https://wa.me/919811400000?text=Hello%20CRK1%2C%20please%20share%20session%20pricing%20details."
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="text-champagne-dark hover:text-midnight text-sm font-bold underline"
+                {/* Mandatory Policy Links before Payment */}
+                <label className="flex items-start gap-2.5 p-3.5 rounded-xl bg-white border border-divider cursor-pointer text-xs text-slate">
+                  <input
+                    type="checkbox"
+                    checked={acceptedPolicies}
+                    onChange={(e) => setAcceptedPolicies(e.target.checked)}
+                    className="mt-0.5 rounded border-divider text-midnight focus:ring-midnight"
+                  />
+                  <span>
+                    I have reviewed the chapter, date, time, price, and assigned teacher, and agree to CRK1’s{' '}
+                    <button
+                      type="button"
+                      onClick={(e) => {
+                        e.preventDefault();
+                        onClose();
+                        onNavigatePolicy?.('privacy-policy');
+                      }}
+                      className="font-bold text-midnight underline decoration-champagne"
                     >
-                      Contact for details
-                    </a>
-                  </div>
-                </div>
+                      Privacy Policy
+                    </button>
+                    ,{' '}
+                    <button
+                      type="button"
+                      onClick={(e) => {
+                        e.preventDefault();
+                        onClose();
+                        onNavigatePolicy?.('terms');
+                      }}
+                      className="font-bold text-midnight underline decoration-champagne"
+                    >
+                      Terms &amp; Conditions
+                    </button>
+                    , and{' '}
+                    <button
+                      type="button"
+                      onClick={(e) => {
+                        e.preventDefault();
+                        onClose();
+                        onNavigatePolicy?.('refund-policy');
+                      }}
+                      className="font-bold text-midnight underline decoration-champagne"
+                    >
+                      Refund Policy
+                    </button>
+                    .
+                  </span>
+                </label>
 
-                {studentNote && (
-                  <div className="p-3 bg-alabaster rounded-xl border border-divider text-xs">
-                    <span className="font-bold text-slate-muted block mb-0.5">Your Question Note:</span>
-                    <p className="text-slate italic">"{studentNote}"</p>
+                {validationError && (
+                  <div className="p-3 rounded-xl bg-red-50 border border-red-200 text-xs text-red-700 font-medium">
+                    {validationError}
                   </div>
                 )}
-
-                {/* Honest Prototype Limitation Notice */}
-                <div className="p-3.5 rounded-xl bg-slate-50 border border-divider flex items-start gap-2.5 text-xs text-slate-muted">
-                  <Info className="w-4 h-4 text-champagne-dark shrink-0 mt-0.5" />
-                  <div>
-                    This is an interactive demonstration booking. No actual payment is collected and no calendar event is broadcast to external servers. Your booking will be saved locally in your browser session.
-                  </div>
-                </div>
               </div>
             )}
 
-            {/* STEP 4: Booking Confirmation Screen */}
             {currentStep === 4 && confirmedBooking && (
-              <div className="space-y-6 text-center py-4">
-                <div className="w-16 h-16 bg-emerald-light border-2 border-emerald rounded-full flex items-center justify-center mx-auto text-emerald">
-                  <CheckCircle2 className="w-8 h-8" />
+              <div className="space-y-5 text-center py-2">
+                <div className="w-14 h-14 rounded-full bg-emerald-50 border border-emerald-200 flex items-center justify-center mx-auto">
+                  <CheckCircle2 className="w-8 h-8 text-emerald" />
                 </div>
-
                 <div>
-                  <span className="inline-block px-3 py-1 bg-champagne-light border border-champagne-border rounded-full text-xs font-bold text-midnight uppercase tracking-wider mb-2">
-                    Booking Confirmed (Demo)
+                  <span className="text-[11px] font-bold uppercase tracking-wider text-champagne-dark">
+                    Reference: {confirmedBooking.reference}
                   </span>
-                  <h3 className="text-2xl font-bold text-midnight tracking-tight">
-                    Your Concept Breakthrough Is Scheduled!
+                  <h3 className="text-xl font-bold text-midnight mt-1">
+                    Your Rescue Slot Request is Saved
                   </h3>
                   <p className="text-xs text-slate-muted mt-1">
-                    Booking Reference:{' '}
-                    <strong className="text-midnight font-mono text-sm">
-                      {confirmedBooking.reference}
-                    </strong>
+                    Complete your payment link or confirm immediately on WhatsApp with our academic coordinator.
                   </p>
                 </div>
 
-                {/* Full Session Summary Box */}
-                <div className="bg-alabaster p-5 rounded-2xl border border-divider text-left space-y-2.5 text-xs">
-                  <div className="flex justify-between border-b border-divider pb-2">
-                    <span className="text-slate-muted">Specialist:</span>
-                    <span className="font-bold text-midnight">{confirmedBooking.specialistName}</span>
-                  </div>
-                  <div className="flex justify-between border-b border-divider pb-2">
-                    <span className="text-slate-muted">Chapter:</span>
-                    <span className="font-bold text-midnight">{confirmedBooking.chapter}</span>
-                  </div>
-                  <div className="flex justify-between border-b border-divider pb-2">
-                    <span className="text-slate-muted">Exam Framework:</span>
-                    <span className="font-bold text-midnight">{confirmedBooking.certification}</span>
-                  </div>
-                  <div className="flex justify-between border-b border-divider pb-2">
-                    <span className="text-slate-muted">Date & Time:</span>
-                    <span className="font-bold text-midnight">{confirmedBooking.date} &bull; {confirmedBooking.timeSlot} (IST)</span>
-                  </div>
-                  <div className="flex justify-between border-b border-divider pb-2">
-                    <span className="text-slate-muted">Learning Style:</span>
-                    <span className="font-bold text-midnight capitalize">{confirmedBooking.learningStyle.replace('-', ' ')}</span>
-                  </div>
-                  <div className="flex justify-between pt-1">
-                    <span className="text-slate-muted">Session Status:</span>
-                    <span className="font-bold text-emerald">Confirmed (Demo Active)</span>
-                  </div>
+                <div className="bg-alabaster rounded-2xl border border-divider p-4 text-left text-xs space-y-2">
+                  <div><strong>Chapter:</strong> {confirmedBooking.chapter}</div>
+                  <div><strong>Assigned Rescuer:</strong> {confirmedBooking.specialistName} ({confirmedBooking.specialistTitle})</div>
+                  <div><strong>Slot:</strong> {confirmedBooking.date} &bull; {confirmedBooking.timeSlot}</div>
+                  <div><strong>Price:</strong> ₹{confirmedBooking.feeAmount.toLocaleString('en-IN')} ({confirmedBooking.durationMinutes} min)</div>
                 </div>
 
-                <div className="p-3 bg-white border border-divider rounded-xl text-xs text-slate-muted">
-                  Virtual session room:{' '}
-                  <span className="font-mono text-midnight underline">
-                    {confirmedBooking.meetingLinkPlaceholder}
-                  </span>
-                </div>
-
-                <div className="flex flex-col gap-2.5 pt-2">
+                <div className="flex flex-col gap-2.5">
+                  <a
+                    href={whatsappBookingLink}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="w-full py-3 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold flex items-center justify-center gap-2"
+                  >
+                    <MessageCircle className="w-4 h-4" />
+                    <span>Confirm &amp; Pay via WhatsApp Coordinator</span>
+                  </a>
                   <button
                     type="button"
                     onClick={() => {
                       onClose();
                       onOpenDashboard();
                     }}
-                    className="w-full py-3 text-xs font-bold text-white bg-midnight hover:bg-midnight-soft rounded-xl transition-all shadow-subtle flex items-center justify-center gap-2"
+                    className="w-full py-3 px-4 rounded-xl bg-midnight text-white text-xs font-bold hover:bg-midnight-soft"
                   >
-                    <span>View in My Bookings & Dashboard</span>
-                    <ArrowRight className="w-4 h-4 text-champagne" />
-                  </button>
-
-                  <button
-                    type="button"
-                    onClick={onClose}
-                    className="w-full py-2.5 text-xs font-semibold text-slate-muted hover:text-midnight transition-colors"
-                  >
-                    Return to CRK1
+                    View My Bookings
                   </button>
                 </div>
               </div>
             )}
-
           </div>
 
-          {/* Drawer Footer Controls (Steps 1 to 3) */}
+          {/* Footer Controls */}
           {currentStep < 4 && (
-            <div className="p-5 border-t border-divider bg-alabaster flex items-center justify-between">
+            <div className="p-5 border-t border-divider bg-alabaster flex items-center justify-between gap-3">
               {currentStep > 1 ? (
                 <button
                   type="button"
-                  onClick={() => setCurrentStep((prev) => (prev - 1) as any)}
-                  className="px-4 py-2 text-xs font-semibold text-slate-muted hover:text-midnight transition-colors flex items-center gap-1.5"
+                  onClick={() => setCurrentStep((prev) => (prev - 1) as 1 | 2 | 3)}
+                  className="px-4 py-2.5 rounded-xl bg-white border border-divider text-xs font-semibold text-midnight inline-flex items-center gap-1.5"
                 >
                   <ArrowLeft className="w-3.5 h-3.5" />
-                  <span>Back</span>
+                  Back
                 </button>
               ) : (
+                <div className="text-xs font-bold text-midnight">
+                  {selectedPack.priceLabel}
+                </div>
+              )}
+
+              {currentStep === 1 && (
                 <button
                   type="button"
-                  onClick={onClose}
-                  className="px-4 py-2 text-xs font-semibold text-slate-muted hover:text-midnight transition-colors"
+                  onClick={() => setCurrentStep(2)}
+                  className="px-5 py-2.5 rounded-xl bg-midnight hover:bg-midnight-soft text-white text-xs font-bold inline-flex items-center gap-1.5"
                 >
-                  Cancel
+                  <span>Select Slot</span>
+                  <ArrowRight className="w-3.5 h-3.5 text-champagne" />
                 </button>
               )}
 
-              {currentStep < 3 ? (
+              {currentStep === 2 && (
                 <button
                   type="button"
-                  onClick={() => setCurrentStep((prev) => (prev + 1) as any)}
-                  className="px-6 py-2.5 text-xs font-bold text-white bg-midnight hover:bg-midnight-soft active:scale-[0.99] rounded-xl transition-all shadow-subtle flex items-center gap-2"
+                  onClick={() => {
+                    if (!studentName.trim() || !studentMobile.trim()) {
+                      setValidationError('Please enter your name and mobile number.');
+                      return;
+                    }
+                    setValidationError('');
+                    setCurrentStep(3);
+                  }}
+                  className="px-5 py-2.5 rounded-xl bg-midnight hover:bg-midnight-soft text-white text-xs font-bold inline-flex items-center gap-1.5"
                 >
-                  <span>Continue</span>
-                  <ArrowRight className="w-4 h-4 text-champagne" />
+                  <span>Review Assigned Teacher &amp; Price</span>
+                  <ArrowRight className="w-3.5 h-3.5 text-champagne" />
                 </button>
-              ) : (
+              )}
+
+              {currentStep === 3 && (
                 <button
                   type="button"
                   onClick={handleConfirmBooking}
-                  className="px-7 py-2.5 text-xs font-bold text-white bg-midnight hover:bg-midnight-soft active:scale-[0.99] rounded-xl transition-all shadow-elevated flex items-center gap-2"
+                  className="px-5 py-2.5 rounded-xl bg-midnight hover:bg-midnight-soft text-white text-xs font-bold inline-flex items-center gap-1.5"
                 >
-                  <Sparkles className="w-4 h-4 text-champagne" />
-                  <span>Confirm Demo Booking</span>
+                  <ShieldCheck className="w-4 h-4 text-champagne" />
+                  <span>Proceed to Payment / Confirm</span>
                 </button>
               )}
             </div>

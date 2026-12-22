@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, Suspense, lazy } from 'react';
 import { Navbar } from './components/layout/Navbar';
 import { Hero } from './components/sections/Hero';
 import { TrustStrip } from './components/sections/TrustStrip';
@@ -12,23 +12,25 @@ import { TrustAndSafety } from './components/sections/TrustAndSafety';
 import { FAQ } from './components/sections/FAQ';
 import { Footer } from './components/layout/Footer';
 
-// Dedicated Pages
-import { StudentsPage } from './components/pages/StudentsPage';
-import { TrainingsPage } from './components/pages/TrainingsPage';
-import { PlacementsPage } from './components/pages/PlacementsPage';
-import { PartnershipsPage } from './components/pages/PartnershipsPage';
-import { CourseExplorerSection } from './components/courses/CourseExplorerSection';
-import { QualificationDetailPage } from './components/pages/QualificationDetailPage';
-import { LearningPlanBuilder, LearningPlanPrefill } from './components/courses/LearningPlanBuilder';
+// Dedicated Pages (Lazy-loaded for fast mobile startup)
+const StudentsPage = lazy(() => import('./components/pages/StudentsPage').then((m) => ({ default: m.StudentsPage })));
+const TrainingsPage = lazy(() => import('./components/pages/TrainingsPage').then((m) => ({ default: m.TrainingsPage })));
+const PlacementsPage = lazy(() => import('./components/pages/PlacementsPage').then((m) => ({ default: m.PlacementsPage })));
+const PartnershipsPage = lazy(() => import('./components/pages/PartnershipsPage').then((m) => ({ default: m.PartnershipsPage })));
+const CourseExplorerSection = lazy(() => import('./components/courses/CourseExplorerSection').then((m) => ({ default: m.CourseExplorerSection })));
+const QualificationDetailPage = lazy(() => import('./components/pages/QualificationDetailPage').then((m) => ({ default: m.QualificationDetailPage })));
+const LearningPlanBuilder = lazy(() => import('./components/courses/LearningPlanBuilder').then((m) => ({ default: m.LearningPlanBuilder })));
+import type { LearningPlanPrefill } from './components/courses/LearningPlanBuilder';
 import { PortalAuthProvider, usePortalAuth } from './contexts/PortalAuthContext';
 import { CurrencyProvider } from './contexts/CurrencyContext';
-import { PortalAuthPage } from './components/portal/PortalAuthPage';
-import { ExploreCoursesPage } from './components/portal/ExploreCoursesPage';
-import { PortalCourseDetailPage } from './components/portal/PortalCourseDetailPage';
-import { CourseLearningPage } from './components/portal/CourseLearningPage';
-import { StudentPortalPage } from './components/portal/StudentPortalPage';
-import { AdminPortalPage } from './components/portal/AdminPortalPage';
-import { TeacherPortalPage } from './components/portal/TeacherPortalPage';
+const PortalAuthPage = lazy(() => import('./components/portal/PortalAuthPage').then((m) => ({ default: m.PortalAuthPage })));
+const ExploreCoursesPage = lazy(() => import('./components/portal/ExploreCoursesPage').then((m) => ({ default: m.ExploreCoursesPage })));
+const PortalCourseDetailPage = lazy(() => import('./components/portal/PortalCourseDetailPage').then((m) => ({ default: m.PortalCourseDetailPage })));
+const CourseLearningPage = lazy(() => import('./components/portal/CourseLearningPage').then((m) => ({ default: m.CourseLearningPage })));
+const StudentPortalPage = lazy(() => import('./components/portal/StudentPortalPage').then((m) => ({ default: m.StudentPortalPage })));
+const AdminPortalPage = lazy(() => import('./components/portal/AdminPortalPage').then((m) => ({ default: m.AdminPortalPage })));
+const TeacherPortalPage = lazy(() => import('./components/portal/TeacherPortalPage').then((m) => ({ default: m.TeacherPortalPage })));
+const PolicyPage = lazy(() => import('./components/pages/PolicyPage').then((m) => ({ default: m.PolicyPage })));
 
 // Modals and Drawers
 import { BookingDrawer } from './components/booking/BookingDrawer';
@@ -47,7 +49,7 @@ import {
   usePersistentPartnershipInquiries,
   usePersistentStudentCourses
 } from './hooks/usePersistentState';
-import { SPECIALISTS_DATA } from './data/specialists';
+import { SPECIALISTS_DATA, assignRescuerForChapter } from './data/specialists';
 import {
   CertificationId,
   Specialist,
@@ -60,7 +62,7 @@ import {
   PartnershipInquiry,
   AuthUser
 } from './types';
-import { Sparkles } from 'lucide-react';
+import { MessageCircle, Sparkles } from 'lucide-react';
 
 function resolveRouteFromHash(): { page: PageRoute; qualSlug?: string; portalCourseId?: string } {
   const rawHash = window.location.hash.replace(/^#\/?/, '');
@@ -88,6 +90,9 @@ function resolveRouteFromHash(): { page: PageRoute; qualSlug?: string; portalCou
   if (hash.startsWith('trainings')) return { page: 'trainings' };
   if (hash.startsWith('placements')) return { page: 'placements' };
   if (hash.startsWith('partnerships')) return { page: 'partnerships' };
+  if (hash.startsWith('privacy-policy')) return { page: 'privacy-policy' };
+  if (hash.startsWith('terms')) return { page: 'terms' };
+  if (hash.startsWith('refund-policy')) return { page: 'refund-policy' };
   if (hash.startsWith('login')) return { page: 'login' };
   return { page: 'home' };
 }
@@ -129,6 +134,7 @@ function AppInner() {
 
   // Active UI modal & drawer state
   const [bookingSpecialist, setBookingSpecialist] = useState<Specialist | null>(null);
+  const [bookingPrefill, setBookingPrefill] = useState<{ chapter?: string; packId?: string }>({});
   const [isDiagnosticOpen, setIsDiagnosticOpen] = useState(false);
   const [isExpertModalOpen, setIsExpertModalOpen] = useState(false);
 
@@ -220,6 +226,18 @@ function AppInner() {
       partnerships: {
         title: 'Institutional & Academic Partnerships | CRK1',
         desc: 'Partner with CRK1 for chapter-specialist finance instruction.'
+      },
+      'privacy-policy': {
+        title: 'Privacy Policy | CRK1 Education',
+        desc: 'How CRK1 Education collects, protects, and uses student diagnostic and booking information.'
+      },
+      terms: {
+        title: 'Terms & Conditions | CRK1 Education',
+        desc: 'Terms and conditions for CRK1 chapter diagnostic and rescue sessions.'
+      },
+      'refund-policy': {
+        title: 'Refund & Cancellation Policy | CRK1 Education',
+        desc: 'Clear cancellation and refund policy for CRK1 Education chapter rescue bookings.'
       }
     };
     const meta = routeMeta[activePage] || routeMeta.home;
@@ -388,19 +406,27 @@ function AppInner() {
       />
 
       <main className="flex-1">
+        <Suspense
+          fallback={
+            <div className="py-24 text-center text-xs font-semibold text-slate-muted">
+              Loading CRK1...
+            </div>
+          }
+        >
         {activePage === 'home' && (
           <>
             <Hero
-              onFindExpert={() => {
-                const el = document.getElementById('instant-match');
-                if (el) el.scrollIntoView({ behavior: 'smooth' });
-              }}
+              onFindExpert={() => setIsDiagnosticOpen(true)}
               onExploreHowItWorks={() => {
-                const el = document.getElementById('how-it-works');
+                const el = document.getElementById('marketplace');
                 if (el) el.scrollIntoView({ behavior: 'smooth' });
               }}
               onOpenEducator={() => setIsExpertModalOpen(true)}
               onSelectSpecialistForBooking={handleSelectSpecialistForBooking}
+              onBookChapter={(chapterName) => {
+                setBookingPrefill({ chapter: chapterName });
+                setBookingSpecialist(assignRescuerForChapter(chapterName || 'Partnership and LLP Accounts'));
+              }}
             />
 
             <TrustStrip />
@@ -414,6 +440,7 @@ function AppInner() {
             <InstantMatch
               onFilterChange={(filters) => setMarketplaceFilters(filters)}
               onSelectSpecialist={handleSelectSpecialistForBooking}
+              onOpenDiagnostic={() => setIsDiagnosticOpen(true)}
             />
 
             <Comparison />
@@ -424,7 +451,11 @@ function AppInner() {
               initialLearningStyle={marketplaceFilters.learningStyle}
               savedSpecialistIds={savedIds}
               onToggleSaveSpecialist={handleToggleSaveSpecialist}
-              onBookSpecialist={(spec) => setBookingSpecialist(spec)}
+              onBookSpecialist={(spec, prefillChapter, prefillPackId) => {
+                setBookingPrefill({ chapter: prefillChapter, packId: prefillPackId });
+                setBookingSpecialist(spec);
+              }}
+              onOpenDiagnostic={() => setIsDiagnosticOpen(true)}
             />
 
             <EducatorSection onOpenApplication={() => setIsExpertModalOpen(true)} />
@@ -613,7 +644,28 @@ function AppInner() {
             onSubmitInquiry={handlePartnershipInquiry}
           />
         )}
+
+        {(activePage === 'privacy-policy' || activePage === 'terms' || activePage === 'refund-policy') && (
+          <PolicyPage
+            type={activePage}
+            onBackHome={() => handleNavigate('home')}
+            onNavigatePolicy={(page) => handleNavigate(page)}
+          />
+        )}
+        </Suspense>
       </main>
+
+      {/* Persistent Floating WhatsApp Button (Visible on Mobile & Desktop) */}
+      <a
+        href="https://wa.me/919811400000?text=Hello%20CRK1%20Team%2C%20I%20need%20help%20with%20a%20CA%20Foundation%20Accounting%20chapter."
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label="Chat on WhatsApp"
+        className="fixed bottom-5 right-5 z-40 inline-flex items-center gap-2 px-4 py-3 rounded-full bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold shadow-floating border border-emerald-500 transition-transform hover:scale-105"
+      >
+        <MessageCircle className="w-4 h-4 shrink-0" />
+        <span className="hidden sm:inline">WhatsApp Us</span>
+      </a>
 
       {/* Footer Experience */}
       <Footer
@@ -628,18 +680,29 @@ function AppInner() {
       {/* Modals & Drawers */}
       <BookingDrawer
         specialist={bookingSpecialist}
+        initialChapter={bookingPrefill.chapter}
+        initialPackId={bookingPrefill.packId}
         isOpen={Boolean(bookingSpecialist)}
-        onClose={() => setBookingSpecialist(null)}
+        onClose={() => {
+          setBookingSpecialist(null);
+          setBookingPrefill({});
+        }}
         onBookingConfirmed={handleBookingConfirmed}
         onOpenDashboard={() => {
           setBookingSpecialist(null);
+          setBookingPrefill({});
           setIsDashboardOpen(true);
         }}
+        onNavigatePolicy={(page) => handleNavigate(page)}
       />
 
       <DiagnosticPopupModal
         isOpen={isDiagnosticOpen}
         onClose={() => setIsDiagnosticOpen(false)}
+        onBookChapter={(chapterName) => {
+          setBookingPrefill({ chapter: chapterName });
+          setBookingSpecialist(assignRescuerForChapter(chapterName));
+        }}
       />
 
       <EducatorApplicationModal

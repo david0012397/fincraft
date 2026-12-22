@@ -1,0 +1,148 @@
+import React from 'react';
+import { ArrowLeft, ShieldCheck, FileText, RefreshCw } from 'lucide-react';
+import { PageRoute } from '../../types';
+
+interface PolicyPageProps {
+  type: 'privacy-policy' | 'terms' | 'refund-policy';
+  onBackHome: () => void;
+  onNavigatePolicy: (page: PageRoute) => void;
+}
+
+export const PolicyPage: React.FC<PolicyPageProps> = ({
+  type,
+  onBackHome,
+  onNavigatePolicy
+}) => {
+  const meta = {
+    'privacy-policy': {
+      title: 'Privacy Policy',
+      icon: ShieldCheck,
+      updated: 'December 2026',
+      sections: [
+        {
+          heading: '1. Information We Collect',
+          body: 'When you take a free chapter diagnostic, join a waitlist, or book a chapter rescue session on CRK1 Education (crk1.com), we collect your name, mobile / WhatsApp number, email address (if provided), selected qualification level, chapter, diagnostic score, and identified weak areas.'
+        },
+        {
+          heading: '2. How We Use Your Information',
+          body: 'Your diagnostic responses and contact details are used solely to generate your chapter mistake report, assign a founder-checked rescuer matched to your chapter and time slot, coordinate live sessions over WhatsApp or video call, and notify you when January 2027 subjects open if you join a waitlist.'
+        },
+        {
+          heading: '3. Data Protection & Third-Party Tools',
+          body: 'We do not sell or rent student contact details to third parties. Authentication and session data use Firebase/Google services where enabled, and diagnostic lead logs are restricted to authorized CRK1 academic coordinators.'
+        },
+        {
+          heading: '4. Contact for Privacy Requests',
+          body: 'For access, correction, or deletion of your student records, write to hello@crk1.com or message our official WhatsApp support.'
+        }
+      ]
+    },
+    terms: {
+      title: 'Terms & Conditions',
+      icon: FileText,
+      updated: 'December 2026',
+      sections: [
+        {
+          heading: '1. Scope of Service',
+          body: 'CRK1 Education provides chapter-specific diagnostic assessments and live online chapter rescue sessions (Group Rescue, 1-on-1 Rescue, and 3-Session Mastery Pack). Students select their level, subject, chapter, and time slot; CRK1 assigns the suitable founder-checked rescuer.'
+        },
+        {
+          heading: '2. No Examination Guarantees',
+          body: 'CRK1 provides conceptual clarity, mistake diagnosis, and exam-oriented practice. We do not promise or guarantee specific examination marks, ranks, or pass outcomes, as examination performance depends on individual student effort and ICAI/exam body evaluation.'
+        },
+        {
+          heading: '3. Session Conduct & Scheduling',
+          body: 'Students must join scheduled rescue sessions on time. Rescheduling requests made at least 12 hours before the confirmed slot are accommodated subject to faculty slot availability.'
+        },
+        {
+          heading: '4. Independent Platform',
+          body: 'CRK1 Education is an independent educational platform and is not affiliated with or endorsed by ICAI, AICPA, IMA, CPA Australia, CPA Canada, CFA Institute, or ACCA.'
+        }
+      ]
+    },
+    'refund-policy': {
+      title: 'Refund & Cancellation Policy',
+      icon: RefreshCw,
+      updated: 'December 2026',
+      sections: [
+        {
+          heading: '1. Full Pre-Payment Clarity',
+          body: 'Before making any payment on CRK1, you are shown the exact chapter, date, time, price (₹499 Group Rescue, ₹1,499 1-on-1 Rescue, or ₹1,299 3-Session Mastery Pack), and your CRK1-assigned rescuer.'
+        },
+        {
+          heading: '2. Cancellation Before Session Start',
+          body: 'If you cancel at least 24 hours before your scheduled session, you may choose either a 100% refund to your original payment method or a free reschedule to another available slot.'
+        },
+        {
+          heading: '3. Missed Sessions & Partial Packs',
+          body: 'If CRK1 or an assigned rescuer cancels or is unable to conduct a confirmed session, a 100% refund or immediate replacement slot is provided. For the 3-Session Mastery Pack, unused remaining sessions cancelled with 24+ hours notice are refunded on a pro-rata basis.'
+        },
+        {
+          heading: '4. Refund Processing Timeline',
+          body: 'Approved refunds are initiated within 3–5 business days. To request a reschedule or refund, email hello@crk1.com or message our WhatsApp coordinator with your booking reference.'
+        }
+      ]
+    }
+  }[type];
+
+  const Icon = meta.icon;
+
+  return (
+    <section className="py-16 md:py-24 bg-alabaster min-h-[70vh]">
+      <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
+        <button
+          type="button"
+          onClick={onBackHome}
+          className="inline-flex items-center gap-1.5 text-xs font-bold text-midnight hover:text-champagne-dark mb-6"
+        >
+          <ArrowLeft className="w-4 h-4" />
+          Back to Home
+        </button>
+
+        <div className="bg-white rounded-2xl border border-divider p-6 sm:p-10 shadow-subtle space-y-6">
+          <div className="border-b border-divider pb-5">
+            <span className="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-champagne-dark">
+              <Icon className="w-4 h-4" />
+              CRK1 Education Legal &amp; Policies
+            </span>
+            <h1 className="text-2xl sm:text-3xl font-bold text-midnight mt-2">{meta.title}</h1>
+            <p className="text-xs text-slate-muted mt-1">Last updated: {meta.updated}</p>
+          </div>
+
+          <div className="space-y-5">
+            {meta.sections.map((sec) => (
+              <div key={sec.heading} className="space-y-1.5">
+                <h2 className="text-sm sm:text-base font-bold text-midnight">{sec.heading}</h2>
+                <p className="text-xs sm:text-sm text-slate leading-relaxed">{sec.body}</p>
+              </div>
+            ))}
+          </div>
+
+          <div className="pt-5 border-t border-divider flex flex-wrap gap-3 text-xs font-semibold">
+            <button
+              type="button"
+              onClick={() => onNavigatePolicy('privacy-policy')}
+              className={`px-3 py-1.5 rounded-lg border ${type === 'privacy-policy' ? 'bg-midnight text-white border-midnight' : 'bg-alabaster text-midnight border-divider'}`}
+            >
+              Privacy Policy
+            </button>
+            <button
+              type="button"
+              onClick={() => onNavigatePolicy('terms')}
+              className={`px-3 py-1.5 rounded-lg border ${type === 'terms' ? 'bg-midnight text-white border-midnight' : 'bg-alabaster text-midnight border-divider'}`}
+            >
+              Terms &amp; Conditions
+            </button>
+            <button
+              type="button"
+              onClick={() => onNavigatePolicy('refund-policy')}
+              className={`px-3 py-1.5 rounded-lg border ${type === 'refund-policy' ? 'bg-midnight text-white border-midnight' : 'bg-alabaster text-midnight border-divider'}`}
+            >
+              Refund Policy
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+};

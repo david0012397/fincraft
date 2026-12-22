@@ -176,12 +176,12 @@ export const CourseExplorerSection: React.FC<CourseExplorerSectionProps> = ({
                       {qual.monogram}
                     </span>
                     {qual.comingSoon ? (
-                      <span className="text-[10px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-slate-200 text-slate-700 border border-slate-300">
-                        Coming Soon
+                      <span className="text-[10px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-amber-50 text-amber-800 border border-amber-200">
+                        Opening Jan 2027
                       </span>
                     ) : (
                       <span className="text-[10px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-emerald-50 text-emerald-800 border border-emerald-200">
-                        Available Now
+                        Live Now
                       </span>
                     )}
                   </div>
@@ -201,17 +201,25 @@ export const CourseExplorerSection: React.FC<CourseExplorerSectionProps> = ({
                   </div>
                   <button
                     type="button"
-                    onClick={() => onSelectQualification(qual.slug)}
+                    onClick={() => {
+                      if (qual.comingSoon) {
+                        setWlCourse(qual.code);
+                        setWaitlistOpen(true);
+                        setWlSubmittedRef(null);
+                      } else {
+                        onSelectQualification(qual.slug);
+                      }
+                    }}
                     className={`w-full py-2.5 px-4 rounded-xl text-xs font-semibold flex items-center justify-center gap-2 transition-colors ${
                       qual.comingSoon
-                        ? 'bg-white text-slate border border-divider hover:border-midnight hover:text-midnight'
+                        ? 'bg-white text-midnight border border-divider hover:border-champagne-dark'
                         : 'bg-midnight hover:bg-midnight-soft text-white'
                     }`}
                   >
-                    <span>{qual.comingSoon ? 'Coming Soon • Preview' : 'Explore classes'}</span>
+                    <span>{qual.comingSoon ? 'Opening January 2027 — Join Waitlist' : 'Explore classes'}</span>
                     <ArrowRight
                       className={`w-3.5 h-3.5 transition-transform group-hover:translate-x-0.5 ${
-                        qual.comingSoon ? 'text-slate-muted' : 'text-champagne'
+                        qual.comingSoon ? 'text-champagne-dark' : 'text-champagne'
                       }`}
                     />
                   </button>
