@@ -1,5 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { ArrowLeft, ExternalLink, FileSpreadsheet, Sparkles, X } from 'lucide-react';
+import { ArrowLeft, ExternalLink, FileSpreadsheet, Sparkles, UserCheck, X } from 'lucide-react';
 import { DIAGNOSTIC_TRACKS, type DiagnosticSubject, type DiagnosticTrack } from '../../data/diagnostics';
 
 interface DiagnosticPopupModalProps {
@@ -11,6 +11,11 @@ function toEmbedUrl(url: string): string {
   if (!url) return '';
   if (url.includes('embedded=true')) return url;
   return url.includes('?') ? `${url}&embedded=true` : `${url}?embedded=true`;
+}
+
+function toAccountChooserUrl(url: string): string {
+  if (!url) return '';
+  return `https://accounts.google.com/AccountChooser?continue=${encodeURIComponent(url)}`;
 }
 
 export const DiagnosticPopupModal: React.FC<DiagnosticPopupModalProps> = ({
@@ -128,21 +133,37 @@ export const DiagnosticPopupModal: React.FC<DiagnosticPopupModalProps> = ({
 
               {(selectedSubject?.googleFormUrl || selectedTrack.googleFormUrl) ? (
                 <div className="bg-white border border-divider rounded-xl overflow-hidden">
-                  <div className="px-4 py-3 border-b border-divider flex items-center justify-between gap-2 bg-alabaster/70">
+                  <div className="px-4 py-3 border-b border-divider flex flex-wrap items-center justify-between gap-2 bg-alabaster/70">
                     <span className="text-xs font-bold text-midnight">
                       {selectedSubject
                         ? `${selectedTrack.name} — ${selectedSubject.name}`
                         : `${selectedTrack.name} — Google Form Diagnostic`}
                     </span>
-                    <a
-                      href={selectedSubject?.googleFormUrl || selectedTrack.googleFormUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1 text-xs font-bold text-champagne-dark hover:text-midnight underline"
-                    >
-                      Open in New Tab
-                      <ExternalLink className="w-3.5 h-3.5" />
-                    </a>
+                    <div className="flex flex-wrap items-center gap-3">
+                      <a
+                        href={toAccountChooserUrl(selectedSubject?.googleFormUrl || selectedTrack.googleFormUrl)}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-midnight text-white text-xs font-semibold hover:bg-midnight/90 transition-colors"
+                      >
+                        <UserCheck className="w-3.5 h-3.5 text-champagne" />
+                        Choose Google Account
+                      </a>
+                      <a
+                        href={selectedSubject?.googleFormUrl || selectedTrack.googleFormUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-1 text-xs font-bold text-champagne-dark hover:text-midnight underline"
+                      >
+                        Open in New Tab
+                        <ExternalLink className="w-3.5 h-3.5" />
+                      </a>
+                    </div>
+                  </div>
+                  <div className="px-4 py-2 bg-amber-50/70 border-b border-divider text-[11px] text-slate-700 flex flex-wrap items-center justify-between gap-2">
+                    <span>
+                      Using a different Gmail? Click <strong>Choose Google Account</strong> to select or add your own Google account before submitting.
+                    </span>
                   </div>
                   <iframe
                     key={selectedSubject?.googleFormUrl || selectedTrack.googleFormUrl}
