@@ -118,6 +118,7 @@ export interface Specialist {
   sessionDurationMins: number;
   liveStatus?: 'Live Now';
   assignedChapters?: string[];
+  introVideoUrl?: string;
   promise: string;
   bio: string;
   teachingPhilosophy: string;

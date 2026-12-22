@@ -94,6 +94,22 @@ export const SpecialistDetailModal: React.FC<SpecialistDetailModalProps> = ({
           </div>
 
           <div className="p-6 sm:p-8 space-y-6 max-h-[65vh] overflow-y-auto">
+            {specialist.introVideoUrl && (
+              <div className="rounded-xl overflow-hidden border border-divider bg-midnight">
+                <video
+                  src={specialist.introVideoUrl}
+                  autoPlay
+                  loop
+                  muted
+                  controls
+                  playsInline
+                  preload="metadata"
+                  aria-label={`${specialist.name} introduction video`}
+                  className="w-full max-h-64 object-contain bg-midnight"
+                />
+              </div>
+            )}
+
             <div className="p-4 rounded-xl bg-champagne-light/50 border border-champagne-border">
               <div className="text-xs font-bold text-midnight mb-1 flex items-center gap-1.5">
                 <GraduationCap className="w-4 h-4 text-champagne-dark" />
