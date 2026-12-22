@@ -1,3 +1,9 @@
+export interface DiagnosticSubject {
+  id: string;
+  name: string;
+  googleFormUrl: string;
+}
+
 export interface DiagnosticTrack {
   id: string;
   name: string;
@@ -5,15 +11,43 @@ export interface DiagnosticTrack {
   comingSoon: boolean;
   /** Paste the Google Form URL here (e.g. https://docs.google.com/forms/d/e/.../viewform) */
   googleFormUrl: string;
+  subjects?: DiagnosticSubject[];
 }
 
 export const DIAGNOSTIC_TRACKS: DiagnosticTrack[] = [
   {
     id: 'ca-foundation',
     name: 'CA Foundation',
-    subtitle: 'ICAI New Scheme — Accounting, Business Laws, Quantitative Aptitude & Business Economics',
+    subtitle: 'ICAI New Scheme — Select a subject diagnostic below to begin',
     comingSoon: false,
-    googleFormUrl: ''
+    googleFormUrl: '',
+    subjects: [
+      {
+        id: 'npo-subscription',
+        name: 'NPO - Subscription',
+        googleFormUrl: 'https://docs.google.com/forms/d/e/1FAIpQLSfwUxbURmUiNRN_KabeCxczpivJMLAVTz5AU2mD0oePsD6xCw/viewform?usp=publish-editor',
+      },
+      {
+        id: 'incomplete-records',
+        name: 'Incomplete Records',
+        googleFormUrl: 'https://docs.google.com/forms/d/e/1FAIpQLSfO4AyemNdsLJ_UiGjawsXQCpURbOXaSm1_AusMtpo3BBQ5ZQ/viewform?usp=publish-editor',
+      },
+      {
+        id: 'partnership',
+        name: 'Partnership',
+        googleFormUrl: 'https://docs.google.com/forms/d/e/1FAIpQLSfXdNz_4aADHIHdOZtYjfDAx7DvOgk04evwvTI_AEqUyiYwgw/viewform?usp=publish-editor',
+      },
+      {
+        id: 'company',
+        name: 'Company',
+        googleFormUrl: 'https://docs.google.com/forms/d/e/1FAIpQLSeidlZhHRtrrJAyJkTWM1-WeatffDF2OpuPenkgefkI5pwJlw/viewform?usp=publish-editor',
+      },
+      {
+        id: 'bills-accommodation',
+        name: 'Bills - Accommodation',
+        googleFormUrl: 'https://docs.google.com/forms/d/e/1FAIpQLSfKTyB0hgH0HgN5kGjr0HwM_ZF62YsNGFyzwuwbIQSUFF-M7A/viewform?usp=publish-editor',
+      },
+    ],
   },
   {
     id: 'ca-intermediate',

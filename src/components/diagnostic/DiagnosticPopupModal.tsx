@@ -1,6 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { ArrowLeft, ExternalLink, FileSpreadsheet, Sparkles, X } from 'lucide-react';
-import { DIAGNOSTIC_TRACKS, type DiagnosticTrack } from '../../data/diagnostics';
+import { DIAGNOSTIC_TRACKS, type DiagnosticSubject, type DiagnosticTrack } from '../../data/diagnostics';
 
 interface DiagnosticPopupModalProps {
   isOpen: boolean;
@@ -19,6 +19,12 @@ export const DiagnosticPopupModal: React.FC<DiagnosticPopupModalProps> = ({
 }) => {
   const dialogRef = useRef<HTMLDialogElement>(null);
   const [selectedTrack, setSelectedTrack] = useState<DiagnosticTrack | null>(null);
+  const [selectedSubject, setSelectedSubject] = useState<DiagnosticSubject | null>(null);
+
+  const handleSelectTrack = (track: DiagnosticTrack) => {
+    setSelectedTrack(track);
+    setSelectedSubject(track.subjects && track.subjects.length > 0 ? track.subjects[0] : null);
+  };
 
   useEffect(() => {
     const dialog = dialogRef.current;
@@ -28,6 +34,7 @@ export const DiagnosticPopupModal: React.FC<DiagnosticPopupModalProps> = ({
     } else if (dialog.open) {
       dialog.close();
       setSelectedTrack(null);
+      setSelectedSubject(null);
     }
   }, [isOpen]);
 
@@ -78,7 +85,10 @@ export const DiagnosticPopupModal: React.FC<DiagnosticPopupModalProps> = ({
               <div className="flex flex-wrap items-center justify-between gap-3">
                 <button
                   type="button"
-                  onClick={() => setSelectedTrack(null)}
+                  onClick={() => {
+                    setSelectedTrack(null);
+                    setSelectedSubject(null);
+                  }}
                   className="inline-flex items-center gap-1.5 text-xs font-semibold text-midnight hover:text-champagne-dark"
                 >
                   <ArrowLeft className="w-3.5 h-3.5" />
@@ -89,14 +99,43 @@ export const DiagnosticPopupModal: React.FC<DiagnosticPopupModalProps> = ({
                 </span>
               </div>
 
-              {selectedTrack.googleFormUrl ? (
+              {selectedTrack.subjects && selectedTrack.subjects.length > 0 && (
+                <div className="bg-white border border-divider rounded-xl p-4 space-y-2.5">
+                  <div className="text-[11px] font-bold uppercase tracking-wider text-slate-muted">
+                    Select Subject ({selectedTrack.subjects.length} Available)
+                  </div>
+                  <div className="flex flex-wrap gap-2">
+                    {selectedTrack.subjects.map((subject) => {
+                      const isActive = selectedSubject?.id === subject.id;
+                      return (
+                        <button
+                          key={subject.id}
+                          type="button"
+                          onClick={() => setSelectedSubject(subject)}
+                          className={`px-3.5 py-2 rounded-lg text-xs font-semibold transition-all border ${
+                            isActive
+                              ? 'bg-midnight text-white border-midnight shadow-sm'
+                              : 'bg-alabaster text-midnight border-divider hover:border-champagne-dark'
+                          }`}
+                        >
+                          {subject.name}
+                        </button>
+                      );
+                    })}
+                  </div>
+                </div>
+              )}
+
+              {(selectedSubject?.googleFormUrl || selectedTrack.googleFormUrl) ? (
                 <div className="bg-white border border-divider rounded-xl overflow-hidden">
                   <div className="px-4 py-3 border-b border-divider flex items-center justify-between gap-2 bg-alabaster/70">
                     <span className="text-xs font-bold text-midnight">
-                      {selectedTrack.name} — Google Form Diagnostic
+                      {selectedSubject
+                        ? `${selectedTrack.name} — ${selectedSubject.name}`
+                        : `${selectedTrack.name} — Google Form Diagnostic`}
                     </span>
                     <a
-                      href={selectedTrack.googleFormUrl}
+                      href={selectedSubject?.googleFormUrl || selectedTrack.googleFormUrl}
                       target="_blank"
                       rel="noopener noreferrer"
                       className="inline-flex items-center gap-1 text-xs font-bold text-champagne-dark hover:text-midnight underline"
@@ -106,8 +145,13 @@ export const DiagnosticPopupModal: React.FC<DiagnosticPopupModalProps> = ({
                     </a>
                   </div>
                   <iframe
-                    src={toEmbedUrl(selectedTrack.googleFormUrl)}
-                    title={`${selectedTrack.name} Diagnostic Google Form`}
+                    key={selectedSubject?.googleFormUrl || selectedTrack.googleFormUrl}
+                    src={toEmbedUrl(selectedSubject?.googleFormUrl || selectedTrack.googleFormUrl)}
+                    title={
+                      selectedSubject
+                        ? `${selectedTrack.name} - ${selectedSubject.name} Diagnostic Google Form`
+                        : `${selectedTrack.name} Diagnostic Google Form`
+                    }
                     className="w-full h-[460px] border-0"
                   >
                     Loading Google Form...
@@ -137,7 +181,7 @@ export const DiagnosticPopupModal: React.FC<DiagnosticPopupModalProps> = ({
                     <button
                       key={track.id}
                       type="button"
-                      onClick={() => setSelectedTrack(track)}
+                      onClick={() => handleSelectTrack(track)}
                       className="p-5 rounded-xl bg-white border-2 border-champagne text-left hover:shadow-elevated transition-all flex flex-col justify-between gap-3"
                     >
                       <div>
