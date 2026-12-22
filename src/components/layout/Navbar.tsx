@@ -15,6 +15,7 @@ import { SUPPORTED_CURRENCIES, type CurrencyCode } from '../../lib/currency';
 interface NavbarProps {
   activePage: PageRoute;
   onNavigate: (page: PageRoute, sectionId?: string) => void;
+  onOpenDiagnostic: () => void;
   onOpenExpertModal: () => void;
   onOpenDashboard: () => void;
   bookingCount: number;
@@ -24,6 +25,7 @@ interface NavbarProps {
 export const Navbar: React.FC<NavbarProps> = ({
   activePage,
   onNavigate,
+  onOpenDiagnostic,
   onOpenExpertModal,
   onOpenDashboard,
   bookingCount,
@@ -118,6 +120,13 @@ export const Navbar: React.FC<NavbarProps> = ({
           >
             Portal
           </a>
+          <button
+            type="button"
+            onClick={onOpenDiagnostic}
+            className="py-1.5 border-b-2 border-transparent text-champagne-dark hover:text-midnight font-bold transition-colors duration-150 whitespace-nowrap"
+          >
+            Diagnostic
+          </button>
           <a
             href="#/marketplace"
             onClick={(e) => {
@@ -125,7 +134,7 @@ export const Navbar: React.FC<NavbarProps> = ({
               handleNavClick('home', 'marketplace');
             }}
             aria-current={activePage === 'home' ? 'page' : undefined}
-            className={navLinkClass(activePage === 'home')}
+            className={`hidden 2xl:inline-block ${navLinkClass(activePage === 'home')}`}
           >
             Experts
           </a>
@@ -402,6 +411,17 @@ export const Navbar: React.FC<NavbarProps> = ({
                 ))}
               </select>
             </div>
+            <button
+              type="button"
+              onClick={() => {
+                setMobileMenuOpen(false);
+                onOpenDiagnostic();
+              }}
+              className="w-full py-2.5 px-4 text-xs font-semibold text-midnight bg-champagne-light border border-champagne-border rounded-lg flex items-center justify-center gap-2"
+            >
+              <Sparkles className="w-4 h-4 text-champagne-dark" />
+              Diagnostic (CA Foundation &amp; Inter)
+            </button>
             <button
               type="button"
               onClick={() => {

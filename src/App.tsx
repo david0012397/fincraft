@@ -32,6 +32,7 @@ import { TeacherPortalPage } from './components/portal/TeacherPortalPage';
 
 // Modals and Drawers
 import { BookingDrawer } from './components/booking/BookingDrawer';
+import { DiagnosticPopupModal } from './components/diagnostic/DiagnosticPopupModal';
 import { EducatorApplicationModal } from './components/educator/EducatorApplicationModal';
 import { StudentDashboardModal } from './components/dashboard/StudentDashboardModal';
 
@@ -128,7 +129,22 @@ function AppInner() {
 
   // Active UI modal & drawer state
   const [bookingSpecialist, setBookingSpecialist] = useState<Specialist | null>(null);
+  const [isDiagnosticOpen, setIsDiagnosticOpen] = useState(false);
   const [isExpertModalOpen, setIsExpertModalOpen] = useState(false);
+
+  useEffect(() => {
+    try {
+      if (!sessionStorage.getItem('crk1_diagnostic_popup_seen')) {
+        const timer = setTimeout(() => {
+          setIsDiagnosticOpen(true);
+          sessionStorage.setItem('crk1_diagnostic_popup_seen', '1');
+        }, 800);
+        return () => clearTimeout(timer);
+      }
+    } catch {
+      // ignore sessionStorage error
+    }
+  }, []);
   const [isDashboardOpen, setIsDashboardOpen] = useState(false);
   const [currentUser, setCurrentUser] = useState<AuthUser | null>(() => {
     try {
@@ -364,6 +380,7 @@ function AppInner() {
       <Navbar
         activePage={activePage}
         onNavigate={handleNavigate}
+        onOpenDiagnostic={() => setIsDiagnosticOpen(true)}
         onOpenExpertModal={() => setIsExpertModalOpen(true)}
         onOpenDashboard={() => setIsDashboardOpen(true)}
         bookingCount={bookings.filter((b) => b.status === 'confirmed').length}
@@ -618,6 +635,11 @@ function AppInner() {
           setBookingSpecialist(null);
           setIsDashboardOpen(true);
         }}
+      />
+
+      <DiagnosticPopupModal
+        isOpen={isDiagnosticOpen}
+        onClose={() => setIsDiagnosticOpen(false)}
       />
 
       <EducatorApplicationModal
