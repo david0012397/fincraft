@@ -3,7 +3,6 @@ import {
   X,
   ArrowLeft,
   ArrowRight,
-  Calendar,
   Clock,
   ShieldCheck,
   BookOpen,
@@ -16,7 +15,8 @@ import { Specialist, Booking, PageRoute } from '../../types';
 import {
   CA_FOUNDATION_CHAPTERS,
   RESCUE_PACKS,
-  assignRescuerForChapter
+  assignRescuerForChapter,
+  getUpcomingBookingSlots
 } from '../../data/specialists';
 
 interface BookingDrawerProps {
@@ -60,11 +60,18 @@ export const BookingDrawer: React.FC<BookingDrawerProps> = ({
     [selectedPackId]
   );
 
-  // Assigned rescuer determined by CRK1 based on chosen chapter & slot (not chosen by student)
+  // Assigned rescuer determined by CRK1 based on chosen chapter & slot (shown BEFORE name/mobile & payment)
   const assignedRescuer = useMemo(() => {
     const slotHash = selectedTimeSlot ? selectedTimeSlot.length : 0;
     return assignRescuerForChapter(selectedChapter, slotHash);
   }, [selectedChapter, selectedTimeSlot]);
+
+  const upcomingSlots = useMemo(() => {
+    if (assignedRescuer.availableSlots && assignedRescuer.availableSlots.length > 0) {
+      return assignedRescuer.availableSlots;
+    }
+    return getUpcomingBookingSlots(5);
+  }, [assignedRescuer]);
 
   useEffect(() => {
     if (!isOpen) return;
@@ -76,11 +83,11 @@ export const BookingDrawer: React.FC<BookingDrawerProps> = ({
     if (initialPackId) {
       setSelectedPackId(initialPackId);
     }
-    const baseSpec = specialist || assignRescuerForChapter(ch, 0);
-    if (baseSpec.availableSlots.length > 0) {
-      setSelectedDate(baseSpec.availableSlots[0].date);
-      setSelectedTimeSlot(baseSpec.availableSlots[0].slots[0] || '04:00 PM IST');
-    }
+    const baseSlots = (specialist?.availableSlots && specialist.availableSlots.length > 0)
+      ? specialist.availableSlots
+      : getUpcomingBookingSlots(5);
+    setSelectedDate(baseSlots[0].date);
+    setSelectedTimeSlot(baseSlots[0].slots[0] || '04:00 PM IST');
     setCurrentStep(1);
     setAcceptedPolicies(false);
     setValidationError('');
@@ -98,10 +105,13 @@ export const BookingDrawer: React.FC<BookingDrawerProps> = ({
   if (!isOpen) return null;
 
   const currentSlotGroup =
-    assignedRescuer.availableSlots.find((g) => g.date === selectedDate) ||
-    assignedRescuer.availableSlots[0];
+    upcomingSlots.find((g) => g.date === selectedDate) || upcomingSlots[0];
 
   const handleConfirmBooking = () => {
+    if (!studentName.trim() || !studentMobile.trim()) {
+      setValidationError('Please enter your name and mobile / WhatsApp number.');
+      return;
+    }
     if (!acceptedPolicies) {
       setValidationError('Please accept the Privacy Policy, Terms & Conditions, and Refund Policy before payment.');
       return;
@@ -178,14 +188,16 @@ export const BookingDrawer: React.FC<BookingDrawerProps> = ({
           <div className="p-5 sm:p-6 border-b border-divider bg-alabaster flex items-center justify-between">
             <div>
               <span className="text-[11px] font-bold uppercase tracking-wider text-champagne-dark">
-                CA Foundation Accounting &bull; Chapter Rescue Booking
+                Founder-Checked Teachers &bull; Assigned by CRK1
               </span>
               <h2 className="text-lg font-bold text-midnight mt-0.5">
                 {currentStep === 4
                   ? 'Rescue Slot Confirmed'
                   : currentStep === 3
-                    ? 'Review Details & Assigned Rescuer Before Payment'
-                    : 'Book Your Chapter Rescue'}
+                    ? 'Enter Details & Confirm Before Payment'
+                    : currentStep === 2
+                      ? 'Select Date, Time & View Assigned Teacher'
+                      : 'Choose Chapter & Rescue Pack'}
               </h2>
             </div>
 
@@ -204,8 +216,8 @@ export const BookingDrawer: React.FC<BookingDrawerProps> = ({
             <div className="px-6 py-3 bg-white border-b border-divider flex items-center justify-between text-xs font-bold">
               {[
                 { step: 1, label: 'Chapter & Pack' },
-                { step: 2, label: 'Slot & Details' },
-                { step: 3, label: 'Review & Pay' },
+                { step: 2, label: 'Slot & Teacher' },
+                { step: 3, label: 'Details & Pay' },
               ].map((item) => (
                 <div
                   key={item.step}
@@ -294,10 +306,15 @@ export const BookingDrawer: React.FC<BookingDrawerProps> = ({
                       );
                     })}
                   </div>
-                  <p className="mt-3 text-xs font-semibold text-midnight bg-alabaster border border-divider rounded-xl px-3.5 py-2.5 flex items-center gap-2">
-                    <Clock className="w-4 h-4 text-champagne-dark shrink-0" />
-                    <span>60 minutes = weak topic rescue. Full chapter = 3-session Mastery Pack.</span>
-                  </p>
+                  <div className="mt-3 p-3.5 rounded-xl bg-alabaster border border-divider text-xs space-y-1.5">
+                    <p className="font-semibold text-midnight flex items-center gap-2">
+                      <Clock className="w-4 h-4 text-champagne-dark shrink-0" />
+                      <span>60 minutes = weak topic rescue. Full chapter = 3-session Mastery Pack.</span>
+                    </p>
+                    <p className="text-slate-muted">
+                      <strong>Minimum group rule:</strong> Foundation group 3 students, Mastery Pack 4 students.
+                    </p>
+                  </div>
                 </div>
               </div>
             )}
@@ -306,10 +323,10 @@ export const BookingDrawer: React.FC<BookingDrawerProps> = ({
               <div className="space-y-5">
                 <div>
                   <label className="block text-xs font-bold uppercase tracking-wider text-slate-muted mb-2">
-                    1. Select Date (Asia/Kolkata IST)
+                    1. Select Upcoming Date (Asia/Kolkata IST)
                   </label>
-                  <div className="grid grid-cols-3 gap-2">
-                    {assignedRescuer.availableSlots.map((group) => (
+                  <div className="grid grid-cols-2 sm:grid-cols-3 gap-2">
+                    {upcomingSlots.map((group) => (
                       <button
                         key={group.date}
                         type="button"
@@ -323,8 +340,8 @@ export const BookingDrawer: React.FC<BookingDrawerProps> = ({
                             : 'bg-white text-midnight border-divider hover:border-champagne-dark'
                         }`}
                       >
-                        <div className="text-[10px] opacity-80">{group.dayLabel}</div>
-                        <div className="text-xs font-bold mt-0.5">{group.date}</div>
+                        <div className="text-[11px] font-bold">{group.dayLabel}</div>
+                        <div className="text-[10px] opacity-80 mt-0.5">{group.date}</div>
                       </button>
                     ))}
                   </div>
@@ -352,57 +369,34 @@ export const BookingDrawer: React.FC<BookingDrawerProps> = ({
                   </div>
                 </div>
 
-                <div className="space-y-3 pt-2 border-t border-divider">
-                  <div className="text-xs font-bold uppercase tracking-wider text-slate-muted">
-                    3. Student Contact Details
+                {/* Assigned Teacher Shown BEFORE Asking Personal Data */}
+                <div className="p-4 rounded-2xl bg-emerald-50 border-2 border-emerald-200 space-y-2">
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-emerald-800">
+                      <UserCheck className="w-4 h-4 text-emerald-700" />
+                      <span>Assigned Rescuer (Founder-Checked • Assigned by CRK1)</span>
+                    </span>
+                    <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-700 text-white">
+                      Live Now
+                    </span>
                   </div>
-                  <input
-                    type="text"
-                    required
-                    value={studentName}
-                    onChange={(e) => setStudentName(e.target.value)}
-                    placeholder="Student Full Name *"
-                    className="w-full px-3.5 py-2.5 text-xs bg-alabaster border border-divider rounded-xl text-midnight"
-                  />
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                    <input
-                      type="tel"
-                      required
-                      value={studentMobile}
-                      onChange={(e) => setStudentMobile(e.target.value)}
-                      placeholder="Mobile / WhatsApp Number *"
-                      className="w-full px-3.5 py-2.5 text-xs bg-alabaster border border-divider rounded-xl text-midnight"
-                    />
-                    <input
-                      type="email"
-                      value={studentEmail}
-                      onChange={(e) => setStudentEmail(e.target.value)}
-                      placeholder="Email Address (Optional)"
-                      className="w-full px-3.5 py-2.5 text-xs bg-alabaster border border-divider rounded-xl text-midnight"
-                    />
+                  <div className="text-base font-bold text-midnight">
+                    {assignedRescuer.name}
                   </div>
-                  <textarea
-                    rows={2}
-                    value={studentNote}
-                    onChange={(e) => setStudentNote(e.target.value)}
-                    placeholder="Specific weak topic or diagnostic mistake you want rescued (Optional)"
-                    className="w-full px-3.5 py-2.5 text-xs bg-alabaster border border-divider rounded-xl text-midnight"
-                  />
+                  <div className="text-xs font-semibold text-champagne-dark">
+                    {assignedRescuer.title}
+                  </div>
+                  <p className="text-[11px] text-slate-700">
+                    You see your assigned teacher above before sharing your name, mobile number, or making payment.
+                  </p>
                 </div>
               </div>
             )}
 
             {currentStep === 3 && (
-              <div className="space-y-5">
-                <div className="p-4 rounded-xl bg-emerald-50 border border-emerald-200 text-xs text-emerald-900">
-                  <strong className="font-bold">Pre-Payment Transparency:</strong> Review your exact chapter, date, time, price, and CRK1-assigned rescuer below before proceeding.
-                </div>
-
-                <div className="bg-alabaster rounded-2xl border border-divider p-5 space-y-3 text-xs">
-                  <div className="flex justify-between gap-2 pb-2 border-b border-divider">
-                    <span className="text-slate-muted">Level &amp; Subject</span>
-                    <span className="font-bold text-midnight">CA Foundation &bull; Accounting</span>
-                  </div>
+              <div className="space-y-4">
+                {/* Summary Shown Clearly Before Payment */}
+                <div className="bg-alabaster rounded-2xl border border-divider p-4 sm:p-5 space-y-2.5 text-xs">
                   <div className="flex justify-between gap-2 pb-2 border-b border-divider">
                     <span className="text-slate-muted">Chapter</span>
                     <span className="font-bold text-midnight text-right">{selectedChapter}</span>
@@ -430,6 +424,53 @@ export const BookingDrawer: React.FC<BookingDrawerProps> = ({
                     <span className="font-bold text-midnight text-sm">Total Price</span>
                     <span className="text-xl font-bold text-midnight">{selectedPack.priceLabel}</span>
                   </div>
+                </div>
+
+                {/* Simple Refund & Reschedule Rule */}
+                <div className="p-3.5 rounded-xl bg-champagne-light/40 border border-champagne-border text-xs text-midnight">
+                  <strong className="font-bold">Simple Refund &amp; Reschedule Rule:</strong>{' '}
+                  <span className="text-slate-700">
+                    Cancel 24+ hours before class for a 100% refund, or reschedule free at least 12 hours before your slot. If CRK1 cancels, you get a 100% refund or instant replacement slot.
+                  </span>
+                </div>
+
+                {/* Student Contact Details (After Knowing Assigned Teacher) */}
+                <div className="space-y-2.5 pt-2 border-t border-divider">
+                  <div className="text-xs font-bold uppercase tracking-wider text-slate-muted">
+                    Student Contact Details
+                  </div>
+                  <input
+                    type="text"
+                    required
+                    value={studentName}
+                    onChange={(e) => setStudentName(e.target.value)}
+                    placeholder="Student Full Name *"
+                    className="w-full px-3.5 py-2.5 text-xs bg-alabaster border border-divider rounded-xl text-midnight"
+                  />
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                    <input
+                      type="tel"
+                      required
+                      value={studentMobile}
+                      onChange={(e) => setStudentMobile(e.target.value)}
+                      placeholder="Mobile / WhatsApp Number *"
+                      className="w-full px-3.5 py-2.5 text-xs bg-alabaster border border-divider rounded-xl text-midnight"
+                    />
+                    <input
+                      type="email"
+                      value={studentEmail}
+                      onChange={(e) => setStudentEmail(e.target.value)}
+                      placeholder="Email Address (Optional)"
+                      className="w-full px-3.5 py-2.5 text-xs bg-alabaster border border-divider rounded-xl text-midnight"
+                    />
+                  </div>
+                  <textarea
+                    rows={2}
+                    value={studentNote}
+                    onChange={(e) => setStudentNote(e.target.value)}
+                    placeholder="Specific weak topic or diagnostic mistake you want rescued (Optional)"
+                    className="w-full px-3.5 py-2.5 text-xs bg-alabaster border border-divider rounded-xl text-midnight"
+                  />
                 </div>
 
                 {/* Mandatory Policy Links before Payment */}
@@ -544,7 +585,10 @@ export const BookingDrawer: React.FC<BookingDrawerProps> = ({
               {currentStep > 1 ? (
                 <button
                   type="button"
-                  onClick={() => setCurrentStep((prev) => (prev - 1) as 1 | 2 | 3)}
+                  onClick={() => {
+                    setValidationError('');
+                    setCurrentStep((prev) => (prev - 1) as 1 | 2 | 3);
+                  }}
                   className="px-4 py-2.5 rounded-xl bg-white border border-divider text-xs font-semibold text-midnight inline-flex items-center gap-1.5"
                 >
                   <ArrowLeft className="w-3.5 h-3.5" />
@@ -562,7 +606,7 @@ export const BookingDrawer: React.FC<BookingDrawerProps> = ({
                   onClick={() => setCurrentStep(2)}
                   className="px-5 py-2.5 rounded-xl bg-midnight hover:bg-midnight-soft text-white text-xs font-bold inline-flex items-center gap-1.5"
                 >
-                  <span>Select Slot</span>
+                  <span>Select Slot &amp; See Assigned Teacher</span>
                   <ArrowRight className="w-3.5 h-3.5 text-champagne" />
                 </button>
               )}
@@ -570,17 +614,10 @@ export const BookingDrawer: React.FC<BookingDrawerProps> = ({
               {currentStep === 2 && (
                 <button
                   type="button"
-                  onClick={() => {
-                    if (!studentName.trim() || !studentMobile.trim()) {
-                      setValidationError('Please enter your name and mobile number.');
-                      return;
-                    }
-                    setValidationError('');
-                    setCurrentStep(3);
-                  }}
+                  onClick={() => setCurrentStep(3)}
                   className="px-5 py-2.5 rounded-xl bg-midnight hover:bg-midnight-soft text-white text-xs font-bold inline-flex items-center gap-1.5"
                 >
-                  <span>Review Assigned Teacher &amp; Price</span>
+                  <span>Continue to Details &amp; Payment</span>
                   <ArrowRight className="w-3.5 h-3.5 text-champagne" />
                 </button>
               )}

@@ -18,7 +18,8 @@ export const RESCUE_PACKS: RescuePack[] = [
     priceLabel: '₹499 per student',
     durationLabel: '90 minutes',
     durationMinutes: 90,
-    description: 'Focused 90-minute live group chapter rescue covering key concepts and exam-style mistakes.',
+    description: '90-minute live group chapter rescue. Minimum group rule: 3 Foundation students.',
+    badge: 'Min. 3 Students',
   },
   {
     id: 'one-on-one-rescue',
@@ -27,7 +28,7 @@ export const RESCUE_PACKS: RescuePack[] = [
     priceLabel: '₹1,499',
     durationLabel: '60 minutes',
     durationMinutes: 60,
-    description: 'Dedicated 1-on-1 live session targeted at your weak topic and diagnostic mistake report.',
+    description: '60 minutes = weak topic rescue. Dedicated 1-on-1 live session targeted at your mistakes.',
     badge: 'Weak Topic Rescue',
   },
   {
@@ -37,10 +38,40 @@ export const RESCUE_PACKS: RescuePack[] = [
     priceLabel: '₹1,299 per student',
     durationLabel: 'Group • 3 sessions (90 min each)',
     durationMinutes: 270,
-    description: 'Group format, 90 minutes each session, minimum 4 Foundation students. Complete chapter coverage across concepts, problem solving, and exam traps.',
-    badge: 'Full Chapter',
+    description: 'Full chapter = 3-session Mastery Pack. Group, 90 minutes each, minimum 4 Foundation students.',
+    badge: 'Min. 4 Students',
   },
 ];
+
+const DEFAULT_SLOT_TIMES = ['04:00 PM IST', '06:00 PM IST', '08:00 PM IST'];
+
+/**
+ * Generates upcoming booking dates starting from tomorrow (today + 1 day),
+ * ensuring today is never labelled "Tomorrow" and no consecutive dates are skipped.
+ */
+export function getUpcomingBookingSlots(
+  daysCount = 5,
+  slotsPerDay: string[] = DEFAULT_SLOT_TIMES
+): { date: string; dayLabel: string; slots: string[] }[] {
+  const result: { date: string; dayLabel: string; slots: string[] }[] = [];
+  const base = new Date();
+  for (let i = 1; i <= daysCount; i += 1) {
+    const d = new Date(base.getFullYear(), base.getMonth(), base.getDate() + i);
+    const yyyy = d.getFullYear();
+    const mm = String(d.getMonth() + 1).padStart(2, '0');
+    const dd = String(d.getDate()).padStart(2, '0');
+    const dateStr = `${yyyy}-${mm}-${dd}`;
+    const shortDate = d.toLocaleDateString('en-IN', { day: 'numeric', month: 'short' });
+    const weekday = d.toLocaleDateString('en-IN', { weekday: 'short' });
+    const dayLabel = i === 1 ? `Tomorrow (${shortDate})` : `${weekday} (${shortDate})`;
+    result.push({
+      date: dateStr,
+      dayLabel,
+      slots: slotsPerDay,
+    });
+  }
+  return result;
+}
 
 export const SPECIALISTS_DATA: Specialist[] = [
   {
@@ -82,11 +113,7 @@ export const SPECIALISTS_DATA: Specialist[] = [
       { step: 4, title: 'Exam Trap Checklist', duration: '10 min', description: 'Summary of common presentation and calculation pitfalls to avoid.' },
     ],
     reviews: [],
-    availableSlots: [
-      { date: '2026-12-23', dayLabel: 'Tomorrow', slots: ['04:00 PM IST', '06:00 PM IST', '08:00 PM IST'] },
-      { date: '2026-12-24', dayLabel: 'Thursday', slots: ['11:00 AM IST', '05:00 PM IST', '07:30 PM IST'] },
-      { date: '2026-12-26', dayLabel: 'Saturday', slots: ['10:00 AM IST', '03:00 PM IST', '06:30 PM IST'] },
-    ],
+    availableSlots: getUpcomingBookingSlots(5, ['04:00 PM IST', '06:00 PM IST', '08:00 PM IST']),
   },
   {
     id: 'vani-kalia',
@@ -127,11 +154,7 @@ export const SPECIALISTS_DATA: Specialist[] = [
       { step: 4, title: 'Revision Notes', duration: '10 min', description: 'Structured recap of adjustment rules for quick revision.' },
     ],
     reviews: [],
-    availableSlots: [
-      { date: '2026-12-23', dayLabel: 'Tomorrow', slots: ['03:00 PM IST', '05:30 PM IST', '07:30 PM IST'] },
-      { date: '2026-12-24', dayLabel: 'Thursday', slots: ['10:30 AM IST', '04:00 PM IST', '08:00 PM IST'] },
-      { date: '2026-12-26', dayLabel: 'Saturday', slots: ['11:30 AM IST', '04:30 PM IST', '07:00 PM IST'] },
-    ],
+    availableSlots: getUpcomingBookingSlots(5, ['03:00 PM IST', '05:30 PM IST', '07:30 PM IST']),
   },
   {
     id: 'gargi-arora',
@@ -172,11 +195,7 @@ export const SPECIALISTS_DATA: Specialist[] = [
       { step: 4, title: 'Error Prevention Recap', duration: '10 min', description: 'Checklist of high-frequency mistakes before your exam.' },
     ],
     reviews: [],
-    availableSlots: [
-      { date: '2026-12-23', dayLabel: 'Tomorrow', slots: ['04:30 PM IST', '06:30 PM IST', '08:30 PM IST'] },
-      { date: '2026-12-24', dayLabel: 'Thursday', slots: ['12:00 PM IST', '05:30 PM IST', '07:00 PM IST'] },
-      { date: '2026-12-26', dayLabel: 'Saturday', slots: ['10:30 AM IST', '02:30 PM IST', '06:00 PM IST'] },
-    ],
+    availableSlots: getUpcomingBookingSlots(5, ['04:30 PM IST', '06:30 PM IST', '08:30 PM IST']),
   },
   {
     id: 'barkha',
@@ -214,11 +233,7 @@ export const SPECIALISTS_DATA: Specialist[] = [
       { step: 4, title: 'Revision Checklist', duration: '10 min', description: 'Quick summary of common pitfalls to avoid.' },
     ],
     reviews: [],
-    availableSlots: [
-      { date: '2026-12-23', dayLabel: 'Tomorrow', slots: ['04:00 PM IST', '06:00 PM IST', '08:00 PM IST'] },
-      { date: '2026-12-24', dayLabel: 'Thursday', slots: ['11:00 AM IST', '05:00 PM IST', '07:30 PM IST'] },
-      { date: '2026-12-26', dayLabel: 'Saturday', slots: ['10:00 AM IST', '03:00 PM IST', '06:30 PM IST'] },
-    ],
+    availableSlots: getUpcomingBookingSlots(5, ['04:00 PM IST', '06:00 PM IST', '08:00 PM IST']),
   },
   {
     id: 'sibani',
@@ -256,11 +271,7 @@ export const SPECIALISTS_DATA: Specialist[] = [
       { step: 4, title: 'Summary Notes', duration: '10 min', description: 'Recap adjustment rules for exam day.' },
     ],
     reviews: [],
-    availableSlots: [
-      { date: '2026-12-23', dayLabel: 'Tomorrow', slots: ['03:30 PM IST', '05:30 PM IST', '07:30 PM IST'] },
-      { date: '2026-12-24', dayLabel: 'Thursday', slots: ['10:30 AM IST', '04:30 PM IST', '08:00 PM IST'] },
-      { date: '2026-12-26', dayLabel: 'Saturday', slots: ['11:30 AM IST', '04:00 PM IST', '07:00 PM IST'] },
-    ],
+    availableSlots: getUpcomingBookingSlots(5, ['03:30 PM IST', '05:30 PM IST', '07:30 PM IST']),
   },
   {
     id: 'bibhav-mishra',
@@ -298,11 +309,7 @@ export const SPECIALISTS_DATA: Specialist[] = [
       { step: 4, title: 'Mistake Prevention Recap', duration: '10 min', description: 'Review key traps before the exam.' },
     ],
     reviews: [],
-    availableSlots: [
-      { date: '2026-12-23', dayLabel: 'Tomorrow', slots: ['04:30 PM IST', '06:30 PM IST', '08:30 PM IST'] },
-      { date: '2026-12-24', dayLabel: 'Thursday', slots: ['12:00 PM IST', '05:30 PM IST', '07:00 PM IST'] },
-      { date: '2026-12-26', dayLabel: 'Saturday', slots: ['10:30 AM IST', '02:30 PM IST', '06:00 PM IST'] },
-    ],
+    availableSlots: getUpcomingBookingSlots(5, ['04:30 PM IST', '06:30 PM IST', '08:30 PM IST']),
   },
 ];
 

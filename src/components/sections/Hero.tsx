@@ -186,6 +186,9 @@ export const Hero: React.FC<HeroProps> = ({
                     <Clock className="w-3.5 h-3.5 text-champagne-dark shrink-0" />
                     <span>60 minutes = weak topic rescue. Full chapter = 3-session Mastery Pack.</span>
                   </p>
+                  <p className="text-[11px] text-slate-muted px-1">
+                    <strong>Founder-checked teachers. Assigned by CRK1.</strong> Minimum group rule: Foundation group 3 students, Mastery Pack 4 students.
+                  </p>
                 </div>
 
                 <button

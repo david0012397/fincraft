@@ -66,9 +66,9 @@ export const Marketplace: React.FC<MarketplaceProps> = ({
           <div className="flex items-start gap-3">
             <ShieldCheck className="w-5 h-5 text-champagne-dark shrink-0 mt-0.5" />
             <div className="text-xs sm:text-sm text-midnight">
-              <strong className="font-bold">Students do not pick a teacher manually:</strong>{' '}
+              <strong className="font-bold">Founder-checked teachers. Assigned by CRK1.</strong>{' '}
               <span className="text-slate-muted">
-                You choose your level, subject, chapter, and time slot — CRK1 assigns the suitable founder-checked rescuer and shows their exact name before payment.
+                You choose your level, subject, chapter, and time slot — CRK1 assigns the right rescuer and shows their exact name before you enter personal details or pay.
               </span>
             </div>
           </div>
@@ -159,6 +159,15 @@ export const Marketplace: React.FC<MarketplaceProps> = ({
             <div className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-champagne-light/70 border border-champagne-border text-xs font-bold text-midnight">
               <Clock className="w-4 h-4 text-champagne-dark shrink-0" />
               <span>60 minutes = weak topic rescue. Full chapter = 3-session Mastery Pack.</span>
+            </div>
+          </div>
+
+          <div className="mb-6 grid grid-cols-1 md:grid-cols-2 gap-3 text-xs">
+            <div className="p-3.5 rounded-xl bg-alabaster border border-divider text-midnight">
+              <strong>Minimum group rule:</strong> Foundation group 3 students, Mastery Pack 4 students.
+            </div>
+            <div className="p-3.5 rounded-xl bg-alabaster border border-divider text-midnight">
+              <strong>Refund &amp; reschedule rule:</strong> Cancel 24+ hrs before class for 100% refund, or reschedule free 12+ hrs before your slot.
             </div>
           </div>
 
