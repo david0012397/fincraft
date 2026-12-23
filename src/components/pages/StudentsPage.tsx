@@ -80,7 +80,7 @@ export const StudentsPage: React.FC<StudentsPageProps> = ({
   const [targetCourseForAdd, setTargetCourseForAdd] = useState<string>(courses[0]?.id ?? '');
   const [newLecTitle, setNewLecTitle] = useState('');
   const [newLecChapter, setNewLecChapter] = useState('');
-  const [newLecExpert, setNewLecExpert] = useState('Ananya Mehta (CA, US CPA)');
+  const [newLecExpert, setNewLecExpert] = useState('CRK1 Assigned Rescuer');
   const [newLecDate, setNewLecDate] = useState('2026-12-10');
   const [newLecTime, setNewLecTime] = useState('07:00 PM IST');
   const [newLecAlignment, setNewLecAlignment] = useState<LectureAlignmentStatus>('aligned');
@@ -958,7 +958,7 @@ export const StudentsPage: React.FC<StudentsPageProps> = ({
                                     : 'bg-rose-100 text-rose-800'
                                 }`}
                               >
-                                {booking.status === 'confirmed' ? 'Confirmed (Demo)' : 'Cancelled'}
+                                {booking.status === 'confirmed' ? 'Confirmed' : 'Cancelled'}
                               </span>
                             </div>
                             <div className="font-bold text-sm text-midnight mt-1">{booking.chapter}</div>
@@ -970,7 +970,7 @@ export const StudentsPage: React.FC<StudentsPageProps> = ({
                             <div className="font-bold text-midnight">{booking.date}</div>
                             <div className="text-slate-muted">{booking.timeSlot}</div>
                             <a
-                              href="https://wa.me/919811400000?text=Hello%20CRK1%2C%20please%20share%20session%20pricing%20details."
+                              href="https://wa.me/919646200266?text=Hello%20CRK1%2C%20please%20share%20session%20pricing%20details."
                               target="_blank"
                               rel="noopener noreferrer"
                               className="font-semibold text-emerald-800 underline"
@@ -988,7 +988,7 @@ export const StudentsPage: React.FC<StudentsPageProps> = ({
                               rel="noopener noreferrer"
                               className="text-midnight font-bold hover:underline flex items-center gap-1"
                             >
-                              <span>Demo Room</span>
+                              <span>Session Room</span>
                               <ExternalLink className="w-3 h-3" />
                             </a>
                             <button

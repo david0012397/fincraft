@@ -22,7 +22,7 @@ interface DiagnosticPopupModalProps {
   onBookChapter?: (chapterName: string) => void;
 }
 
-const WHATSAPP_NUMBER = '919811400000';
+const WHATSAPP_NUMBER = '919646200266';
 
 function toEmbedUrl(url: string): string {
   if (!url) return '';

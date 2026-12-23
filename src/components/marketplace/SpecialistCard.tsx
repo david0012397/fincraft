@@ -1,7 +1,6 @@
 import React, { useRef, useState } from 'react';
 import {
   ShieldCheck,
-  Bookmark,
   ArrowRight,
   BookOpen,
   CheckCircle2,
@@ -12,16 +11,14 @@ import { Specialist } from '../../types';
 
 interface SpecialistCardProps {
   specialist: Specialist;
-  isSaved: boolean;
-  onToggleSave: (id: string) => void;
+  isSaved?: boolean;
+  onToggleSave?: (id: string) => void;
   onBook: (specialist: Specialist) => void;
   onViewDetails: (specialist: Specialist) => void;
 }
 
 export const SpecialistCard: React.FC<SpecialistCardProps> = ({
   specialist,
-  isSaved,
-  onToggleSave,
   onBook,
   onViewDetails
 }) => {
@@ -75,24 +72,6 @@ export const SpecialistCard: React.FC<SpecialistCardProps> = ({
               <span>Founder-Checked</span>
             </span>
           </div>
-
-          {/* Top-right Bookmark */}
-          <button
-            type="button"
-            onClick={(e) => {
-              e.stopPropagation();
-              onToggleSave(specialist.id);
-            }}
-            className={`absolute top-3 right-3 p-1.5 rounded-lg border backdrop-blur-xs transition-colors ${
-              isSaved
-                ? 'bg-champagne text-midnight border-champagne'
-                : 'bg-midnight/65 text-white hover:bg-midnight border-white/20'
-            }`}
-            aria-label={isSaved ? 'Remove from saved' : 'Save rescuer'}
-            title={isSaved ? 'Saved' : 'Save rescuer'}
-          >
-            <Bookmark className={`w-3.5 h-3.5 ${isSaved ? 'fill-midnight' : ''}`} />
-          </button>
 
           {/* Bottom Bar: Intro Label + Sound Toggle */}
           <div className="absolute bottom-3 left-3 right-3 flex items-center justify-between gap-2">
@@ -201,7 +180,7 @@ export const SpecialistCard: React.FC<SpecialistCardProps> = ({
               onClick={() => onBook(specialist)}
               className="flex-1 py-2.5 px-3 text-xs font-bold text-white bg-midnight hover:bg-midnight-soft rounded-xl transition-colors flex items-center justify-center gap-1.5"
             >
-              <span>Book Chapter</span>
+              <span>Choose Chapter &amp; Book</span>
               <ArrowRight className="w-3.5 h-3.5 text-champagne" />
             </button>
           </div>

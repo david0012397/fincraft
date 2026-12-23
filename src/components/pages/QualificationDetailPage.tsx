@@ -162,7 +162,7 @@ export const QualificationDetailPage: React.FC<QualificationDetailPageProps> = (
           <div className="mt-7 flex flex-wrap gap-3">
             {qual.comingSoon || activeLevel?.comingSoon ? (
               <a
-                href={`https://wa.me/919811400000?text=${encodeURIComponent(`Hello CRK1, please notify me when ${qual.code} (${activeLevel?.name || ''}) opens for enrollment.`)}`}
+                href={`https://wa.me/919646200266?text=${encodeURIComponent(`Hello CRK1, please notify me when ${qual.code} (${activeLevel?.name || ''}) opens for enrollment.`)}`}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="px-5 py-3 rounded-xl bg-white/10 hover:bg-white/20 text-white border border-white/20 text-xs sm:text-sm font-bold inline-flex items-center gap-2 transition-colors"

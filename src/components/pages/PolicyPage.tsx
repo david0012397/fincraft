@@ -32,8 +32,8 @@ export const PolicyPage: React.FC<PolicyPageProps> = ({
           body: 'We do not sell or rent student contact details to third parties. Authentication and session data use Firebase/Google services where enabled, and diagnostic lead logs are restricted to authorized CRK1 academic coordinators.'
         },
         {
-          heading: '4. Contact for Privacy Requests',
-          body: 'For access, correction, or deletion of your student records, write to hello@crk1.com or message our official WhatsApp support.'
+          heading: '4. Registered Office & Privacy Contact',
+          body: 'CRK1 Education Technologies — Registered Office: 632R, Model Town, Jalandhar, Punjab, India. For access, correction, or deletion of your student records, write to hello@crk1.com or message our official WhatsApp support at +91 96462 00266.'
         }
       ]
     },
@@ -43,8 +43,8 @@ export const PolicyPage: React.FC<PolicyPageProps> = ({
       updated: 'December 2026',
       sections: [
         {
-          heading: '1. Scope of Service',
-          body: 'CRK1 Education provides chapter-specific diagnostic assessments and live online chapter rescue sessions (Group Rescue, 1-on-1 Rescue, and 3-Session Mastery Pack). Students select their level, subject, chapter, and time slot; CRK1 assigns the suitable founder-checked rescuer.'
+          heading: '1. Scope of Service & Pricing',
+          body: 'CRK1 Education provides chapter-specific diagnostic assessments and live online chapter rescue sessions: CA Foundation Group Rescue (₹499 per student, 90 minutes), CA Foundation 1-on-1 Rescue (₹1,499, 60 minutes), and CA Foundation 3-Session Mastery Pack (₹1,299 per student — group, 90 minutes each, minimum 4 Foundation students). Students select their level, subject, chapter, and time slot; CRK1 assigns the suitable founder-checked rescuer and shows their name before payment.'
         },
         {
           heading: '2. No Examination Guarantees',
@@ -55,8 +55,8 @@ export const PolicyPage: React.FC<PolicyPageProps> = ({
           body: 'Students must join scheduled rescue sessions on time. Rescheduling requests made at least 12 hours before the confirmed slot are accommodated subject to faculty slot availability.'
         },
         {
-          heading: '4. Independent Platform',
-          body: 'CRK1 Education is an independent educational platform and is not affiliated with or endorsed by ICAI, AICPA, IMA, CPA Australia, CPA Canada, CFA Institute, or ACCA.'
+          heading: '4. Independent Platform & Registered Office',
+          body: 'CRK1 Education is an independent educational platform operated from 632R, Model Town, Jalandhar, Punjab, India (WhatsApp: +91 96462 00266, Email: hello@crk1.com) and is not affiliated with or endorsed by ICAI, AICPA, IMA, CPA Australia, CPA Canada, CFA Institute, or ACCA.'
         }
       ]
     },
@@ -67,7 +67,7 @@ export const PolicyPage: React.FC<PolicyPageProps> = ({
       sections: [
         {
           heading: '1. Full Pre-Payment Clarity',
-          body: 'Before making any payment on CRK1, you are shown the exact chapter, date, time, price (₹499 Group Rescue, ₹1,499 1-on-1 Rescue, or ₹1,299 3-Session Mastery Pack), and your CRK1-assigned rescuer.'
+          body: 'Before making any payment on CRK1, you are shown the exact chapter, date, time, price (₹499 Group Rescue 90 min, ₹1,499 1-on-1 Rescue 60 min, or ₹1,299 per student 3-Session Mastery Pack — group, 90 minutes each, minimum 4 Foundation students), and your CRK1-assigned rescuer.'
         },
         {
           heading: '2. Cancellation Before Session Start',
@@ -78,8 +78,8 @@ export const PolicyPage: React.FC<PolicyPageProps> = ({
           body: 'If CRK1 or an assigned rescuer cancels or is unable to conduct a confirmed session, a 100% refund or immediate replacement slot is provided. For the 3-Session Mastery Pack, unused remaining sessions cancelled with 24+ hours notice are refunded on a pro-rata basis.'
         },
         {
-          heading: '4. Refund Processing Timeline',
-          body: 'Approved refunds are initiated within 3–5 business days. To request a reschedule or refund, email hello@crk1.com or message our WhatsApp coordinator with your booking reference.'
+          heading: '4. Refund Processing Timeline & Contact',
+          body: 'Approved refunds are initiated within 3–5 business days. To request a reschedule or refund, email hello@crk1.com or message our WhatsApp coordinator at +91 96462 00266 with your booking reference. Registered Office: 632R, Model Town, Jalandhar, Punjab, India.'
         }
       ]
     }

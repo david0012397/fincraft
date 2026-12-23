@@ -37,7 +37,7 @@ export const Footer: React.FC<FooterProps> = ({
 
             <div className="pt-2">
               <div className="text-[11px] font-bold uppercase tracking-wider text-slate-muted mb-1">
-                Prototype Inquiries & Support
+                Student Inquiries &amp; Support
               </div>
               <a
                 href="mailto:hello@crk1.com"
@@ -45,7 +45,12 @@ export const Footer: React.FC<FooterProps> = ({
               >
                 hello@crk1.com
               </a>
-              <span className="block text-[11px] text-slate-muted mt-1">crk1.com</span>
+              <span className="block text-[11px] text-slate-muted mt-1">
+                WhatsApp: +91 96462 00266 &bull; crk1.com
+              </span>
+              <span className="block text-[11px] text-slate-muted mt-1">
+                Registered Office: 632R, Model Town, Jalandhar
+              </span>
             </div>
           </div>
 
@@ -161,7 +166,7 @@ export const Footer: React.FC<FooterProps> = ({
               </li>
               <li>
                 <a
-                  href="https://wa.me/919811400000"
+                  href="https://wa.me/919646200266"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="hover:text-midnight transition-colors"

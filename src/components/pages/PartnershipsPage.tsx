@@ -236,7 +236,7 @@ export const PartnershipsPage: React.FC<PartnershipsPageProps> = ({
                 Selected Track: {activeProgramData.title}
               </span>
               <h2 className="text-xl font-bold text-midnight mt-0.5">
-                Request an Institutional Partnership Proposal (Demo)
+                Request an Institutional Partnership Proposal
               </h2>
               <p className="text-xs text-slate-muted mt-1">
                 Architecture highlights: {activeProgramData.platformArchitecture.join(' • ')}
@@ -325,7 +325,7 @@ export const PartnershipsPage: React.FC<PartnershipsPageProps> = ({
                 <div className="p-3 rounded-xl bg-white border border-divider flex items-start gap-2 text-[11px] text-slate-muted">
                   <Info className="w-4 h-4 text-champagne-dark shrink-0 mt-0.5" />
                   <span>
-                    Prototype boundary: This inquiry is stored locally in your browser to demonstrate partner onboarding.
+                    Your inquiry is saved for review by our institutional partnerships team.
                   </span>
                 </div>
 
@@ -333,13 +333,13 @@ export const PartnershipsPage: React.FC<PartnershipsPageProps> = ({
                   type="submit"
                   className="px-6 py-3 rounded-xl bg-midnight text-white font-bold hover:bg-midnight-soft transition-colors"
                 >
-                  Submit Partnership Proposal (Demo)
+                  Submit Partnership Proposal
                 </button>
               </form>
             ) : (
               <div className="text-center py-6 space-y-3 text-xs">
                 <CheckCircle2 className="w-10 h-10 text-emerald mx-auto" />
-                <h3 className="text-lg font-bold text-midnight">Partnership Proposal Logged (Demo)</h3>
+                <h3 className="text-lg font-bold text-midnight">Partnership Proposal Logged</h3>
                 <p className="text-slate-muted">
                   Reference: <strong className="font-mono text-midnight">{submittedRef}</strong>
                 </p>

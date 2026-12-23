@@ -202,7 +202,7 @@ export const HIRING_ECOSYSTEMS: HiringEcosystem[] = [
       'Clean audit workpaper documentation',
       'Substantive sampling & variance investigation'
     ],
-    timelineStatus: 'Phase 02 Pipeline • Beta Onboarding'
+    timelineStatus: 'Phase 02 Pipeline • Opening 2027'
   },
   {
     id: 'ib-nbfc-fintech',
@@ -219,7 +219,7 @@ export const HIRING_ECOSYSTEMS: HiringEcosystem[] = [
       'Debt covenants, DSCR & liquidity stress testing',
       'Fixed income duration & risk sensitivity'
     ],
-    timelineStatus: 'Phase 02 Pipeline • Beta Onboarding'
+    timelineStatus: 'Phase 02 Pipeline • Opening 2027'
   },
   {
     id: 'corp-fpa',
@@ -236,7 +236,7 @@ export const HIRING_ECOSYSTEMS: HiringEcosystem[] = [
       'Power BI dashboards & ERP sub-ledger tracking',
       'Unit economics & Price-Volume-Mix analysis'
     ],
-    timelineStatus: 'Phase 02 Pipeline • Beta Onboarding'
+    timelineStatus: 'Phase 02 Pipeline • Opening 2027'
   },
   {
     id: 'boutique-ca',
@@ -253,7 +253,7 @@ export const HIRING_ECOSYSTEMS: HiringEcosystem[] = [
       'Cross-border tax disclosures & statutory packs',
       'Client-ready financial commentary'
     ],
-    timelineStatus: 'Phase 02 Pipeline • Beta Onboarding'
+    timelineStatus: 'Phase 02 Pipeline • Opening 2027'
   }
 ];
 

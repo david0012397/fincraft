@@ -67,7 +67,7 @@ export const TrustAndSafety: React.FC = () => {
               Transparent Session Pricing
             </h3>
             <p className="text-xs text-slate-muted leading-relaxed">
-              Zero hidden administrative charges or subscription locks. Candidates pay strictly per 60-minute session directly to their chosen chapter master.
+              Zero hidden charges or full-course lock-ins. CA Foundation Rescue Packs are clearly priced: ₹499 Group Rescue (90 min), ₹1,499 1-on-1 Rescue (60 min), and ₹1,299 per student 3-Session Mastery Pack (group, 90 min each, min. 4 students).
             </p>
           </div>
 
@@ -76,10 +76,10 @@ export const TrustAndSafety: React.FC = () => {
               <AlertTriangle className="w-5 h-5 text-champagne-dark" />
             </div>
             <h3 className="text-sm font-bold text-midnight mb-1.5">
-              Demonstration Booking Scope
+              Pre-Payment Clarity
             </h3>
             <p className="text-xs text-slate-muted leading-relaxed">
-              This application functions as a high-fidelity prototype. All specialist profiles, metrics, and calendar slots are illustrative demonstration models.
+              Students choose their level, subject, chapter, and slot. CRK1 assigns the right founder-checked rescuer and shows the chapter, date, time, price, and assigned teacher before payment.
             </p>
           </div>
 

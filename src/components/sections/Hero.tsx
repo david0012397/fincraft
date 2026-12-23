@@ -175,7 +175,9 @@ export const Hero: React.FC<HeroProps> = ({
                               ? '₹1,499'
                               : '₹1,299'}
                         </div>
-                        <div className="text-[10px] text-slate-muted">{pack.durationLabel}</div>
+                        <div className="text-[10px] text-slate-muted">
+                          {pack.id === 'mastery-pack' ? 'Group • 90m each • min. 4' : pack.durationLabel}
+                        </div>
                       </div>
                     ))}
                   </div>

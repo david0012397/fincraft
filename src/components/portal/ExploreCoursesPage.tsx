@@ -228,7 +228,7 @@ export const ExploreCoursesPage: React.FC<ExploreCoursesPageProps> = ({
                   <div className="px-5 pb-5 pt-3 border-t border-divider/70 flex items-center justify-between gap-2">
                     <div>
                       <a
-                        href="https://wa.me/919811400000?text=Hello%20CRK1%2C%20please%20share%20course%20pricing%20details."
+                        href="https://wa.me/919646200266?text=Hello%20CRK1%2C%20please%20share%20course%20pricing%20details."
                         target="_blank"
                         rel="noopener noreferrer"
                         className="text-xs font-bold text-champagne-dark hover:text-midnight underline"

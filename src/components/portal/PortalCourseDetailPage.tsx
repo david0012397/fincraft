@@ -176,7 +176,7 @@ export const PortalCourseDetailPage: React.FC<PortalCourseDetailPageProps> = ({
 
             <div className="mb-4">
               <a
-                href="https://wa.me/919811400000?text=Hello%20CRK1%2C%20please%20share%20course%20pricing%20details."
+                href="https://wa.me/919646200266?text=Hello%20CRK1%2C%20please%20share%20course%20pricing%20details."
                 target="_blank"
                 rel="noopener noreferrer"
                 className="text-base font-bold text-champagne-dark hover:text-midnight underline"

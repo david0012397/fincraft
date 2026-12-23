@@ -49,7 +49,7 @@ const TIMEZONES = [
 ];
 
 const ENQUIRY_STORAGE_KEY = 'crk1_course_enquiries';
-const WHATSAPP_NUMBER = '919811400000';
+const WHATSAPP_NUMBER = '919646200266';
 
 export const LearningPlanBuilder: React.FC<LearningPlanBuilderProps> = ({
   prefill,
@@ -547,7 +547,7 @@ export const LearningPlanBuilder: React.FC<LearningPlanBuilderProps> = ({
                 <div>
                   <h2 className="text-lg font-bold text-midnight mb-1">1. Choose Qualification</h2>
                   <p className="text-xs text-slate-muted mb-4">
-                    Currently enrolling: CA Foundation &amp; CA Intermediate. All other global qualifications are Coming Soon.
+                    Currently enrolling: CA Foundation Accounting. CA Intermediate &amp; all other qualifications are Opening January 2027.
                   </p>
                   <div className="grid sm:grid-cols-2 gap-3">
                     {qualifications.map((q) => (

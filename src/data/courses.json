@@ -1620,7 +1620,7 @@
       "syllabusVersion": "ICAI New Scheme (incl. May 2027 updates)",
       "available": true,
       "has2027Update": true,
-      "levelsSummaryLabel": "CA Foundation & CA Intermediate (Live) • CA Final (Coming Soon)",
+      "levelsSummaryLabel": "CA Foundation (Live) • CA Intermediate & Final (Opening Jan 2027)",
       "versions": [
         {
           "id": "india-ca-new-scheme",
@@ -1800,6 +1800,7 @@
               "description": "Group I (Papers 1–3) and Group II (Papers 4–6).",
               "syllabusVersion": "ICAI New Scheme",
               "available": true,
+              "comingSoon": true,
               "groups": [
                 {
                   "id": "india-ca-inter-g1",

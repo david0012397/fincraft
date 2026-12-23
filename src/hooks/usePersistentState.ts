@@ -15,53 +15,12 @@ import {
 
 const INITIAL_BOOKINGS: Booking[] = [];
 
-const INITIAL_MASTERY: ChapterMasteryRecord[] = [
-  {
-    chapterId: 'cfs',
-    chapterName: 'Cash Flow Statements (ASC 230)',
-    certification: 'US CPA',
-    status: 'learning',
-    confidencePercent: 55,
-    lastUpdated: '2026-11-25'
-  },
-  {
-    chapterId: 'leases-taxes',
-    chapterName: 'Deferred Taxes & Leases (ASC 842 & 740)',
-    certification: 'US CPA',
-    status: 'needs_revision',
-    confidencePercent: 35,
-    lastUpdated: '2026-11-22'
-  },
-  {
-    chapterId: 'derivatives',
-    chapterName: 'Derivatives & Fixed Income',
-    certification: 'CFA',
-    status: 'not_started',
-    confidencePercent: 20,
-    lastUpdated: '2026-11-15'
-  },
-  {
-    chapterId: 'consolidation',
-    chapterName: 'Consolidation & Group Accounting (IFRS 10)',
-    certification: 'Australian CPA',
-    status: 'confident',
-    confidencePercent: 90,
-    lastUpdated: '2026-11-24'
-  },
-  {
-    chapterId: 'variance',
-    chapterName: 'Performance Management & Variance Analysis',
-    certification: 'US CMA',
-    status: 'learning',
-    confidencePercent: 60,
-    lastUpdated: '2026-11-20'
-  }
-];
+const INITIAL_MASTERY: ChapterMasteryRecord[] = [];
 
 export function usePersistentBookings() {
   const [bookings, setBookings] = useState<Booking[]>(() => {
     try {
-      const stored = localStorage.getItem('fincraft_bookings');
+      const stored = localStorage.getItem('crk1_bookings_v2');
       if (stored) {
         return JSON.parse(stored);
       }
@@ -73,7 +32,7 @@ export function usePersistentBookings() {
 
   useEffect(() => {
     try {
-      localStorage.setItem('fincraft_bookings', JSON.stringify(bookings));
+      localStorage.setItem('crk1_bookings_v2', JSON.stringify(bookings));
     } catch (e) {
       console.warn('Could not write bookings to localStorage', e);
     }
@@ -95,7 +54,7 @@ export function usePersistentBookings() {
 export function usePersistentMastery() {
   const [mastery, setMastery] = useState<ChapterMasteryRecord[]>(() => {
     try {
-      const stored = localStorage.getItem('fincraft_chapter_mastery');
+      const stored = localStorage.getItem('crk1_chapter_mastery_v2');
       if (stored) {
         return JSON.parse(stored);
       }
@@ -145,7 +104,7 @@ export function usePersistentSavedSpecialists() {
     } catch (e) {
       console.warn('Could not read saved specialists', e);
     }
-    return ['ananya-mehta', 'priya-nair'];
+    return [];
   });
 
   useEffect(() => {
@@ -449,7 +408,7 @@ const INITIAL_STUDENT_COURSES: StudentCourseRecord[] = [
 export function usePersistentStudentCourses() {
   const [courses, setCourses] = useState<StudentCourseRecord[]>(() => {
     try {
-      const stored = localStorage.getItem('fincraft_student_courses');
+      const stored = localStorage.getItem('crk1_student_courses_v2');
       if (stored) {
         return JSON.parse(stored) as StudentCourseRecord[];
       }
@@ -461,7 +420,7 @@ export function usePersistentStudentCourses() {
 
   useEffect(() => {
     try {
-      localStorage.setItem('fincraft_student_courses', JSON.stringify(courses));
+      localStorage.setItem('crk1_student_courses_v2', JSON.stringify(courses));
     } catch (e) {
       console.warn('Could not write student courses to localStorage', e);
     }

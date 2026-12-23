@@ -30,7 +30,7 @@ interface BookingDrawerProps {
   onNavigatePolicy?: (page: PageRoute) => void;
 }
 
-const WHATSAPP_NUMBER = '919811400000';
+const WHATSAPP_NUMBER = '919646200266';
 
 export const BookingDrawer: React.FC<BookingDrawerProps> = ({
   specialist,

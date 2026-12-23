@@ -137,20 +137,6 @@ function AppInner() {
   const [bookingPrefill, setBookingPrefill] = useState<{ chapter?: string; packId?: string }>({});
   const [isDiagnosticOpen, setIsDiagnosticOpen] = useState(false);
   const [isExpertModalOpen, setIsExpertModalOpen] = useState(false);
-
-  useEffect(() => {
-    try {
-      if (!sessionStorage.getItem('crk1_diagnostic_popup_seen')) {
-        const timer = setTimeout(() => {
-          setIsDiagnosticOpen(true);
-          sessionStorage.setItem('crk1_diagnostic_popup_seen', '1');
-        }, 800);
-        return () => clearTimeout(timer);
-      }
-    } catch {
-      // ignore sessionStorage error
-    }
-  }, []);
   const [isDashboardOpen, setIsDashboardOpen] = useState(false);
   const [currentUser, setCurrentUser] = useState<AuthUser | null>(() => {
     try {
@@ -344,7 +330,7 @@ function AppInner() {
 
   const handleCancelBooking = (bookingId: string) => {
     cancelBooking(bookingId);
-    showToast('Demo booking cancelled.');
+    showToast('Booking cancelled.');
   };
 
   const handleToggleSaveSpecialist = (id: string) => {
@@ -655,13 +641,13 @@ function AppInner() {
         </Suspense>
       </main>
 
-      {/* Persistent Floating WhatsApp Button (Visible on Mobile & Desktop) */}
+      {/* Persistent Floating WhatsApp Button (Visible on Mobile & Desktop, bottom-left so it never covers booking buttons) */}
       <a
-        href="https://wa.me/919811400000?text=Hello%20CRK1%20Team%2C%20I%20need%20help%20with%20a%20CA%20Foundation%20Accounting%20chapter."
+        href="https://wa.me/919646200266?text=Hello%20CRK1%20Team%2C%20I%20need%20help%20with%20a%20CA%20Foundation%20Accounting%20chapter."
         target="_blank"
         rel="noopener noreferrer"
         aria-label="Chat on WhatsApp"
-        className="fixed bottom-5 right-5 z-40 inline-flex items-center gap-2 px-4 py-3 rounded-full bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold shadow-floating border border-emerald-500 transition-transform hover:scale-105"
+        className="fixed bottom-5 left-5 z-40 inline-flex items-center gap-2 px-4 py-3 rounded-full bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold shadow-floating border border-emerald-500 transition-transform hover:scale-105"
       >
         <MessageCircle className="w-4 h-4 shrink-0" />
         <span className="hidden sm:inline">WhatsApp Us</span>

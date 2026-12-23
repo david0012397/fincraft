@@ -106,50 +106,34 @@ export const EducatorSection: React.FC<EducatorSectionProps> = ({
             <div className="bg-midnight-soft rounded-2xl border border-midnight-muted p-6 sm:p-7 shadow-floating relative">
               <div className="flex items-center justify-between pb-4 border-b border-midnight-muted mb-4">
                 <div className="text-xs font-bold uppercase tracking-wider text-champagne">
-                  Chapter Expert Snapshot
+                  Founder-Checked Standards
                 </div>
                 <div className="flex items-center gap-1.5 px-2.5 py-1 rounded bg-midnight border border-champagne/30 text-[11px] text-champagne font-bold">
                   <ShieldCheck className="w-3.5 h-3.5 text-champagne" />
-                  <span>Verified Expert Status</span>
+                  <span>CA Foundation Live</span>
                 </div>
               </div>
 
-              {/* Profile Card Header */}
-              <div className="flex items-center gap-4 mb-4">
-                <div className="w-14 h-14 rounded-xl bg-champagne/20 border border-champagne text-champagne font-bold text-lg flex items-center justify-center shrink-0">
-                  RK
-                </div>
-                <div>
-                  <h3 className="text-base font-bold text-white">Rohan K. (CA, CPA)</h3>
-                  <p className="text-xs text-slate-400">Senior Audit Director &bull; 9 Years Exp.</p>
-                  <p className="text-[11px] text-champagne font-medium mt-0.5">Focus: CAS 315 & Monetary Unit Sampling</p>
-                </div>
-              </div>
-
-              {/* Monthly Honorarium Estimate Calculator Box */}
-              <div className="p-4 rounded-xl bg-midnight border border-midnight-muted mb-4">
-                <div className="text-[11px] text-slate-400 uppercase font-semibold mb-1">
-                  Estimated Part-Time Earnings
-                </div>
-                <div className="text-2xl font-bold text-white">
-                  Contact for details{' '}
-                  <span className="text-xs font-normal text-slate-400">/ month</span>
-                </div>
-                <div className="text-[11px] text-slate-400 mt-1 flex items-center gap-2">
-                  <Clock className="w-3.5 h-3.5 text-champagne" />
-                  <span>Based on just 8–12 weekend 1-on-1 hours</span>
-                </div>
-              </div>
+              <h3 className="text-lg font-bold text-white mb-2">
+                Chapter-Focused Teaching Only
+              </h3>
+              <p className="text-xs text-slate-300 leading-relaxed mb-4">
+                CRK1 does not ask faculty to carry an entire syllabus. Teach the specific chapters you are strongest at, while our team assigns students to your available slots.
+              </p>
 
               {/* Instructor Feature Perks */}
-              <div className="space-y-2 text-xs text-slate-300">
+              <div className="space-y-2.5 text-xs text-slate-300 mb-5">
                 <div className="flex items-center gap-2">
                   <Sparkles className="w-3.5 h-3.5 text-champagne shrink-0" />
-                  <span>No course curriculum creation required; teach student-brought questions</span>
+                  <span>Teach only your strongest chapters with clear session structures</span>
                 </div>
                 <div className="flex items-center gap-2">
                   <Sparkles className="w-3.5 h-3.5 text-champagne shrink-0" />
-                  <span>Direct corporate exposure to recruiters searching for topic masters</span>
+                  <span>CRK1 assigns matched students based on chapter &amp; slot</span>
+                </div>
+                <div className="flex items-center gap-2">
+                  <Clock className="w-3.5 h-3.5 text-champagne shrink-0" />
+                  <span>Flexible weekly slots for 60-min 1-on-1 &amp; 90-min group sessions</span>
                 </div>
               </div>
 
@@ -157,7 +141,7 @@ export const EducatorSection: React.FC<EducatorSectionProps> = ({
               <button
                 type="button"
                 onClick={onOpenApplication}
-                className="mt-6 w-full py-2.5 text-xs font-bold text-midnight bg-white hover:bg-slate-100 rounded-lg transition-colors text-center"
+                className="w-full py-2.5 text-xs font-bold text-midnight bg-white hover:bg-slate-100 rounded-lg transition-colors text-center"
               >
                 Apply as a CRK1 Expert &rarr;
               </button>

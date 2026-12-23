@@ -122,7 +122,7 @@ export const Comparison: React.FC = () => {
                   <div className="text-xs text-slate-muted">Pay per session</div>
                   <div className="text-sm font-bold text-emerald">
                     <a
-                      href="https://wa.me/919811400000?text=Hello%20CRK1%2C%20I%20would%20like%20to%20know%20per-session%20pricing%20details."
+                      href="https://wa.me/919646200266?text=Hello%20CRK1%2C%20I%20would%20like%20to%20know%20per-session%20pricing%20details."
                       target="_blank"
                       rel="noopener noreferrer"
                       className="underline hover:text-midnight"

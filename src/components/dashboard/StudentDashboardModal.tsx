@@ -163,7 +163,7 @@ export const StudentDashboardModal: React.FC<StudentDashboardModalProps> = ({
               {/* Stat Cards */}
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
                 <div className="p-4 rounded-xl bg-alabaster border border-divider">
-                  <div className="text-slate-muted font-medium mb-1">Upcoming Demo Sessions</div>
+                  <div className="text-slate-muted font-medium mb-1">Upcoming Sessions</div>
                   <div className="text-2xl font-bold text-midnight">{activeBookings.length}</div>
                   <div className="text-[11px] text-emerald-700 font-semibold mt-1 flex items-center gap-1">
                     <Clock className="w-3 h-3" />
@@ -259,7 +259,7 @@ export const StudentDashboardModal: React.FC<StudentDashboardModalProps> = ({
             <div className="space-y-4">
               <div className="flex items-center justify-between">
                 <h3 className="text-xs font-bold uppercase tracking-wider text-slate-muted">
-                  All Scheduled Demonstration Sessions
+                  All Scheduled Sessions
                 </h3>
                 <span className="text-slate-muted text-[11px]">
                   Persisted locally in your browser storage
@@ -286,7 +286,7 @@ export const StudentDashboardModal: React.FC<StudentDashboardModalProps> = ({
                             <span className={`px-2 py-0.5 rounded text-[10px] font-bold ${
                               booking.status === 'confirmed' ? 'bg-emerald-light text-emerald-800' : 'bg-rose-100 text-rose-800'
                             }`}>
-                              {booking.status === 'confirmed' ? 'Confirmed (Demo Active)' : 'Cancelled'}
+                              {booking.status === 'confirmed' ? 'Confirmed' : 'Cancelled'}
                             </span>
                           </div>
                           <h4 className="text-sm font-bold text-midnight mt-1">
@@ -301,7 +301,7 @@ export const StudentDashboardModal: React.FC<StudentDashboardModalProps> = ({
                           <div className="text-xs font-bold text-midnight">{booking.date}</div>
                           <div className="text-[11px] text-slate-muted">{booking.timeSlot} (IST)</div>
                           <a
-                            href="https://wa.me/919811400000?text=Hello%20CRK1%2C%20please%20share%20session%20pricing%20details."
+                            href="https://wa.me/919646200266?text=Hello%20CRK1%2C%20please%20share%20session%20pricing%20details."
                             target="_blank"
                             rel="noopener noreferrer"
                             className="text-xs font-semibold text-emerald-800 mt-0.5 underline inline-block"
@@ -328,7 +328,7 @@ export const StudentDashboardModal: React.FC<StudentDashboardModalProps> = ({
                               rel="noopener noreferrer"
                               className="text-midnight hover:underline font-bold flex items-center gap-1"
                             >
-                              <span>Demo Room</span>
+                              <span>Session Room</span>
                               <ExternalLink className="w-3 h-3" />
                             </a>
                             <button

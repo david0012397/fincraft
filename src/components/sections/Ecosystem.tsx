@@ -124,7 +124,7 @@ export const Ecosystem: React.FC<EcosystemProps> = ({ onNavigate }) => {
             </div>
 
             <div className="mt-6 pt-4 border-t border-divider flex items-center justify-between text-[11px]">
-              <span className="font-medium text-slate-muted">Roadmap Feature &bull; Beta In Development</span>
+              <span className="font-medium text-slate-muted">Roadmap Feature &bull; Opening 2027</span>
               {onNavigate && (
                 <button
                   type="button"

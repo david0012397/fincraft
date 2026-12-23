@@ -190,7 +190,7 @@ export const EducatorApplicationModal: React.FC<EducatorApplicationModalProps> =
                   <input
                     type="text"
                     required
-                    placeholder="e.g., Ananya Mehta"
+                    placeholder="e.g., Rahul Verma"
                     value={fullName}
                     onChange={(e) => setFullName(e.target.value)}
                     className="w-full bg-alabaster border border-divider rounded-xl p-2.5 text-xs text-midnight focus:bg-white focus:border-midnight focus:outline-none"
@@ -202,7 +202,7 @@ export const EducatorApplicationModal: React.FC<EducatorApplicationModalProps> =
                   <input
                     type="email"
                     required
-                    placeholder="ananya@example.com"
+                    placeholder="name@example.com"
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
                     className="w-full bg-alabaster border border-divider rounded-xl p-2.5 text-xs text-midnight focus:bg-white focus:border-midnight focus:outline-none"
@@ -470,7 +470,7 @@ export const EducatorApplicationModal: React.FC<EducatorApplicationModalProps> =
 
               <div>
                 <span className="inline-block px-3 py-1 bg-champagne-light border border-champagne-border rounded-full text-xs font-bold text-midnight uppercase tracking-wider mb-2">
-                  Application Submitted &bull; Prototype
+                  Application Submitted &bull; Pending Verification
                 </span>
                 <h3 className="text-xl font-bold text-midnight">
                   Application Reference: <span className="font-mono">{submittedRef}</span>
@@ -502,7 +502,7 @@ export const EducatorApplicationModal: React.FC<EducatorApplicationModalProps> =
               <div className="p-3 bg-white border border-divider rounded-xl max-w-lg mx-auto text-[11px] text-slate-muted flex items-start gap-2">
                 <Info className="w-4 h-4 text-champagne-dark shrink-0 mt-0.5" />
                 <span>
-                  Prototype boundary: Application data has been saved to your local browser storage. No real background check or external transmission was initiated.
+                  Application data has been saved locally. Our academic team will review your credentials and contact you for verification.
                 </span>
               </div>
 
