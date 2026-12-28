@@ -17,7 +17,8 @@ export type PageRoute =
   | 'teacher'
   | 'privacy-policy'
   | 'terms'
-  | 'refund-policy';
+  | 'refund-policy'
+  | 'apply-to-teach';
 
 export type AuthRole = 'student' | 'teacher';
 

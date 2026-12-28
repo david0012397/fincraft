@@ -31,6 +31,8 @@ const StudentPortalPage = lazy(() => import('./components/portal/StudentPortalPa
 const AdminPortalPage = lazy(() => import('./components/portal/AdminPortalPage').then((m) => ({ default: m.AdminPortalPage })));
 const TeacherPortalPage = lazy(() => import('./components/portal/TeacherPortalPage').then((m) => ({ default: m.TeacherPortalPage })));
 const PolicyPage = lazy(() => import('./components/pages/PolicyPage').then((m) => ({ default: m.PolicyPage })));
+const ApplyToTeachPage = lazy(() => import('./components/pages/ApplyToTeachPage').then((m) => ({ default: m.ApplyToTeachPage })));
+import { logToGoogleSheet } from './lib/googleSheetLogger';
 
 // Modals and Drawers
 import { BookingDrawer } from './components/booking/BookingDrawer';
@@ -93,6 +95,7 @@ function resolveRouteFromHash(): { page: PageRoute; qualSlug?: string; portalCou
   if (hash.startsWith('privacy-policy')) return { page: 'privacy-policy' };
   if (hash.startsWith('terms')) return { page: 'terms' };
   if (hash.startsWith('refund-policy')) return { page: 'refund-policy' };
+  if (hash.startsWith('apply-to-teach')) return { page: 'apply-to-teach' };
   if (hash.startsWith('login')) return { page: 'login' };
   return { page: 'home' };
 }
@@ -224,6 +227,10 @@ function AppInner() {
       'refund-policy': {
         title: 'Refund & Cancellation Policy | CRK1 Education',
         desc: 'Clear cancellation and refund policy for CRK1 Education chapter rescue bookings.'
+      },
+      'apply-to-teach': {
+        title: 'Become a CRK1 Expert — Apply to Teach | CRK1 Education',
+        desc: 'Apply to teach on CRK1 Education. Submit your profile, subjects, availability, and CV.'
       }
     };
     const meta = routeMeta[activePage] || routeMeta.home;
@@ -343,6 +350,18 @@ function AppInner() {
 
   const handleExpertApplicationSubmitted = (app: EducatorApplication) => {
     addApplication(app);
+    void logToGoogleSheet('expert_application', {
+      reference: app.reference,
+      fullName: app.fullName,
+      phone: app.phone,
+      email: app.email,
+      city: app.city,
+      qualification: app.qualification,
+      subjects: app.strongestChapters.join(', '),
+      teachingExperience: `${app.yearsExperience} years (${app.professionalRole})`,
+      availableHours: `${app.preferredDays.join(', ')} • ${app.preferredHours}`,
+      cvFileName: app.linkedinUrl || 'Not provided',
+    });
     showToast(`Expert Application submitted (Ref: ${app.reference})! Pending verification.`);
   };
 
@@ -353,16 +372,19 @@ function AppInner() {
 
   const handleTrainingInquiry = (inq: TrainingInquiry) => {
     addTrainingInquiry(inq);
+    void logToGoogleSheet('training_inquiry', { ...inq });
     showToast(`Training inquiry saved (Ref: ${inq.reference})`);
   };
 
   const handlePlacementSubmit = (sub: PlacementSubmission) => {
     addPlacementSubmission(sub);
+    void logToGoogleSheet('placement_submission', { ...sub });
     showToast(`Placement entry saved (Ref: ${sub.reference})`);
   };
 
   const handlePartnershipInquiry = (inq: PartnershipInquiry) => {
     addPartnershipInquiry(inq);
+    void logToGoogleSheet('partnership_inquiry', { ...inq });
     showToast(`Partnership proposal logged (Ref: ${inq.reference})`);
   };
 
@@ -524,6 +546,12 @@ function AppInner() {
               window.scrollTo({ top: 0, behavior: 'smooth' });
             }}
             onBuyNow={(course) => {
+              if (course.courseId.startsWith('ca-foundation-')) {
+                const chapterTitle = course.chapters[0]?.title || 'Partnership and LLP Accounts';
+                setBookingPrefill({ chapter: chapterTitle });
+                setBookingSpecialist(assignRescuerForChapter(chapterTitle));
+                return;
+              }
               if (!firebaseUser) {
                 setPendingCourseRedirect(course.courseId);
                 handleNavigate('portal-login');
@@ -638,12 +666,16 @@ function AppInner() {
             onNavigatePolicy={(page) => handleNavigate(page)}
           />
         )}
+
+        {activePage === 'apply-to-teach' && (
+          <ApplyToTeachPage onBackHome={() => handleNavigate('home')} />
+        )}
         </Suspense>
       </main>
 
       {/* Persistent Floating WhatsApp Button (Visible on Mobile & Desktop, bottom-left so it never covers booking buttons) */}
       <a
-        href="https://wa.me/919646200266?text=Hello%20CRK1%20Team%2C%20I%20need%20help%20with%20a%20CA%20Foundation%20Accounting%20chapter."
+        href="https://wa.me/917889100266?text=Hello%20CRK1%20Team%2C%20I%20need%20help%20with%20a%20CA%20Foundation%20Accounting%20chapter."
         target="_blank"
         rel="noopener noreferrer"
         aria-label="Chat on WhatsApp"

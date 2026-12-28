@@ -16,6 +16,7 @@ import {
   searchCatalogue,
   type CatalogueSearchHit
 } from '../../data/courses';
+import { logToGoogleSheet } from '../../lib/googleSheetLogger';
 
 interface CourseExplorerSectionProps {
   onSelectQualification: (slug: string, prefillSubjectId?: string) => void;
@@ -274,7 +275,7 @@ export const CourseExplorerSection: React.FC<CourseExplorerSectionProps> = ({
                       </div>
                     </div>
                     <a
-                      href={`https://wa.me/919646200266?text=${encodeURIComponent(`Hello CRK1, I joined the waitlist (${wlSubmittedRef}) for ${wlCourse}. Name: ${wlName}, Email: ${wlEmail}`)}`}
+                      href={`https://wa.me/917889100266?text=${encodeURIComponent(`Hello CRK1, I joined the waitlist (${wlSubmittedRef}) for ${wlCourse}. Name: ${wlName}, Email: ${wlEmail}`)}`}
                       target="_blank"
                       rel="noopener noreferrer"
                       className="px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold inline-flex items-center justify-center gap-1.5 shrink-0"
@@ -309,6 +310,13 @@ export const CourseExplorerSection: React.FC<CourseExplorerSectionProps> = ({
                         // ignore storage error
                       }
                       setWlSubmittedRef(ref);
+                      void logToGoogleSheet('waitlist', {
+                        reference: ref,
+                        name: wlName.trim(),
+                        email: wlEmail.trim(),
+                        whatsapp: wlWhatsapp.trim(),
+                        course: wlCourse,
+                      });
                     }}
                     className="grid sm:grid-cols-2 lg:grid-cols-5 gap-3"
                   >
@@ -391,7 +399,7 @@ export const CourseExplorerSection: React.FC<CourseExplorerSectionProps> = ({
             </div>
             <div className="pt-4 border-t border-divider flex items-center justify-between gap-3">
               <a
-                href="https://wa.me/919646200266?text=Hello%20CRK1%2C%20I%20would%20like%20details%20about%20One%20to%20One%20Complete%20Learning."
+                href="https://wa.me/917889100266?text=Hello%20CRK1%2C%20I%20would%20like%20details%20about%20One%20to%20One%20Complete%20Learning."
                 target="_blank"
                 rel="noopener noreferrer"
                 className="text-xs font-bold text-champagne-dark hover:text-midnight underline"
@@ -433,7 +441,7 @@ export const CourseExplorerSection: React.FC<CourseExplorerSectionProps> = ({
             </div>
             <div className="pt-4 border-t border-divider flex items-center justify-between gap-3">
               <a
-                href="https://wa.me/919646200266?text=Hello%20CRK1%2C%20I%20would%20like%20details%20about%20Small%20Group%20Learning%20(only%205%20students)."
+                href="https://wa.me/917889100266?text=Hello%20CRK1%2C%20I%20would%20like%20details%20about%20Small%20Group%20Learning%20(only%205%20students)."
                 target="_blank"
                 rel="noopener noreferrer"
                 className="text-xs font-bold text-champagne-dark hover:text-midnight underline"

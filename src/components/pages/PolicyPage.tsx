@@ -1,6 +1,7 @@
 import React from 'react';
 import { ArrowLeft, ShieldCheck, FileText, RefreshCw } from 'lucide-react';
 import { PageRoute } from '../../types';
+import { useCurrency } from '../../contexts/CurrencyContext';
 
 interface PolicyPageProps {
   type: 'privacy-policy' | 'terms' | 'refund-policy';
@@ -13,6 +14,7 @@ export const PolicyPage: React.FC<PolicyPageProps> = ({
   onBackHome,
   onNavigatePolicy
 }) => {
+  const { formatFromInr } = useCurrency();
   const meta = {
     'privacy-policy': {
       title: 'Privacy Policy',
@@ -33,7 +35,7 @@ export const PolicyPage: React.FC<PolicyPageProps> = ({
         },
         {
           heading: '4. Registered Office & Privacy Contact',
-          body: 'CRK1 Education Technologies — Registered Office: 632R, Model Town, Jalandhar, Punjab, India. For access, correction, or deletion of your student records, write to hello@crk1.com or message our official WhatsApp support at +91 96462 00266.'
+          body: 'CRK1 Education Technologies — Registered Office: 632R, Model Town, Jalandhar, Punjab, India. For access, correction, or deletion of your student records, write to CRK1team@gmail.com or message our official WhatsApp support at +91-7889100266.'
         }
       ]
     },
@@ -44,7 +46,7 @@ export const PolicyPage: React.FC<PolicyPageProps> = ({
       sections: [
         {
           heading: '1. Scope of Service & Pricing',
-          body: 'CRK1 Education provides chapter-specific diagnostic assessments and live online chapter rescue sessions: CA Foundation Group Rescue (₹499 per student, 90 minutes), CA Foundation 1-on-1 Rescue (₹1,499, 60 minutes), and CA Foundation 3-Session Mastery Pack (₹1,299 per student — group, 90 minutes each, minimum 4 Foundation students). Students select their level, subject, chapter, and time slot; CRK1 assigns the suitable founder-checked rescuer and shows their name before payment.'
+          body: `CRK1 Education provides chapter-specific diagnostic assessments and live online chapter rescue sessions: CA Foundation Group Rescue (${formatFromInr(499)} per student, 90 minutes), CA Foundation 1-on-1 Rescue (${formatFromInr(1499)}, 60 minutes), and CA Foundation 3-Session Mastery Pack (${formatFromInr(1299)} per student — group, 90 minutes each, minimum 4 Foundation students). Students select their level, subject, chapter, and time slot; CRK1 assigns the suitable founder-checked rescuer and shows their name before payment.`
         },
         {
           heading: '2. No Examination Guarantees',
@@ -56,7 +58,7 @@ export const PolicyPage: React.FC<PolicyPageProps> = ({
         },
         {
           heading: '4. Independent Platform & Registered Office',
-          body: 'CRK1 Education is an independent educational platform operated from 632R, Model Town, Jalandhar, Punjab, India (WhatsApp: +91 96462 00266, Email: hello@crk1.com) and is not affiliated with or endorsed by ICAI, AICPA, IMA, CPA Australia, CPA Canada, CFA Institute, or ACCA.'
+          body: 'CRK1 Education is an independent educational platform operated from 632R, Model Town, Jalandhar, Punjab, India (WhatsApp: +91-7889100266, Email: CRK1team@gmail.com) and is not affiliated with or endorsed by ICAI, AICPA, IMA, CPA Australia, CPA Canada, CFA Institute, or ACCA.'
         }
       ]
     },
@@ -67,7 +69,7 @@ export const PolicyPage: React.FC<PolicyPageProps> = ({
       sections: [
         {
           heading: '1. Full Pre-Payment Clarity',
-          body: 'Before making any payment on CRK1, you are shown the exact chapter, date, time, price (₹499 Group Rescue 90 min, ₹1,499 1-on-1 Rescue 60 min, or ₹1,299 per student 3-Session Mastery Pack — group, 90 minutes each, minimum 4 Foundation students), and your CRK1-assigned rescuer.'
+          body: `Before making any payment on CRK1, you are shown the exact chapter, date, time, price (${formatFromInr(499)} Group Rescue 90 min, ${formatFromInr(1499)} 1-on-1 Rescue 60 min, or ${formatFromInr(1299)} per student 3-Session Mastery Pack — group, 90 minutes each, minimum 4 Foundation students), and your CRK1-assigned rescuer.`
         },
         {
           heading: '2. Cancellation Before Session Start',
@@ -79,7 +81,7 @@ export const PolicyPage: React.FC<PolicyPageProps> = ({
         },
         {
           heading: '4. Refund Processing Timeline & Contact',
-          body: 'Approved refunds are initiated within 3–5 business days. To request a reschedule or refund, email hello@crk1.com or message our WhatsApp coordinator at +91 96462 00266 with your booking reference. Registered Office: 632R, Model Town, Jalandhar, Punjab, India.'
+          body: 'Approved refunds are initiated within 3–5 business days. To request a reschedule or refund, email CRK1team@gmail.com or message our WhatsApp coordinator at +91-7889100266 with your booking reference. Registered Office: 632R, Model Town, Jalandhar, Punjab, India.'
         }
       ]
     }

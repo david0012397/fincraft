@@ -6,7 +6,73 @@ import {
   fetchPublishedCourses,
   fetchStudentEnrollments
 } from '../../lib/portalService';
+import { CA_FOUNDATION_CHAPTERS } from '../../data/specialists';
 import type { EnrollmentRecord, PortalCourse } from '../../types/portal';
+
+export const FALLBACK_CATALOG_COURSES: PortalCourse[] = CA_FOUNDATION_CHAPTERS.map((chapter, idx) => ({
+  courseId: `ca-foundation-${idx + 1}`,
+  title: `CA Foundation Accounting: ${chapter}`,
+  shortDescription: `Chapter-focused rescue and concept mastery for ${chapter} (60-min 1-on-1 or 90-min group rescue).`,
+  description: `Targeted CA Foundation Paper 1 Accounting rescue for ${chapter}. Assigned by CRK1 to a founder-checked rescuer based on your chapter and time slot.`,
+  fullDescription: `Targeted CA Foundation Paper 1 Accounting rescue for ${chapter}. Assigned by CRK1 to a founder-checked rescuer based on your chapter and time slot.`,
+  currency: 'INR',
+  whatYouWillLearn: [
+    `Core conceptual mechanics of ${chapter}`,
+    'ICAI examination adjustments & presentation',
+    'Common error patterns & exam traps'
+  ],
+  thumbnail: '',
+  instructor: 'Founder-Checked CRK1 Rescuer (Assigned by CRK1)',
+  price: 1499,
+  discountPrice: 499,
+  category: 'CA Foundation',
+  duration: '60–90 mins',
+  published: true,
+  featured: idx < 3,
+  popular: idx < 2,
+  createdAt: `2026-12-${String(20 + idx).padStart(2, '0')}T00:00:00Z`,
+  faqs: [
+    {
+      question: 'Who will teach this chapter?',
+      answer: 'Students choose the chapter and slot; CRK1 assigns the suitable founder-checked rescuer and shows their name before payment.'
+    }
+  ],
+  chapters: [
+    {
+      chapterId: `ch-${idx + 1}`,
+      title: chapter,
+      lessons: [
+        {
+          lessonId: `l-${idx + 1}-1`,
+          title: 'Diagnostic Mistake Review',
+          description: 'Review your chapter diagnostic mistakes and weak areas.',
+          durationMins: 15,
+          videoUrl: '',
+          studyNotes: 'Bring your chapter diagnostic results.',
+          resources: []
+        },
+        {
+          lessonId: `l-${idx + 1}-2`,
+          title: 'Core Concept & Working Notes',
+          description: 'Step-by-step conceptual rebuild and journal/ledger mechanics.',
+          durationMins: 30,
+          videoUrl: '',
+          studyNotes: 'Structured working-note templates included.',
+          resources: []
+        },
+        {
+          lessonId: `l-${idx + 1}-3`,
+          title: 'ICAI Exam Practice',
+          description: 'Exam-style problem solving and common trap checklist.',
+          durationMins: 30,
+          videoUrl: '',
+          studyNotes: 'ICAI-pattern practice questions.',
+          resources: []
+        }
+      ]
+    }
+  ]
+}));
 
 interface ExploreCoursesPageProps {
   onViewCourse: (courseId: string) => void;
@@ -39,12 +105,12 @@ export const ExploreCoursesPage: React.FC<ExploreCoursesPageProps> = ({
     ])
       .then(([c, e]) => {
         if (!active) return;
-        setCourses(c);
+        setCourses(c.length > 0 ? c : FALLBACK_CATALOG_COURSES);
         setEnrollments(e);
       })
       .catch(() => {
         if (!active) return;
-        setCourses([]);
+        setCourses(FALLBACK_CATALOG_COURSES);
       })
       .finally(() => {
         if (active) setLoading(false);
@@ -227,14 +293,14 @@ export const ExploreCoursesPage: React.FC<ExploreCoursesPageProps> = ({
 
                   <div className="px-5 pb-5 pt-3 border-t border-divider/70 flex items-center justify-between gap-2">
                     <div>
-                      <a
-                        href="https://wa.me/919646200266?text=Hello%20CRK1%2C%20please%20share%20course%20pricing%20details."
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="text-xs font-bold text-champagne-dark hover:text-midnight underline"
-                      >
-                        Contact for details
-                      </a>
+                      <div className="text-sm font-bold text-midnight">
+                        {formatCoursePrice(course.discountPrice || course.price, 'INR')}
+                      </div>
+                      {hasDiscount && (
+                        <div className="text-[11px] text-slate-muted line-through">
+                          {formatCoursePrice(course.price, 'INR')}
+                        </div>
+                      )}
                     </div>
 
                     <div className="flex items-center gap-2">

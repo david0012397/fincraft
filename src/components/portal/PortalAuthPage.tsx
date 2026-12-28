@@ -140,24 +140,12 @@ export const PortalAuthPage: React.FC<PortalAuthPageProps> = ({ onSuccessRedirec
   const handleGoogleRegister = async () => {
     setError('');
     setInfo('');
-    if (!mobileNumber.trim()) {
-      setError('Please enter your Mobile Number before registering with Google.');
-      return;
-    }
-    if (regRole === 'teacher' && !specialization.trim()) {
-      setError('Please enter your Subject / Specialization before registering as a Teacher with Google.');
-      return;
-    }
-    if (!agreeTerms) {
-      setError('Please agree to the Terms and Conditions before registering.');
-      return;
-    }
     setSubmitting(true);
     try {
       const prof = await registerWithGoogle({
-        mobileNumber,
+        mobileNumber: mobileNumber.trim() || 'Not provided',
         role: regRole,
-        specialization
+        specialization: specialization.trim() || (regRole === 'teacher' ? 'CA Foundation Accounting' : '')
       });
       setInfo('Account created successfully.');
       completeRedirect(prof);

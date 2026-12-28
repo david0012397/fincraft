@@ -8,6 +8,7 @@ import {
   FileCheck2
 } from 'lucide-react';
 import { CA_FOUNDATION_CHAPTERS, RESCUE_PACKS } from '../../data/specialists';
+import { useCurrency } from '../../contexts/CurrencyContext';
 
 interface HeroProps {
   onFindExpert: () => void;
@@ -23,6 +24,7 @@ export const Hero: React.FC<HeroProps> = ({
   onOpenEducator,
   onBookChapter
 }) => {
+  const { formatFromInr } = useCurrency();
   return (
     <section className="relative pt-8 pb-16 md:pt-14 md:pb-24 overflow-hidden border-b border-divider/60">
       {/* Subtle ambient luxury background accents */}
@@ -169,11 +171,7 @@ export const Hero: React.FC<HeroProps> = ({
                               : '3-Session Pack'}
                         </div>
                         <div className="text-sm font-bold text-midnight mt-0.5">
-                          {pack.id === 'group-rescue'
-                            ? '₹499'
-                            : pack.id === 'one-on-one-rescue'
-                              ? '₹1,499'
-                              : '₹1,299'}
+                          {formatFromInr(pack.priceInr)}
                         </div>
                         <div className="text-[10px] text-slate-muted">
                           {pack.id === 'mastery-pack' ? 'Group • 90m each • min. 4' : pack.durationLabel}

@@ -18,6 +18,7 @@ import {
   fetchStudentEnrollments,
   portalApiFetch
 } from '../../lib/portalService';
+import { FALLBACK_CATALOG_COURSES } from './ExploreCoursesPage';
 import type { EnrollmentRecord, PortalCourse } from '../../types/portal';
 
 interface PortalCourseDetailPageProps {
@@ -57,11 +58,12 @@ export const PortalCourseDetailPage: React.FC<PortalCourseDetailPageProps> = ({
     ])
       .then(([c, enr]) => {
         if (!active) return;
-        setCourse(c);
+        const resolved = c || FALLBACK_CATALOG_COURSES.find((x) => x.courseId === courseId) || null;
+        setCourse(resolved);
         const match = enr.find((e) => e.courseId === courseId && e.status === 'active') || null;
         setEnrollment(match);
-        if (c?.chapters[0]) {
-          setOpenChapters({ [c.chapters[0].chapterId]: true });
+        if (resolved?.chapters[0]) {
+          setOpenChapters({ [resolved.chapters[0].chapterId]: true });
         }
       })
       .finally(() => {
@@ -174,15 +176,15 @@ export const PortalCourseDetailPage: React.FC<PortalCourseDetailPageProps> = ({
               />
             )}
 
-            <div className="mb-4">
-              <a
-                href="https://wa.me/919646200266?text=Hello%20CRK1%2C%20please%20share%20course%20pricing%20details."
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-base font-bold text-champagne-dark hover:text-midnight underline"
-              >
-                Contact for details
-              </a>
+            <div className="mb-4 flex items-baseline gap-2.5">
+              <span className="text-2xl font-bold text-midnight">
+                {formatCoursePrice(course.discountPrice || course.price, 'INR')}
+              </span>
+              {hasDiscount && (
+                <span className="text-sm text-slate-muted line-through">
+                  {formatCoursePrice(course.price, 'INR')}
+                </span>
+              )}
             </div>
 
             {purchaseError && (

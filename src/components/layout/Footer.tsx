@@ -40,13 +40,13 @@ export const Footer: React.FC<FooterProps> = ({
                 Student Inquiries &amp; Support
               </div>
               <a
-                href="mailto:hello@crk1.com"
+                href="mailto:CRK1team@gmail.com"
                 className="text-xs font-semibold text-midnight hover:text-champagne-dark underline decoration-champagne"
               >
-                hello@crk1.com
+                CRK1team@gmail.com
               </a>
               <span className="block text-[11px] text-slate-muted mt-1">
-                WhatsApp: +91 96462 00266 &bull; crk1.com
+                WhatsApp: +91-7889100266 &bull; crk1.com
               </span>
               <span className="block text-[11px] text-slate-muted mt-1">
                 Registered Office: 632R, Model Town, Jalandhar
@@ -109,6 +109,11 @@ export const Footer: React.FC<FooterProps> = ({
             </h4>
             <ul className="space-y-2 text-xs text-slate-muted font-medium">
               <li>
+                <button onClick={() => onNavigate('apply-to-teach')} className="hover:text-midnight transition-colors font-semibold text-midnight">
+                  Apply to Teach (Become a CRK1 Expert)
+                </button>
+              </li>
+              <li>
                 <button onClick={onOpenExpertModal} className="hover:text-midnight transition-colors">
                   Join CRK1 as an Expert
                 </button>
@@ -166,7 +171,7 @@ export const Footer: React.FC<FooterProps> = ({
               </li>
               <li>
                 <a
-                  href="https://wa.me/919646200266"
+                  href="https://wa.me/917889100266"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="hover:text-midnight transition-colors"

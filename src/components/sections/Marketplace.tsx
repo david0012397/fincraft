@@ -15,6 +15,7 @@ import {
   SPECIALISTS_DATA,
   assignRescuerForChapter
 } from '../../data/specialists';
+import { useCurrency } from '../../contexts/CurrencyContext';
 import { SpecialistCard } from '../marketplace/SpecialistCard';
 import { SpecialistDetailModal } from '../marketplace/SpecialistDetailModal';
 
@@ -34,6 +35,7 @@ export const Marketplace: React.FC<MarketplaceProps> = ({
   onBookSpecialist,
   onOpenDiagnostic
 }) => {
+  const { formatFromInr } = useCurrency();
   const [selectedChapter, setSelectedChapter] = useState<string>(CA_FOUNDATION_CHAPTERS[0]);
   const [activeDetailSpecialist, setActiveDetailSpecialist] = useState<Specialist | null>(null);
 
@@ -194,7 +196,10 @@ export const Marketplace: React.FC<MarketplaceProps> = ({
                   </div>
                   <h4 className="text-lg font-bold text-midnight">{pack.name}</h4>
                   <div className="text-2xl sm:text-3xl font-bold text-midnight mt-3">
-                    {pack.priceLabel}
+                    {formatFromInr(pack.priceInr)}
+                    {pack.id !== 'one-on-one-rescue' ? (
+                      <span className="text-sm font-semibold text-slate-muted"> per student</span>
+                    ) : null}
                     <span className="block text-xs font-medium text-slate-muted mt-0.5">
                       {pack.durationLabel}
                     </span>

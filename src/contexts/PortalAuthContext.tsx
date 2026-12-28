@@ -23,6 +23,7 @@ import {
   mapFirebaseAuthError,
   PORTAL_API_URL
 } from '../lib/firebase';
+import { logToGoogleSheet } from '../lib/googleSheetLogger';
 import type { PortalUserProfile, PortalUserRole } from '../types/portal';
 
 interface RegisterEmailInput {
@@ -201,15 +202,35 @@ export const PortalAuthProvider: React.FC<{ children: React.ReactNode }> = ({ ch
         throw new Error('Please verify your email.');
       }
 
-      const idToken = await cred.user.getIdToken(true);
-      const data = await callBackendAuth<{ profile: PortalUserProfile }>('/auth/login-record', idToken, {
-        loginMethod: 'email'
+      let prof: PortalUserProfile | null = null;
+      try {
+        const idToken = await cred.user.getIdToken(true);
+        const data = await callBackendAuth<{ profile: PortalUserProfile }>('/auth/login-record', idToken, {
+          loginMethod: 'email'
+        });
+        prof = data.profile;
+      } catch {
+        // Fallback directly to Firestore when Express backend is not deployed (e.g. GitHub Pages)
+        prof = await fetchAuthorizedUserDoc(cred.user);
+        if (!prof) {
+          await signOut(auth!);
+          throw new Error('Your account is not registered. Please create an account first.');
+        }
+      }
+
+      void logToGoogleSheet('login_activity', {
+        uid: cred.user.uid,
+        fullName: prof.fullName,
+        email: prof.email,
+        role: prof.role,
+        loginMethod: 'email',
+        result: 'Success'
       });
 
       setFirebaseUser(cred.user);
-      setProfile(data.profile);
-      setRole(data.profile.role);
-      return data.profile;
+      setProfile(prof);
+      setRole(prof.role);
+      return prof;
     } catch (err) {
       if (auth?.currentUser) {
         await signOut(auth);
@@ -230,13 +251,46 @@ export const PortalAuthProvider: React.FC<{ children: React.ReactNode }> = ({ ch
       await updateProfile(cred.user, { displayName: input.fullName.trim() });
       await sendEmailVerification(cred.user);
 
-      const idToken = await cred.user.getIdToken(true);
-      await callBackendAuth('/auth/register-profile', idToken, {
+      const now = new Date().toISOString();
+      const fallbackProfile: PortalUserProfile = {
+        uid: cred.user.uid,
         fullName: input.fullName.trim(),
+        email: input.email.trim(),
         mobileNumber: input.mobileNumber.trim(),
+        profilePhoto: cred.user.photoURL || '',
+        createdAt: now,
+        updatedAt: now,
         role: input.role,
+        accountStatus: input.role === 'teacher' ? 'pending' : 'active',
+        emailVerified: false,
+        loginMethod: 'email',
         specialization: input.specialization?.trim() || '',
-        loginMethod: 'email'
+        lastLoginAt: now
+      };
+
+      try {
+        const idToken = await cred.user.getIdToken(true);
+        await callBackendAuth('/auth/register-profile', idToken, {
+          fullName: fallbackProfile.fullName,
+          mobileNumber: fallbackProfile.mobileNumber,
+          role: input.role,
+          specialization: fallbackProfile.specialization,
+          loginMethod: 'email'
+        });
+      } catch {
+        // Fallback directly to Firestore when Express backend is not deployed (e.g. GitHub Pages)
+        await setDoc(doc(db!, 'users', cred.user.uid), fallbackProfile, { merge: true });
+      }
+
+      void logToGoogleSheet('user_registration', {
+        uid: cred.user.uid,
+        fullName: fallbackProfile.fullName,
+        email: fallbackProfile.email,
+        mobileNumber: fallbackProfile.mobileNumber,
+        role: fallbackProfile.role,
+        specialization: fallbackProfile.specialization,
+        loginMethod: 'email',
+        accountStatus: fallbackProfile.accountStatus
       });
 
       // Require email verification before granting normal dashboard access
@@ -255,23 +309,51 @@ export const PortalAuthProvider: React.FC<{ children: React.ReactNode }> = ({ ch
     if (!googleProvider) throw new Error('Google provider is unavailable.');
     try {
       const cred = await signInWithPopup(auth!, googleProvider);
-      const idToken = await cred.user.getIdToken(true);
+      let prof: PortalUserProfile | null = null;
       try {
+        const idToken = await cred.user.getIdToken(true);
         const data = await callBackendAuth<{ profile: PortalUserProfile }>('/auth/login-record', idToken, {
           loginMethod: 'google'
         });
-        setFirebaseUser(cred.user);
-        setProfile(data.profile);
-        setRole(data.profile.role);
-        return data.profile;
+        prof = data.profile;
       } catch (backendErr) {
-        // Deny access & sign out immediately if Google user is not registered
-        await signOut(auth!);
-        setFirebaseUser(null);
-        setProfile(null);
-        setRole(null);
-        throw backendErr;
+        const msg = backendErr instanceof Error ? backendErr.message : '';
+        if (msg.toLowerCase().includes('not registered') || msg.toLowerCase().includes('not authorized')) {
+          await signOut(auth!);
+          setFirebaseUser(null);
+          setProfile(null);
+          setRole(null);
+          throw backendErr;
+        }
+        // Fallback directly to Firestore when Express backend is unreachable
+        prof = await fetchAuthorizedUserDoc(cred.user);
+        if (!prof) {
+          await signOut(auth!);
+          setFirebaseUser(null);
+          setProfile(null);
+          setRole(null);
+          throw new Error('Your account is not registered. Please create an account first.');
+        }
+        await setDoc(
+          doc(db!, 'users', cred.user.uid),
+          { lastLogin: new Date().toISOString(), loginMethod: 'google' },
+          { merge: true }
+        );
       }
+
+      void logToGoogleSheet('login_activity', {
+        uid: cred.user.uid,
+        fullName: prof.fullName,
+        email: prof.email,
+        role: prof.role,
+        loginMethod: 'google',
+        result: 'Success'
+      });
+
+      setFirebaseUser(cred.user);
+      setProfile(prof);
+      setRole(prof.role);
+      return prof;
     } catch (err) {
       const msg = err instanceof Error ? err.message : 'Google sign-in failed';
       throw new Error(mapFirebaseAuthError(msg));
@@ -283,24 +365,60 @@ export const PortalAuthProvider: React.FC<{ children: React.ReactNode }> = ({ ch
     if (!googleProvider) throw new Error('Google provider is unavailable.');
     try {
       const cred = await signInWithPopup(auth!, googleProvider);
-      const idToken = await cred.user.getIdToken(true);
+      const now = new Date().toISOString();
+      const resolvedName = cred.user.displayName || cred.user.email?.split('@')[0] || 'CRK1 User';
+      let prof: PortalUserProfile = {
+        uid: cred.user.uid,
+        fullName: resolvedName,
+        email: cred.user.email || '',
+        mobileNumber: input.mobileNumber.trim(),
+        profilePhoto: cred.user.photoURL || '',
+        createdAt: now,
+        updatedAt: now,
+        role: input.role,
+        accountStatus: input.role === 'teacher' ? 'pending' : 'active',
+        emailVerified: cred.user.emailVerified,
+        loginMethod: 'google',
+        specialization: input.specialization?.trim() || '',
+        lastLoginAt: now
+      };
+
       try {
+        const idToken = await cred.user.getIdToken(true);
         const data = await callBackendAuth<{ profile: PortalUserProfile }>('/auth/register-profile', idToken, {
-          fullName: cred.user.displayName || cred.user.email?.split('@')[0] || 'CRK1 User',
+          fullName: resolvedName,
           mobileNumber: input.mobileNumber.trim(),
           role: input.role,
           specialization: input.specialization?.trim() || '',
           loginMethod: 'google'
         });
-        await cred.user.getIdToken(true); // refresh custom claims
-        setFirebaseUser(cred.user);
-        setProfile(data.profile);
-        setRole(data.profile.role);
-        return data.profile;
-      } catch (backendErr) {
-        await signOut(auth!);
-        throw backendErr;
+        await cred.user.getIdToken(true);
+        prof = data.profile;
+      } catch {
+        // Fallback directly to Firestore when Express backend is unreachable (e.g. GitHub Pages)
+        const existing = await fetchAuthorizedUserDoc(cred.user);
+        if (existing) {
+          prof = existing;
+        } else {
+          await setDoc(doc(db!, 'users', cred.user.uid), prof, { merge: true });
+        }
       }
+
+      void logToGoogleSheet('user_registration', {
+        uid: cred.user.uid,
+        fullName: prof.fullName,
+        email: prof.email,
+        mobileNumber: prof.mobileNumber,
+        role: prof.role,
+        specialization: prof.specialization,
+        loginMethod: 'google',
+        accountStatus: prof.accountStatus
+      });
+
+      setFirebaseUser(cred.user);
+      setProfile(prof);
+      setRole(prof.role);
+      return prof;
     } catch (err) {
       const msg = err instanceof Error ? err.message : 'Google registration failed';
       throw new Error(mapFirebaseAuthError(msg));

@@ -12,6 +12,7 @@ import {
 } from 'lucide-react';
 import confetti from 'canvas-confetti';
 import { Specialist, Booking, PageRoute } from '../../types';
+import { useCurrency } from '../../contexts/CurrencyContext';
 import {
   CA_FOUNDATION_CHAPTERS,
   RESCUE_PACKS,
@@ -30,7 +31,7 @@ interface BookingDrawerProps {
   onNavigatePolicy?: (page: PageRoute) => void;
 }
 
-const WHATSAPP_NUMBER = '919646200266';
+const WHATSAPP_NUMBER = '917889100266';
 
 export const BookingDrawer: React.FC<BookingDrawerProps> = ({
   specialist,
@@ -42,6 +43,7 @@ export const BookingDrawer: React.FC<BookingDrawerProps> = ({
   onOpenDashboard,
   onNavigatePolicy
 }) => {
+  const { formatFromInr } = useCurrency();
   const [currentStep, setCurrentStep] = useState<1 | 2 | 3 | 4>(1);
   const [selectedChapter, setSelectedChapter] = useState<string>(CA_FOUNDATION_CHAPTERS[0]);
   const [selectedPackId, setSelectedPackId] = useState<string>('one-on-one-rescue');
@@ -296,7 +298,10 @@ export const BookingDrawer: React.FC<BookingDrawerProps> = ({
                         >
                           <div className="flex items-center justify-between gap-2">
                             <span className="text-sm font-bold text-midnight">{pack.name}</span>
-                            <span className="text-sm font-bold text-midnight">{pack.priceLabel}</span>
+                            <span className="text-sm font-bold text-midnight">
+                              {formatFromInr(pack.priceInr)}
+                              {pack.id !== 'one-on-one-rescue' ? ' / student' : ''}
+                            </span>
                           </div>
                           <div className="text-[11px] font-semibold text-champagne-dark mt-0.5">
                             {pack.durationLabel}
@@ -422,7 +427,10 @@ export const BookingDrawer: React.FC<BookingDrawerProps> = ({
                   </div>
                   <div className="flex justify-between items-center pt-1">
                     <span className="font-bold text-midnight text-sm">Total Price</span>
-                    <span className="text-xl font-bold text-midnight">{selectedPack.priceLabel}</span>
+                    <span className="text-xl font-bold text-midnight">
+                      {formatFromInr(selectedPack.priceInr)}
+                      {selectedPack.id !== 'one-on-one-rescue' ? ' per student' : ''}
+                    </span>
                   </div>
                 </div>
 
@@ -551,7 +559,7 @@ export const BookingDrawer: React.FC<BookingDrawerProps> = ({
                   <div><strong>Chapter:</strong> {confirmedBooking.chapter}</div>
                   <div><strong>Assigned Rescuer:</strong> {confirmedBooking.specialistName} ({confirmedBooking.specialistTitle})</div>
                   <div><strong>Slot:</strong> {confirmedBooking.date} &bull; {confirmedBooking.timeSlot}</div>
-                  <div><strong>Price:</strong> ₹{confirmedBooking.feeAmount.toLocaleString('en-IN')} ({confirmedBooking.durationMinutes} min)</div>
+                  <div><strong>Price:</strong> {formatFromInr(confirmedBooking.feeAmount)} ({confirmedBooking.durationMinutes} min)</div>
                 </div>
 
                 <div className="flex flex-col gap-2.5">
@@ -596,7 +604,8 @@ export const BookingDrawer: React.FC<BookingDrawerProps> = ({
                 </button>
               ) : (
                 <div className="text-xs font-bold text-midnight">
-                  {selectedPack.priceLabel}
+                  {formatFromInr(selectedPack.priceInr)}
+                  {selectedPack.id !== 'one-on-one-rescue' ? ' / student' : ''}
                 </div>
               )}
 

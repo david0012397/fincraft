@@ -970,7 +970,7 @@ export const StudentsPage: React.FC<StudentsPageProps> = ({
                             <div className="font-bold text-midnight">{booking.date}</div>
                             <div className="text-slate-muted">{booking.timeSlot}</div>
                             <a
-                              href="https://wa.me/919646200266?text=Hello%20CRK1%2C%20please%20share%20session%20pricing%20details."
+                              href="https://wa.me/917889100266?text=Hello%20CRK1%2C%20please%20share%20session%20pricing%20details."
                               target="_blank"
                               rel="noopener noreferrer"
                               className="font-semibold text-emerald-800 underline"

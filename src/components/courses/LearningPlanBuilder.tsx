@@ -49,7 +49,7 @@ const TIMEZONES = [
 ];
 
 const ENQUIRY_STORAGE_KEY = 'crk1_course_enquiries';
-const WHATSAPP_NUMBER = '919646200266';
+const WHATSAPP_NUMBER = '917889100266';
 
 export const LearningPlanBuilder: React.FC<LearningPlanBuilderProps> = ({
   prefill,

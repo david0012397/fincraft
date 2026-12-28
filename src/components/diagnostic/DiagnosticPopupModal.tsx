@@ -8,6 +8,7 @@ import {
   X
 } from 'lucide-react';
 import { DIAGNOSTIC_TRACKS, type DiagnosticSubject, type DiagnosticTrack } from '../../data/diagnostics';
+import { logToGoogleSheet } from '../../lib/googleSheetLogger';
 
 interface DiagnosticPopupModalProps {
   isOpen: boolean;
@@ -85,6 +86,13 @@ export const DiagnosticPopupModal: React.FC<DiagnosticPopupModalProps> = ({
       // ignore
     }
     setWlSubmitted(ref);
+    void logToGoogleSheet('waitlist', {
+      reference: ref,
+      name: wlName.trim(),
+      whatsapp: wlMobile.trim(),
+      course: waitlistTrack.name,
+      opening: 'January 2027',
+    });
   };
 
   const activeFormUrl = selectedSubject?.googleFormUrl || selectedTrack?.googleFormUrl || '';
