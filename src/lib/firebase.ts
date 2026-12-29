@@ -4,7 +4,7 @@ import {
   GoogleAuthProvider,
   type Auth
 } from 'firebase/auth';
-import { getFirestore, type Firestore } from 'firebase/firestore';
+import { initializeFirestore, type Firestore } from 'firebase/firestore';
 import { getStorage, type FirebaseStorage } from 'firebase/storage';
 
 const firebaseConfig = {
@@ -33,10 +33,18 @@ let db: Firestore | null = null;
 let storage: FirebaseStorage | null = null;
 let googleProvider: GoogleAuthProvider | null = null;
 
+export const FIREBASE_DATABASE_ID =
+  (import.meta.env.VITE_FIREBASE_DATABASE_ID as string | undefined) ||
+  'ai-studio-afcd8ca6-f1a3-42a5-b46e-8edcb67a3561';
+
 if (isFirebaseConfigured) {
   app = getApps().length ? getApps()[0] : initializeApp(firebaseConfig);
   auth = getAuth(app);
-  db = getFirestore(app);
+  db = initializeFirestore(
+    app,
+    { experimentalAutoDetectLongPolling: true },
+    FIREBASE_DATABASE_ID
+  );
   storage = getStorage(app);
   googleProvider = new GoogleAuthProvider();
   googleProvider.setCustomParameters({ prompt: 'select_account' });
