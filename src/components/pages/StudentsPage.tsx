@@ -159,8 +159,19 @@ export const StudentsPage: React.FC<StudentsPageProps> = ({
 
   const handleCreateLecture = (e: React.FormEvent) => {
     e.preventDefault();
-    const courseId = targetCourseForAdd || courses[0]?.id;
-    if (!courseId || !newLecTitle.trim()) return;
+    if (!newLecTitle.trim()) return;
+    let courseId = targetCourseForAdd || courses[0]?.id;
+    if (!courseId) {
+      onAddCourse({
+        title: 'CA Foundation — Paper 1: Accounting',
+        certification: 'CA Foundation',
+        targetExamDate: newCourseExamDate,
+        cohortFormat: 'Chapter Rescue'
+      });
+      setShowAddLecture(false);
+      setShowAddCourse(true);
+      return;
+    }
     onAddLecture(courseId, {
       title: newLecTitle.trim(),
       chapter: newLecChapter.trim() || 'Core Syllabus Revision',

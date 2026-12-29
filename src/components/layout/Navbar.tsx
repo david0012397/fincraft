@@ -120,13 +120,6 @@ export const Navbar: React.FC<NavbarProps> = ({
           >
             Portal
           </a>
-          <button
-            type="button"
-            onClick={onOpenDiagnostic}
-            className="px-3 py-1.5 rounded-full bg-midnight text-white hover:bg-midnight-soft text-[11px] xl:text-xs font-bold transition-colors duration-150 whitespace-nowrap shadow-subtle"
-          >
-            Start Free Diagnostic
-          </button>
           <a
             href="#/marketplace"
             onClick={(e) => {
