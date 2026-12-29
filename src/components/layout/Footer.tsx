@@ -171,7 +171,7 @@ export const Footer: React.FC<FooterProps> = ({
               </li>
               <li>
                 <a
-                  href="https://wa.me/917889100266"
+                  href={`https://wa.me/917889100266?text=${encodeURIComponent("Hello CRK1 Team, I'm contacting you from CRK1.com. I'd like help with:\nCourse:\nChapter:")}`}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="hover:text-midnight transition-colors"

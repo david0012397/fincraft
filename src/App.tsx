@@ -675,7 +675,7 @@ function AppInner() {
 
       {/* Persistent Floating WhatsApp Button (Visible on Mobile & Desktop, bottom-left so it never covers booking buttons) */}
       <a
-        href="https://wa.me/917889100266?text=Hello%20CRK1%20Team%2C%20I%20need%20help%20with%20a%20CA%20Foundation%20Accounting%20chapter."
+        href={`https://wa.me/917889100266?text=${encodeURIComponent("Hello CRK1 Team, I'm contacting you from CRK1.com. I'd like help with:\nCourse:\nChapter:")}`}
         target="_blank"
         rel="noopener noreferrer"
         aria-label="Chat on WhatsApp"
