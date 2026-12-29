@@ -73,6 +73,12 @@ export function mapFirebaseAuthError(codeOrMsg: string): string {
   if (code.includes('auth/too-many-requests')) {
     return 'Too many attempts. Please wait a few minutes and try again.';
   }
+  if (code.includes('auth/operation-not-allowed')) {
+    return 'Email/Password or Google sign-in is not enabled in Firebase Console. Please enable both under Authentication -> Sign-in method.';
+  }
+  if (code.includes('auth/unauthorized-domain')) {
+    return 'This domain is not authorized in Firebase Console. Add crk1.com under Authentication -> Settings -> Authorized domains.';
+  }
   if (code.includes('auth/user-disabled')) {
     return 'Your account is not authorized. Please contact support.';
   }
