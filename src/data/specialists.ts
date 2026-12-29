@@ -85,7 +85,6 @@ export const SPECIALISTS_DATA: Specialist[] = [
     feePerSession: 1499,
     sessionDurationMins: 60,
     liveStatus: 'Live Now',
-    introVideoUrl: './videos/sahil.mp4',
     assignedChapters: [
       'Partnership and LLP Accounts',
       'Company Accounts',
@@ -126,7 +125,6 @@ export const SPECIALISTS_DATA: Specialist[] = [
     feePerSession: 1499,
     sessionDurationMins: 60,
     liveStatus: 'Live Now',
-    introVideoUrl: './videos/vani.mp4',
     assignedChapters: [
       'Not for Profit Organisations',
       'Accounts from Incomplete Records',
@@ -167,7 +165,6 @@ export const SPECIALISTS_DATA: Specialist[] = [
     feePerSession: 1499,
     sessionDurationMins: 60,
     liveStatus: 'Live Now',
-    introVideoUrl: './videos/gargi.mp4',
     assignedChapters: [
       'Bills of Exchange and Promissory Notes',
       'Company Accounts',
