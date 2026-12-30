@@ -1,27 +1,44 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import {
+  ArrowLeft,
+  ArrowRight,
   Bell,
   BookOpen,
+  Calendar,
   CheckCircle2,
+  ChevronDown,
+  ChevronRight,
+  Compass,
   CreditCard,
+  ExternalLink,
+  FileCheck2,
+  GraduationCap,
   LayoutDashboard,
   LogOut,
   Mail,
-  PlayCircle,
+  MessageCircle,
+  Send,
   Shield,
-  ShoppingBag,
+  Sparkles,
+  Target,
   User
 } from 'lucide-react';
 import { usePortalAuth } from '../../contexts/PortalAuthContext';
+import { useCurrency } from '../../contexts/CurrencyContext';
 import {
   fetchAllStudentProgress,
   fetchPublishedCourses,
   fetchStudentEnrollments,
   fetchStudentNotifications,
   fetchStudentOrders,
-  markNotificationRead,
-  uploadUserAvatar
+  markNotificationRead
 } from '../../lib/portalService';
+import {
+  CA_FOUNDATION_MCQS,
+  CA_FOUNDATION_PAPERS,
+  ICAI_OFFICIAL_RESOURCES
+} from '../../data/caPortalData';
+import { logToGoogleSheet } from '../../lib/googleSheetLogger';
 import type {
   EnrollmentRecord,
   LessonProgressRecord,
@@ -30,7 +47,14 @@ import type {
   PortalNotification
 } from '../../types/portal';
 
-type PortalTab = 'overview' | 'courses' | 'purchases' | 'notifications' | 'profile';
+type PortalTab = 'overview' | 'workspace' | 'courses' | 'purchases' | 'notifications' | 'profile';
+type WorkspaceSection =
+  | { kind: 'start' }
+  | { kind: 'plan' }
+  | { kind: 'progress' }
+  | { kind: 'mcq' }
+  | { kind: 'ebooks' }
+  | { kind: 'chapter'; paperId: string; chapterId: string };
 
 interface StudentPortalPageProps {
   initialTab?: PortalTab;
@@ -39,34 +63,79 @@ interface StudentPortalPageProps {
   onStartLearning: (courseId: string) => void;
   onOpenAdmin: () => void;
   onRequireLogin: () => void;
+  onBookChapter?: (chapterName?: string) => void;
+  onOpenDiagnostic?: () => void;
+}
+
+const STUDY_STORAGE_KEY = 'crk1_ca_portal_progress_v1';
+
+interface LocalStudyState {
+  completedChapterIds: string[];
+  mcqAnswers: Record<string, number>;
+  examDate: string;
+  weeklyHours: string;
+}
+
+function loadStudyState(): LocalStudyState {
+  try {
+    const raw = localStorage.getItem(STUDY_STORAGE_KEY);
+    if (raw) {
+      const parsed = JSON.parse(raw) as Partial<LocalStudyState>;
+      return {
+        completedChapterIds: Array.isArray(parsed.completedChapterIds) ? parsed.completedChapterIds : [],
+        mcqAnswers: parsed.mcqAnswers && typeof parsed.mcqAnswers === 'object' ? parsed.mcqAnswers : {},
+        examDate: parsed.examDate || '2026-05-15',
+        weeklyHours: parsed.weeklyHours || '14',
+      };
+    }
+  } catch {
+    // ignore
+  }
+  return {
+    completedChapterIds: [],
+    mcqAnswers: {},
+    examDate: '2026-05-15',
+    weeklyHours: '14',
+  };
 }
 
 export const StudentPortalPage: React.FC<StudentPortalPageProps> = ({
   initialTab = 'overview',
   onExploreCourses,
-  onViewCourse,
-  onStartLearning,
   onOpenAdmin,
-  onRequireLogin
+  onRequireLogin,
+  onBookChapter,
+  onOpenDiagnostic
 }) => {
   const {
     firebaseUser,
     profile,
     isAdmin,
-    loading,
     resendVerification,
     logout,
     updateOwnProfile,
     changeOwnPassword
   } = usePortalAuth();
+  const { formatFromInr } = useCurrency();
 
   const [tab, setTab] = useState<PortalTab>(initialTab);
-  const [courses, setCourses] = useState<PortalCourse[]>([]);
+  const [studyState, setStudyState] = useState<LocalStudyState>(() => loadStudyState());
+  const [workspaceSection, setWorkspaceSection] = useState<WorkspaceSection>({ kind: 'progress' });
+  const [expandedPapers, setExpandedPapers] = useState<Record<string, boolean>>({ 'paper-1': true });
+  const [mcqChapterFilter, setMcqChapterFilter] = useState<string>('All');
+  const [ebookCategoryFilter, setEbookCategoryFilter] = useState<string>('All');
+
+  // Firebase records
+  const [, setCourses] = useState<PortalCourse[]>([]);
   const [enrollments, setEnrollments] = useState<EnrollmentRecord[]>([]);
   const [orders, setOrders] = useState<OrderRecord[]>([]);
-  const [progress, setProgress] = useState<LessonProgressRecord[]>([]);
+  const [, setProgress] = useState<LessonProgressRecord[]>([]);
   const [notifications, setNotifications] = useState<PortalNotification[]>([]);
-  const [loadingData, setLoadingData] = useState(true);
+
+  // Feedback form
+  const [feedbackOpen, setFeedbackOpen] = useState(false);
+  const [feedbackText, setFeedbackText] = useState('');
+  const [feedbackSent, setFeedbackSent] = useState(false);
 
   // Profile form state
   const [editName, setEditName] = useState('');
@@ -88,508 +157,1112 @@ export const StudentPortalPage: React.FC<StudentPortalPageProps> = ({
   }, [profile]);
 
   useEffect(() => {
-    if (!firebaseUser) {
-      setLoadingData(false);
-      return;
+    try {
+      localStorage.setItem(STUDY_STORAGE_KEY, JSON.stringify(studyState));
+    } catch {
+      // ignore
     }
+  }, [studyState]);
+
+  useEffect(() => {
+    if (!firebaseUser) return;
     let active = true;
-    setLoadingData(true);
     Promise.all([
       fetchPublishedCourses(),
       fetchStudentEnrollments(firebaseUser.uid),
       fetchStudentOrders(firebaseUser.uid),
       fetchAllStudentProgress(firebaseUser.uid),
-      fetchStudentNotifications(firebaseUser.uid)
-    ])
-      .then(([c, e, o, p, n]) => {
-        if (!active) return;
-        setCourses(c);
-        setEnrollments(e);
-        setOrders(o);
-        setProgress(p);
-        setNotifications(n);
-      })
-      .finally(() => {
-        if (active) setLoadingData(false);
-      });
+      fetchStudentNotifications(firebaseUser.uid),
+    ]).then(([c, e, o, p, n]) => {
+      if (!active) return;
+      setCourses(c);
+      setEnrollments(e);
+      setOrders(o);
+      setProgress(p);
+      setNotifications(n);
+    });
     return () => {
       active = false;
     };
   }, [firebaseUser]);
 
-  const activeEnrollments = useMemo(
-    () => enrollments.filter((e) => e.status === 'active'),
-    [enrollments]
+  const allChapters = useMemo(
+    () => CA_FOUNDATION_PAPERS.flatMap((p) => p.chapters.map((c) => ({ ...c, paperId: p.id, paperCode: p.code, paperName: p.name, icaiUrl: p.icaiUrl }))),
+    []
   );
 
-  const courseMap = useMemo(() => {
-    const map: Record<string, PortalCourse> = {};
-    for (const c of courses) map[c.courseId] = c;
-    return map;
-  }, [courses]);
+  const chapterCompletionPct = useMemo(() => {
+    if (allChapters.length === 0) return 0;
+    return Math.round((studyState.completedChapterIds.length / allChapters.length) * 100);
+  }, [allChapters.length, studyState.completedChapterIds.length]);
 
-  const unreadCount = useMemo(
-    () => notifications.filter((n) => !n.read).length,
-    [notifications]
+  const mcqAnsweredCount = Object.keys(studyState.mcqAnswers).length;
+  const mcqCorrectCount = useMemo(
+    () => CA_FOUNDATION_MCQS.filter((q) => studyState.mcqAnswers[q.id] === q.correctIndex).length,
+    [studyState.mcqAnswers]
+  );
+  const testBankPct = useMemo(() => {
+    if (CA_FOUNDATION_MCQS.length === 0) return 0;
+    return Math.round((mcqAnsweredCount / CA_FOUNDATION_MCQS.length) * 100);
+  }, [mcqAnsweredCount]);
+
+  const examReadyPct = Math.round((chapterCompletionPct + testBankPct) / 2);
+
+  const toggleChapterComplete = (chapterId: string) => {
+    setStudyState((prev) => {
+      const exists = prev.completedChapterIds.includes(chapterId);
+      return {
+        ...prev,
+        completedChapterIds: exists
+          ? prev.completedChapterIds.filter((id) => id !== chapterId)
+          : [...prev.completedChapterIds, chapterId],
+      };
+    });
+  };
+
+  const unreadCount = notifications.filter((n) => !n.read).length;
+  const activeEnrollments = enrollments.filter((e) => e.status === 'active');
+  const displayName = profile?.fullName || firebaseUser?.displayName || 'Student';
+
+  // Ordered workspace navigation sections for Previous/Next Section buttons
+  const orderedSections: WorkspaceSection[] = useMemo(
+    () => [
+      { kind: 'start' },
+      { kind: 'plan' },
+      { kind: 'progress' },
+      { kind: 'mcq' },
+      { kind: 'ebooks' },
+      ...allChapters.map((c) => ({ kind: 'chapter' as const, paperId: c.paperId, chapterId: c.id })),
+    ],
+    [allChapters]
   );
 
-  const completedLessonsCount = useMemo(
-    () => progress.filter((p) => p.completed).length,
-    [progress]
-  );
+  const currentSectionIndex = orderedSections.findIndex((s) => {
+    if (s.kind !== workspaceSection.kind) return false;
+    if (s.kind === 'chapter' && workspaceSection.kind === 'chapter') {
+      return s.chapterId === workspaceSection.chapterId;
+    }
+    return true;
+  });
 
-  const overallProgressPct = useMemo(() => {
-    if (activeEnrollments.length === 0) return 0;
-    const sum = activeEnrollments.reduce((acc, e) => acc + (e.progress || 0), 0);
-    return Math.round(sum / activeEnrollments.length);
-  }, [activeEnrollments]);
-
-  if (loading) {
-    return (
-      <div className="max-w-container mx-auto px-4 py-16 text-center text-sm text-slate-muted">
-        Loading Student Portal...
-      </div>
-    );
-  }
-
-  if (!firebaseUser) {
-    return (
-      <div className="max-w-xl mx-auto px-4 py-16 text-center my-10 bg-white border border-divider rounded-2xl">
-        <User className="w-8 h-8 text-champagne-dark mx-auto mb-3" />
-        <h1 className="text-xl font-bold text-midnight mb-2">Sign In to Access Your Student Portal</h1>
-        <p className="text-xs sm:text-sm text-slate-muted mb-6">
-          View your enrolled courses, track lesson completion, manage orders, and update your profile.
-        </p>
-        <button
-          type="button"
-          onClick={onRequireLogin}
-          className="px-6 py-3 rounded-xl bg-midnight text-white text-xs sm:text-sm font-bold"
-        >
-          Sign In / Register
-        </button>
-      </div>
-    );
-  }
+  const goPrevSection = () => {
+    if (currentSectionIndex > 0) setWorkspaceSection(orderedSections[currentSectionIndex - 1]);
+  };
+  const goNextSection = () => {
+    if (currentSectionIndex >= 0 && currentSectionIndex < orderedSections.length - 1) {
+      setWorkspaceSection(orderedSections[currentSectionIndex + 1]);
+    }
+  };
 
   const handleSaveProfile = async (e: React.FormEvent) => {
     e.preventDefault();
-    setProfileErr('');
     setProfileMsg('');
+    setProfileErr('');
     setSavingProfile(true);
     try {
       await updateOwnProfile({ fullName: editName, mobileNumber: editMobile });
       if (newPassword.trim()) {
-        if (newPassword.length < 6) throw new Error('New password must be at least 6 characters.');
-        await changeOwnPassword(newPassword);
+        if (newPassword.trim().length < 6) {
+          throw new Error('New password must be at least 6 characters.');
+        }
+        await changeOwnPassword(newPassword.trim());
         setNewPassword('');
       }
       setProfileMsg('Profile updated successfully.');
     } catch (err) {
-      setProfileErr(err instanceof Error ? err.message : 'Failed to update profile.');
+      setProfileErr(err instanceof Error ? err.message : 'Could not update profile.');
     } finally {
       setSavingProfile(false);
     }
   };
 
-  const handleAvatarUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
-    const file = e.target.files?.[0];
-    if (!file || !firebaseUser) return;
-    setProfileErr('');
-    setSavingProfile(true);
-    try {
-      const url = await uploadUserAvatar(firebaseUser.uid, file);
-      await updateOwnProfile({ profilePhoto: url });
-      setProfileMsg('Profile photo updated.');
-    } catch (err) {
-      setProfileErr(err instanceof Error ? err.message : 'Photo upload failed.');
-    } finally {
-      setSavingProfile(false);
-    }
+  const handleFeedbackSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!feedbackText.trim()) return;
+    await logToGoogleSheet('training_inquiry', {
+      reference: `FB-${Date.now().toString(36).toUpperCase()}`,
+      name: displayName,
+      email: profile?.email || firebaseUser?.email || 'Not signed in',
+      track: 'CA Portal Feedback',
+      notes: feedbackText.trim(),
+    });
+    setFeedbackText('');
+    setFeedbackSent(true);
   };
 
-  return (
-    <div className="bg-alabaster min-h-screen py-8">
-      <div className="max-w-container mx-auto px-4 sm:px-6 lg:px-8 grid lg:grid-cols-12 gap-6">
-        {/* Sidebar */}
-        <aside className="lg:col-span-3 bg-white border border-divider rounded-2xl p-4 h-fit shadow-subtle">
-          <div className="flex items-center gap-3 pb-4 mb-4 border-b border-divider">
-            {profile?.profilePhoto ? (
-              <img
-                src={profile.profilePhoto}
-                alt={profile.fullName}
-                className="w-11 h-11 rounded-full object-cover border border-divider"
-              />
-            ) : (
-              <div className="w-11 h-11 rounded-full bg-midnight text-champagne font-bold flex items-center justify-center">
-                {(profile?.fullName || 'S').slice(0, 1).toUpperCase()}
+  const filteredMcqs = useMemo(() => {
+    if (mcqChapterFilter === 'All') return CA_FOUNDATION_MCQS;
+    return CA_FOUNDATION_MCQS.filter((q) => q.chapter === mcqChapterFilter);
+  }, [mcqChapterFilter]);
+
+  const filteredResources = useMemo(() => {
+    if (ebookCategoryFilter === 'All') return ICAI_OFFICIAL_RESOURCES;
+    return ICAI_OFFICIAL_RESOURCES.filter((r) => r.category === ebookCategoryFilter);
+  }, [ebookCategoryFilter]);
+
+  // WORKSPACE VIEW (PassMap-inspired Split Layout)
+  if (tab === 'workspace') {
+    const activeChapterObj =
+      workspaceSection.kind === 'chapter'
+        ? allChapters.find((c) => c.id === workspaceSection.chapterId)
+        : null;
+
+    return (
+      <section className="bg-alabaster min-h-[82vh]">
+        {/* Top ExamReady Bar */}
+        <div className="bg-white border-b border-divider sticky top-20 z-30">
+          <div className="max-w-container mx-auto px-4 sm:px-6 lg:px-8 py-3 flex flex-wrap items-center justify-between gap-3">
+            <div className="flex items-center gap-4 min-w-[200px]">
+              <button
+                type="button"
+                onClick={() => setTab('overview')}
+                className="inline-flex items-center gap-1.5 text-xs font-bold text-midnight hover:text-champagne-dark"
+              >
+                <ArrowLeft className="w-3.5 h-3.5" />
+                My Studies
+              </button>
+              <div className="flex-1 min-w-[150px]">
+                <div className="flex items-center justify-between text-[11px] font-bold text-midnight mb-1">
+                  <span>{examReadyPct}% ExamReady</span>
+                  <span className="text-slate-muted font-medium">CA Foundation</span>
+                </div>
+                <div className="w-40 sm:w-48 h-2 bg-slate-200 rounded-full overflow-hidden">
+                  <div
+                    className="h-full bg-midnight transition-all duration-300"
+                    style={{ width: `${examReadyPct}%` }}
+                  />
+                </div>
               </div>
-            )}
-            <div className="min-w-0">
-              <div className="text-sm font-bold text-midnight truncate">
-                {profile?.fullName || firebaseUser.displayName || 'CRK1 Student'}
-              </div>
-              <div className="text-[11px] text-slate-muted truncate">{firebaseUser.email}</div>
+            </div>
+
+            <div className="flex items-center gap-2">
+              <button
+                type="button"
+                onClick={goPrevSection}
+                disabled={currentSectionIndex <= 0}
+                className="px-3 py-1.5 rounded-lg border border-divider bg-white text-xs font-semibold text-midnight disabled:opacity-40 hover:bg-alabaster"
+              >
+                &lsaquo; Previous Section
+              </button>
+              <button
+                type="button"
+                onClick={goNextSection}
+                disabled={currentSectionIndex >= orderedSections.length - 1}
+                className="px-3 py-1.5 rounded-lg border border-divider bg-white text-xs font-semibold text-midnight disabled:opacity-40 hover:bg-alabaster"
+              >
+                Next Section &rsaquo;
+              </button>
+              <span className="hidden md:inline-block text-xs font-semibold text-slate-muted pl-2">
+                Hello, {displayName}!
+              </span>
             </div>
           </div>
+        </div>
 
-          <nav className="space-y-1">
-            {(
-              [
-                ['overview', 'Dashboard Overview', LayoutDashboard],
-                ['courses', 'My Courses', BookOpen],
-                ['purchases', 'My Purchases', CreditCard],
-                ['notifications', `Notifications${unreadCount ? ` (${unreadCount})` : ''}`, Bell],
-                ['profile', 'My Profile', User]
-              ] as Array<[PortalTab, string, React.ElementType]>
-            ).map(([id, label, Icon]) => (
-              <button
-                key={id}
-                type="button"
-                onClick={() => setTab(id)}
-                className={`w-full px-3.5 py-2.5 rounded-xl text-xs font-semibold flex items-center gap-2.5 transition-colors ${
-                  tab === id ? 'bg-midnight text-white' : 'text-slate hover:bg-alabaster'
-                }`}
-              >
-                <Icon className={`w-4 h-4 ${tab === id ? 'text-champagne' : 'text-slate-muted'}`} />
-                <span>{label}</span>
-              </button>
-            ))}
+        {/* Split Sidebar + Workspace Content */}
+        <div className="max-w-container mx-auto px-4 sm:px-6 lg:px-8 py-6">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+            {/* Left Sidebar */}
+            <aside className="lg:col-span-4 xl:col-span-3 bg-white border border-divider rounded-2xl overflow-hidden shadow-subtle">
+              <div className="px-4 py-3.5 bg-midnight text-white flex items-center justify-between">
+                <div className="flex items-center gap-2">
+                  <BookOpen className="w-4 h-4 text-champagne" />
+                  <span className="text-sm font-bold">CA Foundation</span>
+                </div>
+                <span className="text-[10px] font-bold uppercase px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-200">
+                  New Scheme
+                </span>
+              </div>
 
+              <div className="divide-y divide-divider text-xs">
+                {[
+                  { kind: 'start' as const, label: 'Start Here / How to Study' },
+                  { kind: 'plan' as const, label: 'Personal Study Plan' },
+                  { kind: 'progress' as const, label: 'Study Progress' },
+                  { kind: 'mcq' as const, label: `Test Bank & Chapter MCQs (${CA_FOUNDATION_MCQS.length})` },
+                  { kind: 'ebooks' as const, label: 'ICAI Study Material & eBooks' },
+                ].map((item) => {
+                  const active = workspaceSection.kind === item.kind;
+                  return (
+                    <button
+                      key={item.kind}
+                      type="button"
+                      onClick={() => setWorkspaceSection({ kind: item.kind })}
+                      className={`w-full text-left px-4 py-3 font-semibold flex items-center justify-between transition-colors ${
+                        active ? 'bg-champagne-light/60 text-midnight border-l-4 border-l-midnight' : 'text-slate hover:bg-alabaster'
+                      }`}
+                    >
+                      <span>{item.label}</span>
+                      <ChevronRight className="w-3.5 h-3.5 text-slate-muted" />
+                    </button>
+                  );
+                })}
+              </div>
+
+              {/* Paper Sections */}
+              <div className="border-t border-divider divide-y divide-divider">
+                {CA_FOUNDATION_PAPERS.map((paper) => {
+                  const isOpen = Boolean(expandedPapers[paper.id]);
+                  const doneCount = paper.chapters.filter((c) => studyState.completedChapterIds.includes(c.id)).length;
+                  return (
+                    <div key={paper.id}>
+                      <button
+                        type="button"
+                        onClick={() => setExpandedPapers((prev) => ({ ...prev, [paper.id]: !prev[paper.id] }))}
+                        className="w-full text-left px-4 py-3 hover:bg-alabaster transition-colors flex items-start justify-between gap-2"
+                      >
+                        <div>
+                          <div className="text-xs font-bold text-midnight">
+                            {paper.code} — {paper.name}
+                          </div>
+                          <div className="text-[11px] text-slate-muted mt-0.5">
+                            {doneCount} of {paper.chapters.length} Chapters Completed
+                          </div>
+                        </div>
+                        {isOpen ? (
+                          <ChevronDown className="w-4 h-4 text-slate-muted shrink-0 mt-0.5" />
+                        ) : (
+                          <ChevronRight className="w-4 h-4 text-slate-muted shrink-0 mt-0.5" />
+                        )}
+                      </button>
+
+                      {isOpen && (
+                        <div className="bg-alabaster/70 border-t border-divider divide-y divide-divider/60">
+                          {paper.chapters.map((ch) => {
+                            const done = studyState.completedChapterIds.includes(ch.id);
+                            const active =
+                              workspaceSection.kind === 'chapter' && workspaceSection.chapterId === ch.id;
+                            return (
+                              <button
+                                key={ch.id}
+                                type="button"
+                                onClick={() =>
+                                  setWorkspaceSection({ kind: 'chapter', paperId: paper.id, chapterId: ch.id })
+                                }
+                                className={`w-full text-left pl-6 pr-4 py-2.5 text-xs flex items-center justify-between gap-2 transition-colors ${
+                                  active ? 'bg-midnight text-white font-bold' : 'text-slate hover:bg-white'
+                                }`}
+                              >
+                                <span className="truncate">{ch.name}</span>
+                                <span className="flex items-center gap-1 shrink-0">
+                                  {ch.liveRescue && (
+                                    <span
+                                      className={`text-[9px] font-bold px-1.5 py-0.5 rounded ${
+                                        active ? 'bg-champagne text-midnight' : 'bg-emerald-50 text-emerald-800 border border-emerald-200'
+                                      }`}
+                                    >
+                                      Rescue
+                                    </span>
+                                  )}
+                                  {done && <CheckCircle2 className={`w-3.5 h-3.5 ${active ? 'text-champagne' : 'text-emerald'}`} />}
+                                </span>
+                              </button>
+                            );
+                          })}
+                        </div>
+                      )}
+                    </div>
+                  );
+                })}
+              </div>
+            </aside>
+
+            {/* Main Workspace Content */}
+            <div className="lg:col-span-8 xl:col-span-9 bg-white border border-divider rounded-2xl p-6 sm:p-8 shadow-subtle space-y-6">
+              {workspaceSection.kind === 'progress' && (
+                <div className="space-y-6">
+                  <div>
+                    <h2 className="text-2xl font-bold text-midnight">Study Progress (% Completed)</h2>
+                    <p className="text-xs text-slate-muted mt-1">
+                      Track your CA Foundation chapters and Test Bank MCQs across all 4 ICAI New Scheme papers.
+                    </p>
+                  </div>
+
+                  <div className="p-5 rounded-2xl bg-alabaster border border-divider">
+                    <div className="flex items-center justify-between text-sm font-bold text-midnight mb-2">
+                      <span>All Papers (Chapters + MCQs)</span>
+                      <span>{examReadyPct}%</span>
+                    </div>
+                    <div className="w-full h-3 bg-slate-200 rounded-full overflow-hidden">
+                      <div className="h-full bg-midnight transition-all" style={{ width: `${examReadyPct}%` }} />
+                    </div>
+                  </div>
+
+                  <div className="grid sm:grid-cols-2 gap-4">
+                    {CA_FOUNDATION_PAPERS.map((paper) => {
+                      const done = paper.chapters.filter((c) => studyState.completedChapterIds.includes(c.id)).length;
+                      const pct = Math.round((done / paper.chapters.length) * 100);
+                      return (
+                        <div key={paper.id} className="p-5 rounded-2xl bg-alabaster border border-divider space-y-2.5">
+                          <div className="flex items-center justify-between gap-2">
+                            <span className="text-sm font-bold text-midnight">
+                              {paper.code}: {paper.name}
+                            </span>
+                            <span className="text-xs font-bold text-midnight">{pct}%</span>
+                          </div>
+                          <div className="w-full h-2.5 bg-slate-200 rounded-full overflow-hidden">
+                            <div className="h-full bg-champagne-dark transition-all" style={{ width: `${pct}%` }} />
+                          </div>
+                          <div className="flex items-center justify-between text-[11px] text-slate-muted">
+                            <span>
+                              {done} / {paper.chapters.length} chapters studied
+                            </span>
+                            <a
+                              href={paper.icaiUrl}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className="font-bold text-midnight hover:text-champagne-dark underline inline-flex items-center gap-1"
+                            >
+                              ICAI eBook
+                              <ExternalLink className="w-3 h-3" />
+                            </a>
+                          </div>
+                        </div>
+                      );
+                    })}
+                  </div>
+                </div>
+              )}
+
+              {workspaceSection.kind === 'ebooks' && (
+                <div className="space-y-5">
+                  <div className="flex flex-wrap items-end justify-between gap-3">
+                    <div>
+                      <h2 className="text-2xl font-bold text-midnight">ICAI Official Study Material &amp; eBooks</h2>
+                      <p className="text-xs text-slate-muted mt-1">
+                        Direct official ICAI New Scheme links sourced from icai.org/post/study-material-nset and boslive.icai.org.
+                      </p>
+                    </div>
+                    <select
+                      value={ebookCategoryFilter}
+                      onChange={(e) => setEbookCategoryFilter(e.target.value)}
+                      aria-label="Filter ICAI resources"
+                      className="px-3 py-2 text-xs font-semibold border border-divider rounded-xl bg-alabaster text-midnight"
+                    >
+                      <option value="All">All Resource Types</option>
+                      <option value="Study Material (eBook)">Study Material (eBooks)</option>
+                      <option value="Syllabus & Corrigendum">Syllabus &amp; Corrigendum</option>
+                      <option value="MCQs & BoS Portal">MCQs &amp; BoS Portal</option>
+                    </select>
+                  </div>
+
+                  <div className="grid sm:grid-cols-2 gap-4">
+                    {filteredResources.map((res) => (
+                      <a
+                        key={res.id}
+                        href={res.url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="p-5 rounded-2xl bg-alabaster border border-divider hover:border-champagne-dark hover:bg-white transition-all flex flex-col justify-between gap-3 group"
+                      >
+                        <div>
+                          <div className="flex items-center justify-between gap-2 mb-2">
+                            <span className="text-[10px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-midnight text-champagne">
+                              {res.level}
+                            </span>
+                            <span className="text-[10px] font-semibold text-slate-muted">{res.category}</span>
+                          </div>
+                          <h3 className="text-sm font-bold text-midnight group-hover:text-champagne-dark">
+                            {res.title}
+                          </h3>
+                          <p className="text-xs text-slate-muted mt-1 leading-relaxed">{res.description}</p>
+                        </div>
+                        <span className="text-xs font-bold text-midnight inline-flex items-center gap-1.5">
+                          <span>Open Official ICAI Resource</span>
+                          <ExternalLink className="w-3.5 h-3.5 text-champagne-dark" />
+                        </span>
+                      </a>
+                    ))}
+                  </div>
+                </div>
+              )}
+
+              {workspaceSection.kind === 'mcq' && (
+                <div className="space-y-5">
+                  <div className="flex flex-wrap items-center justify-between gap-3">
+                    <div>
+                      <h2 className="text-2xl font-bold text-midnight">Test Bank &amp; Chapter MCQs</h2>
+                      <p className="text-xs text-slate-muted mt-1">
+                        Practice CA Foundation Accounting MCQs. Score: <strong>{mcqCorrectCount} / {CA_FOUNDATION_MCQS.length}</strong> ({mcqAnsweredCount} answered).
+                      </p>
+                    </div>
+                    <select
+                      value={mcqChapterFilter}
+                      onChange={(e) => setMcqChapterFilter(e.target.value)}
+                      aria-label="Filter MCQs by chapter"
+                      className="px-3 py-2 text-xs font-semibold border border-divider rounded-xl bg-alabaster text-midnight"
+                    >
+                      <option value="All">All 5 Live Chapters</option>
+                      {Array.from(new Set(CA_FOUNDATION_MCQS.map((q) => q.chapter))).map((ch) => (
+                        <option key={ch} value={ch}>
+                          {ch}
+                        </option>
+                      ))}
+                    </select>
+                  </div>
+
+                  <div className="space-y-4">
+                    {filteredMcqs.map((q, idx) => {
+                      const picked = studyState.mcqAnswers[q.id];
+                      const isAnswered = picked !== undefined;
+                      const isCorrect = picked === q.correctIndex;
+                      return (
+                        <div key={q.id} className="p-5 rounded-2xl bg-alabaster border border-divider space-y-3">
+                          <div className="flex flex-wrap items-center justify-between gap-2">
+                            <span className="text-[10px] font-bold uppercase tracking-wider text-champagne-dark">
+                              Q{idx + 1} &bull; {q.chapter} &bull; {q.topic}
+                            </span>
+                            {isAnswered && (
+                              <span
+                                className={`text-[10px] font-bold px-2 py-0.5 rounded-full ${
+                                  isCorrect ? 'bg-emerald-50 text-emerald-800' : 'bg-rose-50 text-rose-800'
+                                }`}
+                              >
+                                {isCorrect ? 'Correct' : 'Needs Review'}
+                              </span>
+                            )}
+                          </div>
+                          <p className="text-sm font-semibold text-midnight">{q.question}</p>
+                          <div className="grid sm:grid-cols-2 gap-2">
+                            {q.options.map((opt, optIdx) => {
+                              const selected = picked === optIdx;
+                              const correctOption = isAnswered && optIdx === q.correctIndex;
+                              return (
+                                <button
+                                  key={optIdx}
+                                  type="button"
+                                  onClick={() =>
+                                    setStudyState((prev) => ({
+                                      ...prev,
+                                      mcqAnswers: { ...prev.mcqAnswers, [q.id]: optIdx },
+                                    }))
+                                  }
+                                  className={`text-left px-3.5 py-2.5 rounded-xl text-xs border transition-colors ${
+                                    correctOption
+                                      ? 'bg-emerald-50 border-emerald-400 text-emerald-900 font-semibold'
+                                      : selected
+                                        ? 'bg-rose-50 border-rose-300 text-rose-900 font-semibold'
+                                        : 'bg-white border-divider text-slate hover:border-champagne-dark'
+                                  }`}
+                                >
+                                  {opt}
+                                </button>
+                              );
+                            })}
+                          </div>
+                          {isAnswered && (
+                            <p className="text-xs text-slate-muted bg-white p-3 rounded-xl border border-divider">
+                              <strong className="text-midnight">Explanation:</strong> {q.explanation}
+                            </p>
+                          )}
+                        </div>
+                      );
+                    })}
+                  </div>
+                </div>
+              )}
+
+              {workspaceSection.kind === 'start' && (
+                <div className="space-y-5">
+                  <h2 className="text-2xl font-bold text-midnight">Start Here — How to Use the CRK1 CA Portal</h2>
+                  <p className="text-sm text-slate leading-relaxed">
+                    You do not need to buy a full course if only a few chapters are holding you back. Use this workspace to study official ICAI New Scheme eBooks, practice chapter MCQs, and book a CRK1-assigned rescuer only where you are weak.
+                  </p>
+                  <div className="grid sm:grid-cols-3 gap-4 text-xs">
+                    <div className="p-4 rounded-xl bg-alabaster border border-divider space-y-1">
+                      <div className="font-bold text-midnight">1. Read Official ICAI Material</div>
+                      <p className="text-slate-muted">Access chapter-wise Paper 1–4 eBooks directly from ICAI BoS.</p>
+                    </div>
+                    <div className="p-4 rounded-xl bg-alabaster border border-divider space-y-1">
+                      <div className="font-bold text-midnight">2. Solve Chapter MCQs</div>
+                      <p className="text-slate-muted">Check weak topics using our Test Bank or take the Free Diagnostic.</p>
+                    </div>
+                    <div className="p-4 rounded-xl bg-alabaster border border-divider space-y-1">
+                      <div className="font-bold text-midnight">3. Book Chapter Rescue</div>
+                      <p className="text-slate-muted">
+                        Group ({formatFromInr(499)}, 90m), 1-on-1 ({formatFromInr(1499)}, 60m), or 3-Session Mastery Pack ({formatFromInr(1299)}/student).
+                      </p>
+                    </div>
+                  </div>
+                </div>
+              )}
+
+              {workspaceSection.kind === 'plan' && (
+                <div className="space-y-5">
+                  <h2 className="text-2xl font-bold text-midnight">Personal Study Plan</h2>
+                  <div className="grid sm:grid-cols-2 gap-4">
+                    <div>
+                      <label className="block text-xs font-bold uppercase tracking-wider text-slate-muted mb-1">
+                        Target CA Foundation Exam Date
+                      </label>
+                      <input
+                        type="date"
+                        value={studyState.examDate}
+                        onChange={(e) => setStudyState((prev) => ({ ...prev, examDate: e.target.value }))}
+                        className="w-full px-3.5 py-2.5 text-sm bg-alabaster border border-divider rounded-xl text-midnight"
+                      />
+                    </div>
+                    <div>
+                      <label className="block text-xs font-bold uppercase tracking-wider text-slate-muted mb-1">
+                        Weekly Study Hours Target
+                      </label>
+                      <input
+                        type="number"
+                        min={1}
+                        max={80}
+                        value={studyState.weeklyHours}
+                        onChange={(e) => setStudyState((prev) => ({ ...prev, weeklyHours: e.target.value }))}
+                        className="w-full px-3.5 py-2.5 text-sm bg-alabaster border border-divider rounded-xl text-midnight"
+                      />
+                    </div>
+                  </div>
+                  <div className="p-4 rounded-xl bg-champagne-light/40 border border-champagne-border text-xs text-midnight">
+                    <strong>Plan Summary:</strong> Studying <strong>{studyState.weeklyHours || 14} hours/week</strong> toward your <strong>{studyState.examDate}</strong> attempt. You have completed <strong>{studyState.completedChapterIds.length} of {allChapters.length}</strong> chapters.
+                  </div>
+                </div>
+              )}
+
+              {workspaceSection.kind === 'chapter' && activeChapterObj && (
+                <div className="space-y-5">
+                  <div className="flex flex-wrap items-start justify-between gap-3 pb-4 border-b border-divider">
+                    <div>
+                      <span className="text-[11px] font-bold uppercase tracking-wider text-champagne-dark">
+                        {activeChapterObj.paperCode} — {activeChapterObj.paperName}
+                      </span>
+                      <h2 className="text-2xl font-bold text-midnight mt-1">{activeChapterObj.name}</h2>
+                    </div>
+                    <button
+                      type="button"
+                      onClick={() => toggleChapterComplete(activeChapterObj.id)}
+                      className={`px-4 py-2 rounded-xl text-xs font-bold border transition-colors ${
+                        studyState.completedChapterIds.includes(activeChapterObj.id)
+                          ? 'bg-emerald-600 text-white border-emerald-600'
+                          : 'bg-alabaster text-midnight border-divider hover:border-midnight'
+                      }`}
+                    >
+                      {studyState.completedChapterIds.includes(activeChapterObj.id)
+                        ? 'Completed ✓'
+                        : 'Mark Chapter Studied'}
+                    </button>
+                  </div>
+
+                  <div>
+                    <h3 className="text-xs font-bold uppercase tracking-wider text-slate-muted mb-2.5">
+                      Official ICAI Topics Covered
+                    </h3>
+                    <div className="grid sm:grid-cols-2 gap-2.5">
+                      {activeChapterObj.subtopics.map((topic) => (
+                        <div key={topic} className="p-3 rounded-xl bg-alabaster border border-divider text-xs font-semibold text-midnight">
+                          {topic}
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+
+                  <div className="flex flex-wrap gap-3 pt-2">
+                    <a
+                      href={activeChapterObj.icaiUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="px-4 py-2.5 rounded-xl bg-white border border-divider hover:border-midnight text-xs font-bold text-midnight inline-flex items-center gap-1.5"
+                    >
+                      <span>Open Official ICAI eBook</span>
+                      <ExternalLink className="w-3.5 h-3.5 text-champagne-dark" />
+                    </a>
+                    {activeChapterObj.liveRescue && onBookChapter && (
+                      <button
+                        type="button"
+                        onClick={() => onBookChapter(activeChapterObj.name)}
+                        className="px-4 py-2.5 rounded-xl bg-midnight hover:bg-midnight-soft text-white text-xs font-bold inline-flex items-center gap-1.5"
+                      >
+                        <span>Book Chapter Rescue ({formatFromInr(499)} / {formatFromInr(1499)})</span>
+                        <ArrowRight className="w-3.5 h-3.5 text-champagne" />
+                      </button>
+                    )}
+                  </div>
+                </div>
+              )}
+
+              {/* Bottom Section Navigation */}
+              <div className="pt-5 border-t border-divider flex items-center justify-between">
+                <button
+                  type="button"
+                  onClick={goPrevSection}
+                  disabled={currentSectionIndex <= 0}
+                  className="px-4 py-2.5 rounded-xl bg-midnight text-white text-xs font-bold disabled:opacity-40"
+                >
+                  &lsaquo; Previous Section
+                </button>
+                <button
+                  type="button"
+                  onClick={goNextSection}
+                  disabled={currentSectionIndex >= orderedSections.length - 1}
+                  className="px-4 py-2.5 rounded-xl bg-midnight text-white text-xs font-bold disabled:opacity-40"
+                >
+                  Next Section &rsaquo;
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    );
+  }
+
+  return (
+    <section className="bg-alabaster min-h-[80vh]">
+      {/* Top Midnight Banner ("My Studies") */}
+      <div className="bg-midnight text-white py-10 border-b border-midnight-soft">
+        <div className="max-w-container mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row md:items-center justify-between gap-4">
+          <div>
+            <span className="text-[11px] font-bold uppercase tracking-widest text-champagne">
+              CRK1 CA Learning Portal
+            </span>
+            <h1 className="text-3xl sm:text-4xl font-bold mt-1">My Studies</h1>
+            <p className="text-xs sm:text-sm text-slate-300 mt-1">
+              Welcome, <strong className="text-white">{displayName}</strong> &bull; ICAI New Scheme eBooks, Chapter MCQs &amp; Live Rescue Bookings
+            </p>
+          </div>
+
+          <div className="flex flex-wrap items-center gap-2">
             <button
               type="button"
-              onClick={onExploreCourses}
-              className="w-full px-3.5 py-2.5 rounded-xl text-xs font-semibold text-champagne-dark hover:bg-champagne-light/50 flex items-center gap-2.5"
+              onClick={() => setTab('workspace')}
+              className="px-4 py-2.5 rounded-xl bg-champagne hover:bg-champagne-dark text-midnight text-xs font-bold inline-flex items-center gap-1.5"
             >
-              <ShoppingBag className="w-4 h-4" />
-              <span>Explore Courses</span>
+              <BookOpen className="w-4 h-4" />
+              <span>Open CA Study Hub</span>
             </button>
-
             {isAdmin && (
               <button
                 type="button"
                 onClick={onOpenAdmin}
-                className="w-full px-3.5 py-2.5 rounded-xl text-xs font-bold text-midnight bg-champagne-light border border-champagne-border flex items-center gap-2.5"
+                className="px-3.5 py-2.5 rounded-xl bg-white/10 hover:bg-white/20 text-white text-xs font-semibold inline-flex items-center gap-1.5"
               >
-                <Shield className="w-4 h-4 text-champagne-dark" />
-                <span>Admin Dashboard</span>
+                <Shield className="w-3.5 h-3.5 text-champagne" />
+                Admin
               </button>
             )}
-
-            <button
-              type="button"
-              onClick={() => void logout()}
-              className="w-full px-3.5 py-2.5 rounded-xl text-xs font-semibold text-red-600 hover:bg-red-50 flex items-center gap-2.5 mt-2"
-            >
-              <LogOut className="w-4 h-4" />
-              <span>Sign Out</span>
-            </button>
-          </nav>
-        </aside>
-
-        {/* Main Content */}
-        <main className="lg:col-span-9 space-y-6">
-          {!firebaseUser.emailVerified && (
-            <div className="p-4 rounded-xl bg-amber-50 border border-amber-200 text-amber-900 text-xs flex flex-wrap items-center justify-between gap-3">
-              <span className="flex items-center gap-2">
-                <Mail className="w-4 h-4 text-amber-600" />
-                Please verify your email address ({firebaseUser.email}).
-              </span>
+            {firebaseUser ? (
               <button
                 type="button"
-                onClick={() => void resendVerification()}
-                className="font-bold underline"
+                onClick={() => void logout()}
+                className="px-3.5 py-2.5 rounded-xl bg-white/10 hover:bg-white/20 text-white text-xs font-semibold inline-flex items-center gap-1.5"
               >
-                Resend Verification Email
+                <LogOut className="w-3.5 h-3.5" />
+                Log Out
               </button>
-            </div>
-          )}
+            ) : (
+              <button
+                type="button"
+                onClick={onRequireLogin}
+                className="px-3.5 py-2.5 rounded-xl bg-white text-midnight text-xs font-bold"
+              >
+                Sign In / Register
+              </button>
+            )}
+          </div>
+        </div>
+      </div>
 
-          {tab === 'overview' && (
-            <>
-              {/* Welcome Card */}
-              <div className="bg-midnight text-white rounded-2xl p-6 sm:p-8 border border-midnight-soft shadow-elevated">
-                <div className="flex flex-wrap items-center justify-between gap-4">
-                  <div>
-                    <p className="text-xs text-champagne font-semibold uppercase tracking-wider">
-                      {new Date().toLocaleDateString('en-IN', { weekday: 'long', year: 'numeric', month: 'short', day: 'numeric' })}
-                    </p>
-                    <h1 className="text-2xl sm:text-3xl font-bold mt-1">
-                      Welcome back, {profile?.fullName || 'Student'}
-                    </h1>
-                    <p className="text-xs text-slate-300 mt-1.5">
-                      Student ID: <code className="text-champagne">{firebaseUser.uid}</code> • {firebaseUser.email}
-                    </p>
+      {/* Sub-navigation Tabs */}
+      <div className="bg-white border-b border-divider">
+        <div className="max-w-container mx-auto px-4 sm:px-6 lg:px-8 flex items-center gap-2 overflow-x-auto py-3">
+          {[
+            { id: 'overview' as PortalTab, label: 'My Studies', icon: LayoutDashboard },
+            { id: 'workspace' as PortalTab, label: 'CA Study Workspace', icon: BookOpen },
+            { id: 'purchases' as PortalTab, label: 'My Purchases', icon: CreditCard },
+            { id: 'notifications' as PortalTab, label: `Notifications (${unreadCount})`, icon: Bell },
+            { id: 'profile' as PortalTab, label: 'Account & Password', icon: User },
+          ].map((item) => {
+            const Icon = item.icon;
+            const active = tab === item.id;
+            return (
+              <button
+                key={item.id}
+                type="button"
+                onClick={() => setTab(item.id)}
+                className={`px-3.5 py-2 rounded-xl text-xs font-bold inline-flex items-center gap-1.5 shrink-0 transition-colors ${
+                  active ? 'bg-midnight text-white' : 'bg-alabaster text-slate hover:text-midnight'
+                }`}
+              >
+                <Icon className="w-3.5 h-3.5" />
+                <span>{item.label}</span>
+              </button>
+            );
+          })}
+        </div>
+      </div>
+
+      <div className="max-w-container mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-8">
+        {firebaseUser && !firebaseUser.emailVerified && (
+          <div className="p-4 rounded-xl bg-amber-50 border border-amber-200 text-amber-900 text-xs flex flex-wrap items-center justify-between gap-3">
+            <div className="flex items-center gap-2">
+              <Mail className="w-4 h-4 shrink-0" />
+              <span>Please verify your email address ({firebaseUser.email}) to sync all purchases.</span>
+            </div>
+            <button
+              type="button"
+              onClick={() => void resendVerification()}
+              className="px-3 py-1.5 rounded-lg bg-amber-900 text-white font-semibold"
+            >
+              Resend Verification
+            </button>
+          </div>
+        )}
+
+        {tab === 'overview' && (
+          <>
+            {/* Currently Studying — CA Foundation Progress Card (Screenshot 4 pattern) */}
+            <div className="bg-white border border-divider rounded-2xl p-6 sm:p-8 shadow-subtle space-y-5">
+              <div className="flex flex-wrap items-center justify-between gap-3">
+                <div>
+                  <span className="text-[11px] font-bold uppercase tracking-wider text-champagne-dark">
+                    Currently Studying
+                  </span>
+                  <h2 className="text-2xl font-bold text-midnight mt-0.5">
+                    CA Foundation — ICAI New Scheme
+                  </h2>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => setTab('profile')}
+                  className="px-4 py-2 rounded-xl bg-champagne hover:bg-champagne-dark text-midnight text-xs font-bold"
+                >
+                  Change Password
+                </button>
+              </div>
+
+              <div className="grid sm:grid-cols-2 gap-4">
+                <div className="p-4 rounded-xl bg-alabaster border border-divider">
+                  <div className="flex items-center justify-between text-xs font-bold text-midnight mb-2">
+                    <span>Test Bank &amp; MCQ Completion</span>
+                    <span>{testBankPct}%</span>
                   </div>
-                  <button
-                    type="button"
-                    onClick={onExploreCourses}
-                    className="px-4 py-2.5 rounded-xl bg-champagne text-midnight text-xs font-bold hover:bg-champagne-dark transition-colors"
-                  >
-                    Explore Courses
-                  </button>
+                  <div className="w-full h-2.5 bg-slate-200 rounded-full overflow-hidden">
+                    <div className="h-full bg-midnight transition-all" style={{ width: `${testBankPct}%` }} />
+                  </div>
+                </div>
+                <div className="p-4 rounded-xl bg-alabaster border border-divider">
+                  <div className="flex items-center justify-between text-xs font-bold text-midnight mb-2">
+                    <span>Chapter &amp; eBook Completion</span>
+                    <span>{chapterCompletionPct}%</span>
+                  </div>
+                  <div className="w-full h-2.5 bg-slate-200 rounded-full overflow-hidden">
+                    <div className="h-full bg-champagne-dark transition-all" style={{ width: `${chapterCompletionPct}%` }} />
+                  </div>
                 </div>
               </div>
 
-              {/* 4 KPI Cards */}
-              <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
+              <div className="flex flex-wrap gap-3">
+                <button
+                  type="button"
+                  onClick={() => setTab('workspace')}
+                  className="px-5 py-3 rounded-xl bg-midnight hover:bg-midnight-soft text-white text-xs font-bold inline-flex items-center gap-2"
+                >
+                  <span>Study CA Foundation (eBooks, MCQs &amp; Progress)</span>
+                  <ArrowRight className="w-4 h-4 text-champagne" />
+                </button>
+                {onOpenDiagnostic && (
+                  <button
+                    type="button"
+                    onClick={onOpenDiagnostic}
+                    className="px-5 py-3 rounded-xl bg-white border border-divider hover:border-midnight text-midnight text-xs font-bold inline-flex items-center gap-2"
+                  >
+                    <FileCheck2 className="w-4 h-4 text-champagne-dark" />
+                    <span>Start Free Diagnostic</span>
+                  </button>
+                )}
+              </div>
+            </div>
+
+            {/* CRK1 Study Circle & Community Card (Screenshot 1 pattern) */}
+            <div className="bg-white border border-divider rounded-2xl p-6 sm:p-8 shadow-subtle flex flex-col md:flex-row items-center gap-6">
+              <div className="w-20 h-20 rounded-2xl bg-midnight text-champagne flex items-center justify-center shrink-0">
+                <Compass className="w-10 h-10" />
+              </div>
+              <div className="flex-1 text-center md:text-left">
+                <h3 className="text-lg font-bold text-midnight">CRK1 Study Circle &amp; Chapter Support</h3>
+                <p className="text-xs sm:text-sm text-slate-muted mt-1 leading-relaxed">
+                  Studying alone can feel overwhelming. Connect with CRK1 academic coordinators on WhatsApp (+91-7889100266) or book a founder-checked rescuer for your weakest chapter.
+                </p>
+              </div>
+              <a
+                href={`https://wa.me/917889100266?text=${encodeURIComponent("Hello CRK1 Team, I'm contacting you from CRK1.com. I'd like help with:\nCourse:\nChapter:")}`}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="px-5 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold inline-flex items-center gap-2 shrink-0"
+              >
+                <MessageCircle className="w-4 h-4" />
+                <span>WhatsApp Support</span>
+              </a>
+            </div>
+
+            {/* My Courses / Qualifications Grid (Screenshot 2 pattern) */}
+            <div>
+              <h2 className="text-xl font-bold text-midnight mb-4">My Courses &amp; Official ICAI Resources</h2>
+              <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
+                {/* CA Foundation Live Card */}
+                <div className="bg-white border-2 border-champagne rounded-2xl p-6 shadow-subtle flex flex-col justify-between gap-4">
+                  <div>
+                    <div className="flex items-center justify-between gap-2 mb-3">
+                      <GraduationCap className="w-7 h-7 text-midnight" />
+                      <span className="text-[10px] font-bold uppercase px-2.5 py-0.5 rounded-full bg-emerald-50 text-emerald-800 border border-emerald-200">
+                        Live Now
+                      </span>
+                    </div>
+                    <h3 className="text-lg font-bold text-midnight">CA Foundation</h3>
+                    <p className="text-xs text-slate-muted mt-1">
+                      4 ICAI New Scheme papers, official eBooks, chapter MCQs, and 5 live Paper 1 rescue chapters.
+                    </p>
+                  </div>
+                  <div className="space-y-2">
+                    <button
+                      type="button"
+                      onClick={() => setTab('workspace')}
+                      className="w-full py-2.5 px-4 rounded-xl bg-midnight hover:bg-midnight-soft text-white text-xs font-bold"
+                    >
+                      Study CA Foundation
+                    </button>
+                    {onBookChapter && (
+                      <button
+                        type="button"
+                        onClick={() => onBookChapter('Partnership and LLP Accounts')}
+                        className="w-full py-2.5 px-4 rounded-xl bg-champagne hover:bg-champagne-dark text-midnight text-xs font-bold inline-flex items-center justify-center gap-1.5"
+                      >
+                        <span>Book Chapter Rescue ({formatFromInr(499)}+)</span>
+                        <ArrowRight className="w-3.5 h-3.5" />
+                      </button>
+                    )}
+                  </div>
+                </div>
+
+                {/* CA Intermediate & CA Final (Official ICAI Reference + Opening Jan 2027) */}
                 {[
-                  ['Courses Purchased', activeEnrollments.length],
-                  ['Active Courses', activeEnrollments.filter((e) => e.progress < 100).length],
-                  ['Completed Courses', activeEnrollments.filter((e) => e.progress >= 100).length],
-                  ['Overall Progress', `${overallProgressPct}%`]
-                ].map(([label, val]) => (
-                  <div key={String(label)} className="bg-white border border-divider rounded-2xl p-4 shadow-subtle">
-                    <div className="text-[11px] font-semibold text-slate-muted">{label}</div>
-                    <div className="text-2xl font-bold text-midnight mt-1">{val}</div>
+                  {
+                    title: 'CA Intermediate',
+                    desc: 'Official ICAI Intermediate New Scheme eBooks available for reference. Live CRK1 classes open January 2027.',
+                    url: 'https://www.icai.org/post/intermediate-nset',
+                  },
+                  {
+                    title: 'CA Final',
+                    desc: 'Official ICAI Final New Scheme eBooks available for reference. Live CRK1 classes open January 2027.',
+                    url: 'https://www.icai.org/post/final-nset',
+                  },
+                ].map((item) => (
+                  <div key={item.title} className="bg-white border border-divider rounded-2xl p-6 shadow-subtle flex flex-col justify-between gap-4">
+                    <div>
+                      <div className="flex items-center justify-between gap-2 mb-3">
+                        <Target className="w-7 h-7 text-slate-muted" />
+                        <span className="text-[10px] font-bold uppercase px-2.5 py-0.5 rounded-full bg-amber-50 text-amber-800 border border-amber-200">
+                          Opening Jan 2027
+                        </span>
+                      </div>
+                      <h3 className="text-lg font-bold text-midnight">{item.title}</h3>
+                      <p className="text-xs text-slate-muted mt-1">{item.desc}</p>
+                    </div>
+                    <div className="space-y-2">
+                      <a
+                        href={item.url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="w-full py-2.5 px-4 rounded-xl bg-alabaster border border-divider hover:border-midnight text-midnight text-xs font-bold flex items-center justify-center gap-1.5"
+                      >
+                        <span>Official ICAI Study Material</span>
+                        <ExternalLink className="w-3.5 h-3.5" />
+                      </a>
+                    </div>
                   </div>
                 ))}
               </div>
+            </div>
 
-              {/* Recently Accessed & Learning Activity */}
-              <div className="grid md:grid-cols-2 gap-6">
-                <div className="bg-white border border-divider rounded-2xl p-5">
-                  <h2 className="text-base font-bold text-midnight mb-3">Recently Accessed</h2>
-                  {activeEnrollments.length === 0 ? (
-                    <p className="text-xs text-slate-muted">
-                      You have not enrolled in any courses yet. Browse Explore Courses to begin.
-                    </p>
+            {/* Feedback Section (Screenshot 5 pattern) */}
+            <div className="bg-white border border-divider rounded-2xl p-6 sm:p-8 shadow-subtle">
+              <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
+                <div>
+                  <span className="text-[11px] font-bold uppercase tracking-wider text-champagne-dark">
+                    Feedback
+                  </span>
+                  <h3 className="text-xl font-bold text-midnight mt-1">Help Us Improve CRK1</h3>
+                  <p className="text-xs sm:text-sm text-slate-muted mt-1 max-w-2xl">
+                    After using the CA study material, MCQs, or a chapter rescue session, share what chapters or features would help you most.
+                  </p>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => {
+                    setFeedbackOpen((v) => !v);
+                    setFeedbackSent(false);
+                  }}
+                  className="px-5 py-3 rounded-xl bg-champagne hover:bg-champagne-dark text-midnight text-xs font-bold shrink-0"
+                >
+                  Take Feedback Survey
+                </button>
+              </div>
+
+              {feedbackOpen && (
+                <form onSubmit={handleFeedbackSubmit} className="mt-5 pt-5 border-t border-divider space-y-3">
+                  {feedbackSent ? (
+                    <div className="p-3 rounded-xl bg-emerald-50 border border-emerald-200 text-xs font-semibold text-emerald-800">
+                      Thank you! Your feedback has been recorded.
+                    </div>
                   ) : (
-                    <div className="space-y-3">
-                      {activeEnrollments.slice(0, 3).map((e) => {
-                        const c = courseMap[e.courseId];
-                        return (
-                          <div key={e.enrollmentId} className="p-3 rounded-xl bg-alabaster border border-divider flex items-center justify-between gap-3">
-                            <div className="min-w-0">
-                              <div className="text-xs font-bold text-midnight truncate">
-                                {c?.title || e.courseId}
-                              </div>
-                              <div className="text-[11px] text-slate-muted">{e.progress}% completed</div>
-                            </div>
-                            <button
-                              type="button"
-                              onClick={() => onStartLearning(e.courseId)}
-                              className="px-3 py-1.5 rounded-lg bg-midnight text-white text-[11px] font-semibold shrink-0"
-                            >
-                              Resume
-                            </button>
-                          </div>
+                    <>
+                      <textarea
+                        rows={3}
+                        required
+                        value={feedbackText}
+                        onChange={(e) => setFeedbackText(e.target.value)}
+                        placeholder="Share which CA chapters, MCQs, or features you want next..."
+                        className="w-full px-3.5 py-2.5 text-xs bg-alabaster border border-divider rounded-xl text-midnight"
+                      />
+                      <button
+                        type="submit"
+                        className="px-4 py-2.5 rounded-xl bg-midnight text-white text-xs font-bold inline-flex items-center gap-1.5"
+                      >
+                        <Send className="w-3.5 h-3.5 text-champagne" />
+                        Submit Feedback
+                      </button>
+                    </>
+                  )}
+                </form>
+              )}
+            </div>
+          </>
+        )}
+
+        {tab === 'purchases' && (
+          <div className="bg-white border border-divider rounded-2xl p-6 shadow-subtle space-y-4">
+            <h2 className="text-lg font-bold text-midnight">My Purchases &amp; Enrollments</h2>
+            {!firebaseUser ? (
+              <div className="text-xs text-slate-muted space-y-3">
+                <p>Sign in to view your purchased rescue sessions and enrollments.</p>
+                <button
+                  type="button"
+                  onClick={onRequireLogin}
+                  className="px-4 py-2 rounded-xl bg-midnight text-white font-bold"
+                >
+                  Sign In
+                </button>
+              </div>
+            ) : orders.length === 0 && activeEnrollments.length === 0 ? (
+              <div className="text-xs text-slate-muted space-y-3">
+                <p>No purchases recorded yet.</p>
+                <button
+                  type="button"
+                  onClick={onExploreCourses}
+                  className="px-4 py-2 rounded-xl bg-midnight text-white font-bold"
+                >
+                  Explore Courses
+                </button>
+              </div>
+            ) : (
+              <div className="space-y-3">
+                {orders.map((ord) => (
+                  <div key={ord.orderId} className="p-4 rounded-xl bg-alabaster border border-divider text-xs flex justify-between items-center">
+                    <div>
+                      <div className="font-bold text-midnight">{ord.courseTitle}</div>
+                      <div className="text-slate-muted">Order: {ord.orderId} &bull; {ord.paymentStatus}</div>
+                    </div>
+                    <div className="font-bold text-midnight">{formatFromInr(ord.amount)}</div>
+                  </div>
+                ))}
+              </div>
+            )}
+          </div>
+        )}
+
+        {tab === 'notifications' && (
+          <div className="bg-white border border-divider rounded-2xl p-6 shadow-subtle space-y-3">
+            <h2 className="text-lg font-bold text-midnight">Notifications</h2>
+            {notifications.length === 0 ? (
+              <p className="text-xs text-slate-muted">No notifications yet.</p>
+            ) : (
+              notifications.map((n) => (
+                <div key={n.notificationId} className="p-4 rounded-xl bg-alabaster border border-divider flex justify-between items-start gap-3">
+                  <div>
+                    <div className="text-xs font-bold text-midnight">{n.title}</div>
+                    <div className="text-xs text-slate-muted mt-0.5">{n.message}</div>
+                  </div>
+                  {!n.read && (
+                    <button
+                      type="button"
+                      onClick={() => {
+                        void markNotificationRead(n.notificationId);
+                        setNotifications((prev) =>
+                          prev.map((x) => (x.notificationId === n.notificationId ? { ...x, read: true } : x))
                         );
-                      })}
-                    </div>
-                  )}
-                </div>
-
-                <div className="bg-white border border-divider rounded-2xl p-5">
-                  <h2 className="text-base font-bold text-midnight mb-3">Learning Activity</h2>
-                  <p className="text-xs text-slate-muted mb-3">
-                    Lessons completed: <strong className="text-midnight">{completedLessonsCount}</strong>
-                  </p>
-                  {progress.length === 0 ? (
-                    <p className="text-xs text-slate-muted">No lesson activity recorded yet.</p>
-                  ) : (
-                    <ul className="space-y-2 text-xs text-slate">
-                      {progress.slice(0, 4).map((p) => (
-                        <li key={p.id} className="flex items-center justify-between border-b border-divider pb-1.5">
-                          <span className="inline-flex items-center gap-1.5">
-                            <CheckCircle2 className={`w-3.5 h-3.5 ${p.completed ? 'text-emerald-600' : 'text-slate-muted'}`} />
-                            {courseMap[p.courseId]?.title || p.courseId}
-                          </span>
-                          <span className="text-[11px] text-slate-muted">
-                            {new Date(p.updatedAt).toLocaleDateString()}
-                          </span>
-                        </li>
-                      ))}
-                    </ul>
-                  )}
-                </div>
-              </div>
-            </>
-          )}
-
-          {tab === 'courses' && (
-            <div className="bg-white border border-divider rounded-2xl p-6">
-              <h2 className="text-xl font-bold text-midnight mb-4">My Enrolled Courses</h2>
-              {loadingData ? (
-                <p className="text-sm text-slate-muted">Loading your courses...</p>
-              ) : activeEnrollments.length === 0 ? (
-                <div className="text-center py-8">
-                  <p className="text-sm text-slate-muted mb-4">
-                    Only courses you have purchased or been officially enrolled in appear here.
-                  </p>
-                  <button
-                    type="button"
-                    onClick={onExploreCourses}
-                    className="px-5 py-2.5 rounded-xl bg-midnight text-white text-xs font-bold"
-                  >
-                    Explore Courses
-                  </button>
-                </div>
-              ) : (
-                <div className="grid md:grid-cols-2 gap-5">
-                  {activeEnrollments.map((e) => {
-                    const c = courseMap[e.courseId];
-                    if (!c) return null;
-                    return (
-                      <div key={e.enrollmentId} className="border border-divider rounded-xl p-4 bg-alabaster/60 flex flex-col justify-between">
-                        <div>
-                          <h3 className="text-base font-bold text-midnight">{c.title}</h3>
-                          <p className="text-xs text-slate-muted mb-2">{c.instructor} • {c.duration}</p>
-                          <p className="text-xs text-slate mb-3">{c.shortDescription}</p>
-                          <div className="text-[11px] text-slate-muted mb-2">
-                            Enrolled: {new Date(e.enrolledAt).toLocaleDateString()} • {e.progress}% complete
-                          </div>
-                        </div>
-                        <div className="flex gap-2 pt-3 border-t border-divider">
-                          <button
-                            type="button"
-                            onClick={() => onStartLearning(c.courseId)}
-                            className="flex-1 py-2 rounded-lg bg-midnight text-white text-xs font-bold inline-flex items-center justify-center gap-1"
-                          >
-                            <PlayCircle className="w-3.5 h-3.5 text-champagne" />
-                            Continue Learning
-                          </button>
-                          <button
-                            type="button"
-                            onClick={() => onViewCourse(c.courseId)}
-                            className="px-3 py-2 rounded-lg border border-divider text-xs font-semibold text-midnight bg-white"
-                          >
-                            Details
-                          </button>
-                        </div>
-                      </div>
-                    );
-                  })}
-                </div>
-              )}
-            </div>
-          )}
-
-          {tab === 'purchases' && (
-            <div className="bg-white border border-divider rounded-2xl p-6">
-              <h2 className="text-xl font-bold text-midnight mb-4">My Purchases &amp; Order History</h2>
-              {orders.length === 0 ? (
-                <p className="text-xs sm:text-sm text-slate-muted">No orders placed yet.</p>
-              ) : (
-                <div className="space-y-3">
-                  {orders.map((ord) => (
-                    <div key={ord.orderId} className="p-4 rounded-xl border border-divider bg-alabaster/50 flex flex-wrap items-center justify-between gap-3">
-                      <div>
-                        <div className="text-xs font-bold text-midnight">{ord.courseTitle}</div>
-                        <div className="text-[11px] text-slate-muted">
-                          Order ID: {ord.orderId} • Ref: {ord.paymentReference} •{' '}
-                          {new Date(ord.createdAt).toLocaleDateString()}
-                        </div>
-                      </div>
-                      <div className="flex items-center gap-3">
-                        <span className="text-sm font-bold text-midnight">
-                          {ord.currency} {ord.amount.toLocaleString()}
-                        </span>
-                        <span
-                          className={`text-[10px] font-bold uppercase px-2.5 py-1 rounded-full ${
-                            ord.paymentStatus === 'paid'
-                              ? 'bg-emerald-100 text-emerald-800'
-                              : ord.paymentStatus === 'pending'
-                                ? 'bg-amber-100 text-amber-800'
-                                : ord.paymentStatus === 'refunded'
-                                  ? 'bg-slate-200 text-slate-700'
-                                  : 'bg-red-100 text-red-700'
-                          }`}
-                        >
-                          {ord.paymentStatus}
-                        </span>
-                      </div>
-                    </div>
-                  ))}
-                </div>
-              )}
-            </div>
-          )}
-
-          {tab === 'notifications' && (
-            <div className="bg-white border border-divider rounded-2xl p-6">
-              <h2 className="text-xl font-bold text-midnight mb-4">Notifications</h2>
-              {notifications.length === 0 ? (
-                <p className="text-xs sm:text-sm text-slate-muted">No notifications yet.</p>
-              ) : (
-                <div className="space-y-3">
-                  {notifications.map((n) => (
-                    <div
-                      key={n.notificationId}
-                      className={`p-4 rounded-xl border ${
-                        n.read ? 'bg-white border-divider' : 'bg-champagne-light/40 border-champagne-border'
-                      }`}
+                      }}
+                      className="text-[11px] font-bold text-midnight underline"
                     >
-                      <div className="flex items-center justify-between gap-2">
-                        <strong className="text-xs sm:text-sm text-midnight">{n.title}</strong>
-                        {!n.read && n.studentUid === firebaseUser.uid && (
-                          <button
-                            type="button"
-                            onClick={async () => {
-                              await markNotificationRead(n.notificationId);
-                              setNotifications((prev) =>
-                                prev.map((item) =>
-                                  item.notificationId === n.notificationId ? { ...item, read: true } : item
-                                )
-                              );
-                            }}
-                            className="text-[11px] font-bold text-champagne-dark underline"
-                          >
-                            Mark read
-                          </button>
-                        )}
-                      </div>
-                      <p className="text-xs text-slate mt-1">{n.message}</p>
-                    </div>
-                  ))}
+                      Mark read
+                    </button>
+                  )}
                 </div>
-              )}
-            </div>
-          )}
+              ))
+            )}
+          </div>
+        )}
 
-          {tab === 'profile' && (
-            <form onSubmit={handleSaveProfile} className="bg-white border border-divider rounded-2xl p-6 space-y-4">
-              <h2 className="text-xl font-bold text-midnight">My Profile &amp; Account Settings</h2>
-              {profileMsg && <div className="p-3 rounded-xl bg-emerald-50 text-emerald-800 text-xs">{profileMsg}</div>}
-              {profileErr && <div className="p-3 rounded-xl bg-red-50 text-red-700 text-xs">{profileErr}</div>}
-
-              <div className="grid sm:grid-cols-2 gap-4 text-xs">
-                <div>
-                  <label className="block font-semibold text-midnight mb-1">Student ID (Read-Only)</label>
-                  <input type="text" readOnly value={firebaseUser.uid} className="w-full px-3 py-2 bg-alabaster border border-divider rounded-xl text-slate-muted" />
-                </div>
-                <div>
-                  <label className="block font-semibold text-midnight mb-1">Email Address (Read-Only)</label>
-                  <input type="text" readOnly value={firebaseUser.email || ''} className="w-full px-3 py-2 bg-alabaster border border-divider rounded-xl text-slate-muted" />
-                </div>
-                <div>
-                  <label className="block font-semibold text-midnight mb-1">Full Name</label>
-                  <input type="text" value={editName} onChange={(e) => setEditName(e.target.value)} className="w-full px-3 py-2 border border-divider rounded-xl" />
-                </div>
-                <div>
-                  <label className="block font-semibold text-midnight mb-1">Mobile Number</label>
-                  <input type="tel" value={editMobile} onChange={(e) => setEditMobile(e.target.value)} className="w-full px-3 py-2 border border-divider rounded-xl" />
-                </div>
-                <div>
-                  <label className="block font-semibold text-midnight mb-1">Profile Photo (Upload Image)</label>
-                  <input type="file" accept="image/*" onChange={handleAvatarUpload} className="w-full text-xs" />
-                </div>
-                <div>
-                  <label className="block font-semibold text-midnight mb-1">New Password (optional)</label>
-                  <input type="password" value={newPassword} onChange={(e) => setNewPassword(e.target.value)} placeholder="Min. 6 characters" className="w-full px-3 py-2 border border-divider rounded-xl" />
-                </div>
+        {tab === 'profile' && (
+          <div className="bg-white border border-divider rounded-2xl p-6 shadow-subtle max-w-xl">
+            <h2 className="text-lg font-bold text-midnight mb-4">Account &amp; Password</h2>
+            {!firebaseUser ? (
+              <div className="text-xs text-slate-muted space-y-3">
+                <p>Sign in to manage your profile and password.</p>
+                <button
+                  type="button"
+                  onClick={onRequireLogin}
+                  className="px-4 py-2 rounded-xl bg-midnight text-white font-bold"
+                >
+                  Sign In / Register
+                </button>
               </div>
-
-              <button
-                type="submit"
-                disabled={savingProfile}
-                className="px-5 py-2.5 rounded-xl bg-midnight text-white text-xs font-bold"
-              >
-                {savingProfile ? 'Saving...' : 'Save Profile Changes'}
-              </button>
-            </form>
-          )}
-        </main>
+            ) : (
+              <form onSubmit={handleSaveProfile} className="space-y-4">
+                <div>
+                  <label className="block text-xs font-bold text-midnight mb-1">Full Name</label>
+                  <input
+                    type="text"
+                    value={editName}
+                    onChange={(e) => setEditName(e.target.value)}
+                    className="w-full px-3.5 py-2.5 text-sm bg-alabaster border border-divider rounded-xl"
+                  />
+                </div>
+                <div>
+                  <label className="block text-xs font-bold text-midnight mb-1">Mobile Number</label>
+                  <input
+                    type="tel"
+                    value={editMobile}
+                    onChange={(e) => setEditMobile(e.target.value)}
+                    className="w-full px-3.5 py-2.5 text-sm bg-alabaster border border-divider rounded-xl"
+                  />
+                </div>
+                <div>
+                  <label className="block text-xs font-bold text-midnight mb-1">New Password (Optional)</label>
+                  <input
+                    type="password"
+                    value={newPassword}
+                    onChange={(e) => setNewPassword(e.target.value)}
+                    placeholder="Leave blank to keep current password"
+                    className="w-full px-3.5 py-2.5 text-sm bg-alabaster border border-divider rounded-xl"
+                  />
+                </div>
+                {profileErr && <p className="text-xs text-rose-700 font-semibold">{profileErr}</p>}
+                {profileMsg && <p className="text-xs text-emerald-700 font-semibold">{profileMsg}</p>}
+                <button
+                  type="submit"
+                  disabled={savingProfile}
+                  className="px-5 py-2.5 rounded-xl bg-midnight text-white text-xs font-bold"
+                >
+                  {savingProfile ? 'Saving...' : 'Save Changes'}
+                </button>
+              </form>
+            )}
+          </div>
+        )}
       </div>
-    </div>
+    </section>
   );
 };

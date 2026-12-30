@@ -611,6 +611,11 @@ function AppInner() {
             }}
             onOpenAdmin={() => handleNavigate('portal-admin')}
             onRequireLogin={() => handleNavigate('portal-login')}
+            onBookChapter={(chapterName) => {
+              setBookingPrefill({ chapter: chapterName });
+              setBookingSpecialist(assignRescuerForChapter(chapterName || 'Partnership and LLP Accounts'));
+            }}
+            onOpenDiagnostic={() => setIsDiagnosticOpen(true)}
           />
         )}
 
