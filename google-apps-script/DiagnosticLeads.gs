@@ -46,12 +46,16 @@ function doPost(e) {
       ]);
     } else if (recordType === 'apply_to_teach' || recordType === 'expert_application') {
       var teachSheet = getOrCreateSheet(ss, 'Apply To Teach', [
-        'Submitted At', 'Reference', 'Full Name', 'Phone', 'Email', 'City',
-        'Qualification', 'Subjects', 'Teaching Experience', 'Available Hours', 'CV File Name'
+        'Submitted At', 'Reference', 'Faculty ID', 'Faculty Role / Specialisation', 'Core Topic Ownership',
+        'Full Name', 'Phone', 'Email', 'City', 'Qualification', 'Subjects', 'Teaching Experience',
+        'Available Hours', 'CV File Name'
       ]);
       teachSheet.appendRow([
         data.submittedAt || new Date().toISOString(),
         data.reference || '',
+        data.facultyRoleId || '',
+        data.facultyRoleName || '',
+        data.coreTopicOwnership || '',
         data.fullName || data.name || '',
         data.phone || '',
         data.email || '',

@@ -14,15 +14,18 @@ import {
 import { CertificationId, EducatorApplication } from '../../types';
 import { useCurrency } from '../../contexts/CurrencyContext';
 import { CERTIFICATIONS } from '../../data/certifications';
+import { FACULTY_ROLES } from '../../data/facultyRoles';
 
 interface EducatorApplicationModalProps {
   isOpen: boolean;
+  initialFacultyRoleId?: string;
   onClose: () => void;
   onSubmitApplication: (app: EducatorApplication) => void;
 }
 
 export const EducatorApplicationModal: React.FC<EducatorApplicationModalProps> = ({
   isOpen,
+  initialFacultyRoleId,
   onClose,
   onSubmitApplication
 }) => {
@@ -43,8 +46,17 @@ export const EducatorApplicationModal: React.FC<EducatorApplicationModalProps> =
   const [professionalRole, setProfessionalRole] = useState('Senior Manager, Technical Accounting');
 
   const [selectedCerts, setSelectedCerts] = useState<CertificationId[]>(['US CPA']);
+  const [facultyRoleId, setFacultyRoleId] = useState<string>('F01');
   const [strongestChapters, setStrongestChapters] = useState<string[]>(['Cash Flow Statements (ASC 230)']);
   const [teachingPhilosophy, setTeachingPhilosophy] = useState('');
+
+  useEffect(() => {
+    if (initialFacultyRoleId) {
+      setFacultyRoleId(initialFacultyRoleId);
+    }
+  }, [initialFacultyRoleId, isOpen]);
+
+  const selectedFacultyRole = FACULTY_ROLES.find((r) => r.id === facultyRoleId) || FACULTY_ROLES[0];
 
   const [preferredDays, setPreferredDays] = useState<string[]>(['Saturday', 'Sunday']);
   const [preferredHours, setPreferredHours] = useState('Weekend Mornings & Evenings (8 hours/week)');
@@ -112,6 +124,9 @@ export const EducatorApplicationModal: React.FC<EducatorApplicationModalProps> =
       professionalRole,
       targetCertifications: selectedCerts,
       strongestChapters,
+      facultyRoleId: selectedFacultyRole.id,
+      facultyRoleName: selectedFacultyRole.role,
+      coreTopicOwnership: selectedFacultyRole.coreTopicOwnership,
       teachingPhilosophy: teachingPhilosophy || 'Focus on real-world balance sheet intuition and practical simulations.',
       preferredDays,
       preferredHours,
@@ -319,6 +334,28 @@ export const EducatorApplicationModal: React.FC<EducatorApplicationModalProps> =
                 </p>
               </div>
 
+              {/* 30 Faculty Role Track Selector (F01-F30) */}
+              <div>
+                <label htmlFor="modal-faculty-role" className="font-bold text-midnight block mb-1.5">
+                  Faculty Role Track (30 Roles: F01 – F30) *
+                </label>
+                <select
+                  id="modal-faculty-role"
+                  value={facultyRoleId}
+                  onChange={(e) => setFacultyRoleId(e.target.value)}
+                  className="w-full bg-alabaster border border-divider rounded-xl p-2.5 text-xs font-semibold text-midnight focus:bg-white focus:border-midnight"
+                >
+                  {FACULTY_ROLES.map((fr) => (
+                    <option key={fr.id} value={fr.id}>
+                      {fr.id} — {fr.role} ({fr.category})
+                    </option>
+                  ))}
+                </select>
+                <div className="mt-2 p-2.5 rounded-lg bg-champagne-light/40 border border-champagne-border text-[11px] text-midnight">
+                  <strong>{selectedFacultyRole.id} Core Topic Ownership:</strong> {selectedFacultyRole.coreTopicOwnership}
+                </div>
+              </div>
+
               {/* Target Certification selection */}
               <div>
                 <label className="font-bold text-midnight block mb-1.5">Certification Framework</label>
@@ -484,6 +521,16 @@ export const EducatorApplicationModal: React.FC<EducatorApplicationModalProps> =
                 <div className="flex justify-between border-b border-divider pb-2">
                   <span className="text-slate-muted">Applicant:</span>
                   <span className="font-bold text-midnight">{fullName}</span>
+                </div>
+                <div className="flex justify-between border-b border-divider pb-2 gap-2">
+                  <span className="text-slate-muted shrink-0">Assigned Faculty Role:</span>
+                  <span className="font-bold text-midnight text-right">
+                    {selectedFacultyRole.id} — {selectedFacultyRole.role}
+                  </span>
+                </div>
+                <div className="flex justify-between border-b border-divider pb-2 gap-2">
+                  <span className="text-slate-muted shrink-0">Core Expertise:</span>
+                  <span className="font-medium text-slate text-right">{selectedFacultyRole.coreTopicOwnership}</span>
                 </div>
                 <div className="flex justify-between border-b border-divider pb-2">
                   <span className="text-slate-muted">Signature Chapters:</span>

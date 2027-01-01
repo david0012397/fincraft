@@ -203,6 +203,9 @@ export interface EducatorApplication {
   professionalRole: string;
   targetCertifications: CertificationId[];
   strongestChapters: string[]; // max 2
+  facultyRoleId?: string;
+  facultyRoleName?: string;
+  coreTopicOwnership?: string;
   teachingPhilosophy: string;
   preferredDays: string[];
   preferredHours: string;

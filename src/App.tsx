@@ -140,6 +140,7 @@ function AppInner() {
   const [bookingPrefill, setBookingPrefill] = useState<{ chapter?: string; packId?: string }>({});
   const [isDiagnosticOpen, setIsDiagnosticOpen] = useState(false);
   const [isExpertModalOpen, setIsExpertModalOpen] = useState(false);
+  const [preselectedFacultyRoleId, setPreselectedFacultyRoleId] = useState<string>('F01');
   const [isDashboardOpen, setIsDashboardOpen] = useState(false);
   const [currentUser, setCurrentUser] = useState<AuthUser | null>(() => {
     try {
@@ -352,6 +353,9 @@ function AppInner() {
     addApplication(app);
     void logToGoogleSheet('expert_application', {
       reference: app.reference,
+      facultyRoleId: app.facultyRoleId || '',
+      facultyRoleName: app.facultyRoleName || '',
+      coreTopicOwnership: app.coreTopicOwnership || '',
       fullName: app.fullName,
       phone: app.phone,
       email: app.email,
@@ -466,7 +470,12 @@ function AppInner() {
               onOpenDiagnostic={() => setIsDiagnosticOpen(true)}
             />
 
-            <EducatorSection onOpenApplication={() => setIsExpertModalOpen(true)} />
+            <EducatorSection
+              onOpenApplication={(roleId) => {
+                if (roleId) setPreselectedFacultyRoleId(roleId);
+                setIsExpertModalOpen(true);
+              }}
+            />
 
             <Ecosystem onNavigate={(page) => handleNavigate(page)} />
 
@@ -730,6 +739,7 @@ function AppInner() {
 
       <EducatorApplicationModal
         isOpen={isExpertModalOpen}
+        initialFacultyRoleId={preselectedFacultyRoleId}
         onClose={() => setIsExpertModalOpen(false)}
         onSubmitApplication={handleExpertApplicationSubmitted}
       />
