@@ -5,7 +5,8 @@
  */
 
 export const SHEET_WEBHOOK_URL: string =
-  import.meta.env.VITE_DIAGNOSTIC_SHEET_WEBHOOK_URL || '';
+  import.meta.env.VITE_DIAGNOSTIC_SHEET_WEBHOOK_URL ||
+  'https://script.google.com/macros/s/AKfycbwPFlMrhw6ygLfiAMT-5aiGQfz9JfVhZtrNdsBsBUoXWwjuNpS0TWXGpKflVQ62_G55HQ/exec';
 
 export type SheetRecordType =
   | 'user_registration'

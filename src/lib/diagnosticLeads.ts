@@ -7,7 +7,8 @@ const STORAGE_KEY = 'crk1_diagnostic_leads';
  * When set, every completed diagnostic lead is appended to the unified Google Sheet.
  */
 export const DIAGNOSTIC_SHEET_WEBHOOK_URL: string =
-  import.meta.env.VITE_DIAGNOSTIC_SHEET_WEBHOOK_URL || '';
+  import.meta.env.VITE_DIAGNOSTIC_SHEET_WEBHOOK_URL ||
+  'https://script.google.com/macros/s/AKfycbwPFlMrhw6ygLfiAMT-5aiGQfz9JfVhZtrNdsBsBUoXWwjuNpS0TWXGpKflVQ62_G55HQ/exec';
 
 export function getDiagnosticLeads(): DiagnosticLead[] {
   try {
