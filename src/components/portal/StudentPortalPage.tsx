@@ -1,27 +1,35 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import {
+  AlertTriangle,
   ArrowLeft,
   ArrowRight,
+  Award,
   Bell,
   BookOpen,
   Calendar,
   CheckCircle2,
   ChevronDown,
   ChevronRight,
-  Compass,
+  ClipboardCheck,
   CreditCard,
   ExternalLink,
   FileCheck2,
+  FolderOpen,
   GraduationCap,
+  HelpCircle,
   LayoutDashboard,
   LogOut,
   Mail,
   MessageCircle,
+  Play,
   Send,
+  Settings,
   Shield,
   Sparkles,
-  Target,
-  User
+  TrendingUp,
+  User,
+  Users,
+  Zap
 } from 'lucide-react';
 import { usePortalAuth } from '../../contexts/PortalAuthContext';
 import { useCurrency } from '../../contexts/CurrencyContext';
@@ -124,6 +132,7 @@ export const StudentPortalPage: React.FC<StudentPortalPageProps> = ({
   const [expandedPapers, setExpandedPapers] = useState<Record<string, boolean>>({ 'paper-1': true });
   const [mcqChapterFilter, setMcqChapterFilter] = useState<string>('All');
   const [ebookCategoryFilter, setEbookCategoryFilter] = useState<string>('All');
+  const [askQuestion, setAskQuestion] = useState('');
 
   // Firebase records
   const [, setCourses] = useState<PortalCourse[]>([]);
@@ -146,7 +155,7 @@ export const StudentPortalPage: React.FC<StudentPortalPageProps> = ({
   const [savingProfile, setSavingProfile] = useState(false);
 
   useEffect(() => {
-    setTab(initialTab);
+    setTab(initialTab === 'courses' ? 'workspace' : initialTab);
   }, [initialTab]);
 
   useEffect(() => {
@@ -187,7 +196,16 @@ export const StudentPortalPage: React.FC<StudentPortalPageProps> = ({
   }, [firebaseUser]);
 
   const allChapters = useMemo(
-    () => CA_FOUNDATION_PAPERS.flatMap((p) => p.chapters.map((c) => ({ ...c, paperId: p.id, paperCode: p.code, paperName: p.name, icaiUrl: p.icaiUrl }))),
+    () =>
+      CA_FOUNDATION_PAPERS.flatMap((p) =>
+        p.chapters.map((c) => ({
+          ...c,
+          paperId: p.id,
+          paperCode: p.code,
+          paperName: p.name,
+          icaiUrl: p.icaiUrl,
+        }))
+      ),
     []
   );
 
@@ -201,12 +219,25 @@ export const StudentPortalPage: React.FC<StudentPortalPageProps> = ({
     () => CA_FOUNDATION_MCQS.filter((q) => studyState.mcqAnswers[q.id] === q.correctIndex).length,
     [studyState.mcqAnswers]
   );
+  const accuracyPct = useMemo(() => {
+    if (mcqAnsweredCount === 0) return 0;
+    return Math.round((mcqCorrectCount / mcqAnsweredCount) * 100);
+  }, [mcqAnsweredCount, mcqCorrectCount]);
+
   const testBankPct = useMemo(() => {
     if (CA_FOUNDATION_MCQS.length === 0) return 0;
     return Math.round((mcqAnsweredCount / CA_FOUNDATION_MCQS.length) * 100);
   }, [mcqAnsweredCount]);
 
   const examReadyPct = Math.round((chapterCompletionPct + testBankPct) / 2);
+
+  // Weak topics derived strictly from actual wrong MCQs
+  const weakTopicsFromMcqs = useMemo(() => {
+    const missed = CA_FOUNDATION_MCQS.filter(
+      (q) => studyState.mcqAnswers[q.id] !== undefined && studyState.mcqAnswers[q.id] !== q.correctIndex
+    );
+    return missed.slice(0, 3);
+  }, [studyState.mcqAnswers]);
 
   const toggleChapterComplete = (chapterId: string) => {
     setStudyState((prev) => {
@@ -223,6 +254,17 @@ export const StudentPortalPage: React.FC<StudentPortalPageProps> = ({
   const unreadCount = notifications.filter((n) => !n.read).length;
   const activeEnrollments = enrollments.filter((e) => e.status === 'active');
   const displayName = profile?.fullName || firebaseUser?.displayName || 'Student';
+  const initials = displayName
+    .split(' ')
+    .filter(Boolean)
+    .slice(0, 2)
+    .map((w) => w[0]?.toUpperCase())
+    .join('') || 'ST';
+
+  const openWorkspaceAt = (sec: WorkspaceSection) => {
+    setWorkspaceSection(sec);
+    setTab('workspace');
+  };
 
   // Ordered workspace navigation sections for Previous/Next Section buttons
   const orderedSections: WorkspaceSection[] = useMemo(
@@ -290,6 +332,13 @@ export const StudentPortalPage: React.FC<StudentPortalPageProps> = ({
     setFeedbackSent(true);
   };
 
+  const handleAskCrk1Submit = (e: React.FormEvent) => {
+    e.preventDefault();
+    const q = askQuestion.trim() || 'I have a doubt in CA Foundation.';
+    const msg = `Hello CRK1 Team, I'm contacting you from the CRK1 Student Portal (${displayName}).\nDoubt / Question: ${q}`;
+    window.open(`https://wa.me/917889100266?text=${encodeURIComponent(msg)}`, '_blank', 'noopener,noreferrer');
+  };
+
   const filteredMcqs = useMemo(() => {
     if (mcqChapterFilter === 'All') return CA_FOUNDATION_MCQS;
     return CA_FOUNDATION_MCQS.filter((q) => q.chapter === mcqChapterFilter);
@@ -300,6 +349,21 @@ export const StudentPortalPage: React.FC<StudentPortalPageProps> = ({
     return ICAI_OFFICIAL_RESOURCES.filter((r) => r.category === ebookCategoryFilter);
   }, [ebookCategoryFilter]);
 
+  const sidebarItems = [
+    { id: 'overview', label: 'Dashboard', icon: LayoutDashboard, active: tab === 'overview', action: () => setTab('overview') },
+    { id: 'workspace', label: 'My Courses', icon: BookOpen, active: tab === 'workspace' && workspaceSection.kind !== 'mcq' && workspaceSection.kind !== 'ebooks', action: () => openWorkspaceAt({ kind: 'progress' }) },
+    { id: 'mcq', label: 'Question Bank', icon: HelpCircle, active: tab === 'workspace' && workspaceSection.kind === 'mcq', action: () => openWorkspaceAt({ kind: 'mcq' }) },
+    { id: 'diagnostic', label: 'Mock Tests', icon: ClipboardCheck, active: false, action: () => (onOpenDiagnostic ? onOpenDiagnostic() : openWorkspaceAt({ kind: 'mcq' })) },
+    { id: 'ebooks', label: 'Study Material', icon: FolderOpen, active: tab === 'workspace' && workspaceSection.kind === 'ebooks', action: () => openWorkspaceAt({ kind: 'ebooks' }) },
+    { id: 'purchases', label: 'My Reports', icon: TrendingUp, active: tab === 'purchases', action: () => setTab('purchases') },
+    { id: 'ask', label: 'Ask CRK1', icon: MessageCircle, badge: 'NEW', active: false, action: () => {
+      setTab('overview');
+      setTimeout(() => document.getElementById('ask-crk1-card')?.scrollIntoView({ behavior: 'smooth' }), 60);
+    } },
+    { id: 'notifications', label: 'Faculty Resources', icon: Users, active: tab === 'notifications', action: () => setTab('notifications') },
+    { id: 'profile', label: 'Settings', icon: Settings, active: tab === 'profile', action: () => setTab('profile') },
+  ];
+
   // WORKSPACE VIEW (PassMap-inspired Split Layout)
   if (tab === 'workspace') {
     const activeChapterObj =
@@ -309,7 +373,6 @@ export const StudentPortalPage: React.FC<StudentPortalPageProps> = ({
 
     return (
       <section className="bg-alabaster min-h-[82vh]">
-        {/* Top ExamReady Bar */}
         <div className="bg-white border-b border-divider sticky top-20 z-30">
           <div className="max-w-container mx-auto px-4 sm:px-6 lg:px-8 py-3 flex flex-wrap items-center justify-between gap-3">
             <div className="flex items-center gap-4 min-w-[200px]">
@@ -319,7 +382,7 @@ export const StudentPortalPage: React.FC<StudentPortalPageProps> = ({
                 className="inline-flex items-center gap-1.5 text-xs font-bold text-midnight hover:text-champagne-dark"
               >
                 <ArrowLeft className="w-3.5 h-3.5" />
-                My Studies
+                Back to Dashboard
               </button>
               <div className="flex-1 min-w-[150px]">
                 <div className="flex items-center justify-between text-[11px] font-bold text-midnight mb-1">
@@ -327,10 +390,7 @@ export const StudentPortalPage: React.FC<StudentPortalPageProps> = ({
                   <span className="text-slate-muted font-medium">CA Foundation</span>
                 </div>
                 <div className="w-40 sm:w-48 h-2 bg-slate-200 rounded-full overflow-hidden">
-                  <div
-                    className="h-full bg-midnight transition-all duration-300"
-                    style={{ width: `${examReadyPct}%` }}
-                  />
+                  <div className="h-full bg-midnight transition-all duration-300" style={{ width: `${examReadyPct}%` }} />
                 </div>
               </div>
             </div>
@@ -359,10 +419,8 @@ export const StudentPortalPage: React.FC<StudentPortalPageProps> = ({
           </div>
         </div>
 
-        {/* Split Sidebar + Workspace Content */}
         <div className="max-w-container mx-auto px-4 sm:px-6 lg:px-8 py-6">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-            {/* Left Sidebar */}
             <aside className="lg:col-span-4 xl:col-span-3 bg-white border border-divider rounded-2xl overflow-hidden shadow-subtle">
               <div className="px-4 py-3.5 bg-midnight text-white flex items-center justify-between">
                 <div className="flex items-center gap-2">
@@ -399,7 +457,6 @@ export const StudentPortalPage: React.FC<StudentPortalPageProps> = ({
                 })}
               </div>
 
-              {/* Paper Sections */}
               <div className="border-t border-divider divide-y divide-divider">
                 {CA_FOUNDATION_PAPERS.map((paper) => {
                   const isOpen = Boolean(expandedPapers[paper.id]);
@@ -467,7 +524,6 @@ export const StudentPortalPage: React.FC<StudentPortalPageProps> = ({
               </div>
             </aside>
 
-            {/* Main Workspace Content */}
             <div className="lg:col-span-8 xl:col-span-9 bg-white border border-divider rounded-2xl p-6 sm:p-8 shadow-subtle space-y-6">
               {workspaceSection.kind === 'progress' && (
                 <div className="space-y-6">
@@ -783,7 +839,6 @@ export const StudentPortalPage: React.FC<StudentPortalPageProps> = ({
                 </div>
               )}
 
-              {/* Bottom Section Navigation */}
               <div className="pt-5 border-t border-divider flex items-center justify-between">
                 <button
                   type="button"
@@ -810,458 +865,683 @@ export const StudentPortalPage: React.FC<StudentPortalPageProps> = ({
   }
 
   return (
-    <section className="bg-alabaster min-h-[80vh]">
-      {/* Top Midnight Banner ("My Studies") */}
-      <div className="bg-midnight text-white py-10 border-b border-midnight-soft">
-        <div className="max-w-container mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row md:items-center justify-between gap-4">
-          <div>
-            <span className="text-[11px] font-bold uppercase tracking-widest text-champagne">
-              CRK1 CA Learning Portal
-            </span>
-            <h1 className="text-3xl sm:text-4xl font-bold mt-1">My Studies</h1>
-            <p className="text-xs sm:text-sm text-slate-300 mt-1">
-              Welcome, <strong className="text-white">{displayName}</strong> &bull; ICAI New Scheme eBooks, Chapter MCQs &amp; Live Rescue Bookings
-            </p>
-          </div>
+    <section className="bg-alabaster min-h-[85vh]">
+      <div className="max-w-container mx-auto px-4 sm:px-6 lg:px-8 py-6">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
 
-          <div className="flex flex-wrap items-center gap-2">
-            <button
-              type="button"
-              onClick={() => setTab('workspace')}
-              className="px-4 py-2.5 rounded-xl bg-champagne hover:bg-champagne-dark text-midnight text-xs font-bold inline-flex items-center gap-1.5"
-            >
-              <BookOpen className="w-4 h-4" />
-              <span>Open CA Study Hub</span>
-            </button>
-            {isAdmin && (
-              <button
-                type="button"
-                onClick={onOpenAdmin}
-                className="px-3.5 py-2.5 rounded-xl bg-white/10 hover:bg-white/20 text-white text-xs font-semibold inline-flex items-center gap-1.5"
-              >
-                <Shield className="w-3.5 h-3.5 text-champagne" />
-                Admin
-              </button>
-            )}
-            {firebaseUser ? (
-              <button
-                type="button"
-                onClick={() => void logout()}
-                className="px-3.5 py-2.5 rounded-xl bg-white/10 hover:bg-white/20 text-white text-xs font-semibold inline-flex items-center gap-1.5"
-              >
-                <LogOut className="w-3.5 h-3.5" />
-                Log Out
-              </button>
-            ) : (
-              <button
-                type="button"
-                onClick={onRequireLogin}
-                className="px-3.5 py-2.5 rounded-xl bg-white text-midnight text-xs font-bold"
-              >
-                Sign In / Register
-              </button>
-            )}
-          </div>
-        </div>
-      </div>
-
-      {/* Sub-navigation Tabs */}
-      <div className="bg-white border-b border-divider">
-        <div className="max-w-container mx-auto px-4 sm:px-6 lg:px-8 flex items-center gap-2 overflow-x-auto py-3">
-          {[
-            { id: 'overview' as PortalTab, label: 'My Studies', icon: LayoutDashboard },
-            { id: 'workspace' as PortalTab, label: 'CA Study Workspace', icon: BookOpen },
-            { id: 'purchases' as PortalTab, label: 'My Purchases', icon: CreditCard },
-            { id: 'notifications' as PortalTab, label: `Notifications (${unreadCount})`, icon: Bell },
-            { id: 'profile' as PortalTab, label: 'Account & Password', icon: User },
-          ].map((item) => {
-            const Icon = item.icon;
-            const active = tab === item.id;
-            return (
-              <button
-                key={item.id}
-                type="button"
-                onClick={() => setTab(item.id)}
-                className={`px-3.5 py-2 rounded-xl text-xs font-bold inline-flex items-center gap-1.5 shrink-0 transition-colors ${
-                  active ? 'bg-midnight text-white' : 'bg-alabaster text-slate hover:text-midnight'
-                }`}
-              >
-                <Icon className="w-3.5 h-3.5" />
-                <span>{item.label}</span>
-              </button>
-            );
-          })}
-        </div>
-      </div>
-
-      <div className="max-w-container mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-8">
-        {firebaseUser && !firebaseUser.emailVerified && (
-          <div className="p-4 rounded-xl bg-amber-50 border border-amber-200 text-amber-900 text-xs flex flex-wrap items-center justify-between gap-3">
-            <div className="flex items-center gap-2">
-              <Mail className="w-4 h-4 shrink-0" />
-              <span>Please verify your email address ({firebaseUser.email}) to sync all purchases.</span>
+          {/* Left Midnight Navy Portal Sidebar (Matches Reference Mockup) */}
+          <aside className="lg:col-span-3 bg-midnight text-white rounded-2xl overflow-hidden shadow-floating border border-midnight-soft">
+            <div className="px-5 py-5 border-b border-white/10">
+              <div className="text-xl font-bold tracking-tight text-white">
+                CRK<span className="text-champagne">1</span>
+              </div>
+              <div className="text-[11px] text-slate-300 mt-0.5">
+                CA Digital Learning Portal
+              </div>
             </div>
-            <button
-              type="button"
-              onClick={() => void resendVerification()}
-              className="px-3 py-1.5 rounded-lg bg-amber-900 text-white font-semibold"
-            >
-              Resend Verification
-            </button>
-          </div>
-        )}
 
-        {tab === 'overview' && (
-          <>
-            {/* Currently Studying — CA Foundation Progress Card (Screenshot 4 pattern) */}
-            <div className="bg-white border border-divider rounded-2xl p-6 sm:p-8 shadow-subtle space-y-5">
-              <div className="flex flex-wrap items-center justify-between gap-3">
-                <div>
-                  <span className="text-[11px] font-bold uppercase tracking-wider text-champagne-dark">
-                    Currently Studying
-                  </span>
-                  <h2 className="text-2xl font-bold text-midnight mt-0.5">
-                    CA Foundation — ICAI New Scheme
-                  </h2>
-                </div>
+            <nav aria-label="Portal Navigation" className="p-3 space-y-1">
+              {sidebarItems.map((item) => {
+                const Icon = item.icon;
+                return (
+                  <button
+                    key={item.id}
+                    type="button"
+                    onClick={item.action}
+                    className={`w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-xs font-semibold transition-all ${
+                      item.active
+                        ? 'bg-gradient-to-r from-champagne to-champagne-dark text-midnight font-bold shadow-subtle'
+                        : 'text-slate-200 hover:bg-white/10 hover:text-white'
+                    }`}
+                  >
+                    <span className="flex items-center gap-2.5">
+                      <Icon className={`w-4 h-4 ${item.active ? 'text-midnight' : 'text-champagne'}`} />
+                      <span>{item.label}</span>
+                    </span>
+                    {item.badge && (
+                      <span className="text-[9px] font-bold px-1.5 py-0.5 rounded bg-champagne text-midnight">
+                        {item.badge}
+                      </span>
+                    )}
+                  </button>
+                );
+              })}
+
+              {isAdmin && (
                 <button
                   type="button"
-                  onClick={() => setTab('profile')}
-                  className="px-4 py-2 rounded-xl bg-champagne hover:bg-champagne-dark text-midnight text-xs font-bold"
+                  onClick={onOpenAdmin}
+                  className="w-full flex items-center gap-2.5 px-3.5 py-2.5 rounded-xl text-xs font-semibold text-champagne hover:bg-white/10"
                 >
-                  Change Password
+                  <Shield className="w-4 h-4" />
+                  <span>Admin Dashboard</span>
                 </button>
-              </div>
+              )}
 
-              <div className="grid sm:grid-cols-2 gap-4">
-                <div className="p-4 rounded-xl bg-alabaster border border-divider">
-                  <div className="flex items-center justify-between text-xs font-bold text-midnight mb-2">
-                    <span>Test Bank &amp; MCQ Completion</span>
-                    <span>{testBankPct}%</span>
-                  </div>
-                  <div className="w-full h-2.5 bg-slate-200 rounded-full overflow-hidden">
-                    <div className="h-full bg-midnight transition-all" style={{ width: `${testBankPct}%` }} />
-                  </div>
-                </div>
-                <div className="p-4 rounded-xl bg-alabaster border border-divider">
-                  <div className="flex items-center justify-between text-xs font-bold text-midnight mb-2">
-                    <span>Chapter &amp; eBook Completion</span>
-                    <span>{chapterCompletionPct}%</span>
-                  </div>
-                  <div className="w-full h-2.5 bg-slate-200 rounded-full overflow-hidden">
-                    <div className="h-full bg-champagne-dark transition-all" style={{ width: `${chapterCompletionPct}%` }} />
-                  </div>
-                </div>
-              </div>
-
-              <div className="flex flex-wrap gap-3">
-                <button
-                  type="button"
-                  onClick={() => setTab('workspace')}
-                  className="px-5 py-3 rounded-xl bg-midnight hover:bg-midnight-soft text-white text-xs font-bold inline-flex items-center gap-2"
-                >
-                  <span>Study CA Foundation (eBooks, MCQs &amp; Progress)</span>
-                  <ArrowRight className="w-4 h-4 text-champagne" />
-                </button>
-                {onOpenDiagnostic && (
+              <div className="pt-2 mt-2 border-t border-white/10">
+                {firebaseUser ? (
                   <button
                     type="button"
-                    onClick={onOpenDiagnostic}
-                    className="px-5 py-3 rounded-xl bg-white border border-divider hover:border-midnight text-midnight text-xs font-bold inline-flex items-center gap-2"
+                    onClick={() => void logout()}
+                    className="w-full flex items-center gap-2.5 px-3.5 py-2.5 rounded-xl text-xs font-semibold text-rose-200 hover:bg-white/10"
                   >
-                    <FileCheck2 className="w-4 h-4 text-champagne-dark" />
-                    <span>Start Free Diagnostic</span>
+                    <LogOut className="w-4 h-4" />
+                    <span>Logout</span>
+                  </button>
+                ) : (
+                  <button
+                    type="button"
+                    onClick={onRequireLogin}
+                    className="w-full flex items-center gap-2.5 px-3.5 py-2.5 rounded-xl text-xs font-bold text-champagne hover:bg-white/10"
+                  >
+                    <User className="w-4 h-4" />
+                    <span>Sign In / Register</span>
                   </button>
                 )}
               </div>
-            </div>
+            </nav>
+          </aside>
 
-            {/* CRK1 Study Circle & Community Card (Screenshot 1 pattern) */}
-            <div className="bg-white border border-divider rounded-2xl p-6 sm:p-8 shadow-subtle flex flex-col md:flex-row items-center gap-6">
-              <div className="w-20 h-20 rounded-2xl bg-midnight text-champagne flex items-center justify-center shrink-0">
-                <Compass className="w-10 h-10" />
-              </div>
-              <div className="flex-1 text-center md:text-left">
-                <h3 className="text-lg font-bold text-midnight">CRK1 Study Circle &amp; Chapter Support</h3>
-                <p className="text-xs sm:text-sm text-slate-muted mt-1 leading-relaxed">
-                  Studying alone can feel overwhelming. Connect with CRK1 academic coordinators on WhatsApp (+91-7889100266) or book a founder-checked rescuer for your weakest chapter.
-                </p>
-              </div>
-              <a
-                href={`https://wa.me/917889100266?text=${encodeURIComponent("Hello CRK1 Team, I'm contacting you from CRK1.com. I'd like help with:\nCourse:\nChapter:")}`}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="px-5 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold inline-flex items-center gap-2 shrink-0"
-              >
-                <MessageCircle className="w-4 h-4" />
-                <span>WhatsApp Support</span>
-              </a>
-            </div>
+          {/* Main Dashboard Area */}
+          <div className="lg:col-span-9 space-y-6">
 
-            {/* My Courses / Qualifications Grid (Screenshot 2 pattern) */}
-            <div>
-              <h2 className="text-xl font-bold text-midnight mb-4">My Courses &amp; Official ICAI Resources</h2>
-              <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
-                {/* CA Foundation Live Card */}
-                <div className="bg-white border-2 border-champagne rounded-2xl p-6 shadow-subtle flex flex-col justify-between gap-4">
-                  <div>
-                    <div className="flex items-center justify-between gap-2 mb-3">
-                      <GraduationCap className="w-7 h-7 text-midnight" />
-                      <span className="text-[10px] font-bold uppercase px-2.5 py-0.5 rounded-full bg-emerald-50 text-emerald-800 border border-emerald-200">
-                        Live Now
-                      </span>
-                    </div>
-                    <h3 className="text-lg font-bold text-midnight">CA Foundation</h3>
-                    <p className="text-xs text-slate-muted mt-1">
-                      4 ICAI New Scheme papers, official eBooks, chapter MCQs, and 5 live Paper 1 rescue chapters.
-                    </p>
-                  </div>
-                  <div className="space-y-2">
-                    <button
-                      type="button"
-                      onClick={() => setTab('workspace')}
-                      className="w-full py-2.5 px-4 rounded-xl bg-midnight hover:bg-midnight-soft text-white text-xs font-bold"
-                    >
-                      Study CA Foundation
-                    </button>
-                    {onBookChapter && (
-                      <button
-                        type="button"
-                        onClick={() => onBookChapter('Partnership and LLP Accounts')}
-                        className="w-full py-2.5 px-4 rounded-xl bg-champagne hover:bg-champagne-dark text-midnight text-xs font-bold inline-flex items-center justify-center gap-1.5"
-                      >
-                        <span>Book Chapter Rescue ({formatFromInr(499)}+)</span>
-                        <ArrowRight className="w-3.5 h-3.5" />
-                      </button>
-                    )}
-                  </div>
+            {/* Top Welcome Bar */}
+            <div className="bg-white border border-divider rounded-2xl px-5 py-4 shadow-subtle flex flex-wrap items-center justify-between gap-4">
+              <div className="flex items-center gap-3.5">
+                <div className="w-11 h-11 rounded-full bg-midnight text-champagne font-bold text-sm flex items-center justify-center shrink-0">
+                  {initials}
                 </div>
+                <div>
+                  <div className="text-xs text-slate-muted">Welcome back,</div>
+                  <div className="text-base font-bold text-midnight">{displayName}!</div>
+                </div>
+                <span className="hidden sm:inline-block pl-4 ml-2 border-l border-divider text-xs italic text-slate-muted font-serif">
+                  Your Learning. Our Priority.
+                </span>
+              </div>
 
-                {/* CA Intermediate & CA Final (Official ICAI Reference + Opening Jan 2027) */}
-                {[
-                  {
-                    title: 'CA Intermediate',
-                    desc: 'Official ICAI Intermediate New Scheme eBooks available for reference. Live CRK1 classes open January 2027.',
-                    url: 'https://www.icai.org/post/intermediate-nset',
-                  },
-                  {
-                    title: 'CA Final',
-                    desc: 'Official ICAI Final New Scheme eBooks available for reference. Live CRK1 classes open January 2027.',
-                    url: 'https://www.icai.org/post/final-nset',
-                  },
-                ].map((item) => (
-                  <div key={item.title} className="bg-white border border-divider rounded-2xl p-6 shadow-subtle flex flex-col justify-between gap-4">
-                    <div>
-                      <div className="flex items-center justify-between gap-2 mb-3">
-                        <Target className="w-7 h-7 text-slate-muted" />
-                        <span className="text-[10px] font-bold uppercase px-2.5 py-0.5 rounded-full bg-amber-50 text-amber-800 border border-amber-200">
-                          Opening Jan 2027
-                        </span>
-                      </div>
-                      <h3 className="text-lg font-bold text-midnight">{item.title}</h3>
-                      <p className="text-xs text-slate-muted mt-1">{item.desc}</p>
-                    </div>
-                    <div className="space-y-2">
-                      <a
-                        href={item.url}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="w-full py-2.5 px-4 rounded-xl bg-alabaster border border-divider hover:border-midnight text-midnight text-xs font-bold flex items-center justify-center gap-1.5"
-                      >
-                        <span>Official ICAI Study Material</span>
-                        <ExternalLink className="w-3.5 h-3.5" />
-                      </a>
-                    </div>
-                  </div>
-                ))}
+              <div className="flex items-center gap-2.5">
+                <button
+                  type="button"
+                  onClick={() => setTab('notifications')}
+                  aria-label="Notifications"
+                  className="relative p-2 rounded-xl bg-alabaster border border-divider text-midnight hover:border-champagne-dark"
+                >
+                  <Bell className="w-4 h-4" />
+                  {unreadCount > 0 && (
+                    <span className="absolute -top-1 -right-1 w-4 h-4 rounded-full bg-rose-600 text-white text-[9px] font-bold flex items-center justify-center">
+                      {unreadCount}
+                    </span>
+                  )}
+                </button>
+                <button
+                  type="button"
+                  onClick={() => openWorkspaceAt({ kind: 'progress' })}
+                  className="px-4 py-2 rounded-xl bg-midnight hover:bg-midnight-soft text-white text-xs font-bold inline-flex items-center gap-1.5"
+                >
+                  <span>Open CA Study Hub</span>
+                  <ArrowRight className="w-3.5 h-3.5 text-champagne" />
+                </button>
               </div>
             </div>
 
-            {/* Feedback Section (Screenshot 5 pattern) */}
-            <div className="bg-white border border-divider rounded-2xl p-6 sm:p-8 shadow-subtle">
-              <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
-                <div>
-                  <span className="text-[11px] font-bold uppercase tracking-wider text-champagne-dark">
-                    Feedback
-                  </span>
-                  <h3 className="text-xl font-bold text-midnight mt-1">Help Us Improve CRK1</h3>
-                  <p className="text-xs sm:text-sm text-slate-muted mt-1 max-w-2xl">
-                    After using the CA study material, MCQs, or a chapter rescue session, share what chapters or features would help you most.
-                  </p>
+            {firebaseUser && !firebaseUser.emailVerified && (
+              <div className="p-4 rounded-xl bg-amber-50 border border-amber-200 text-amber-900 text-xs flex flex-wrap items-center justify-between gap-3">
+                <div className="flex items-center gap-2">
+                  <Mail className="w-4 h-4 shrink-0" />
+                  <span>Please verify your email address ({firebaseUser.email}) to sync all purchases.</span>
                 </div>
                 <button
                   type="button"
-                  onClick={() => {
-                    setFeedbackOpen((v) => !v);
-                    setFeedbackSent(false);
-                  }}
-                  className="px-5 py-3 rounded-xl bg-champagne hover:bg-champagne-dark text-midnight text-xs font-bold shrink-0"
+                  onClick={() => void resendVerification()}
+                  className="px-3 py-1.5 rounded-lg bg-amber-900 text-white font-semibold"
                 >
-                  Take Feedback Survey
+                  Resend Verification
                 </button>
               </div>
+            )}
 
-              {feedbackOpen && (
-                <form onSubmit={handleFeedbackSubmit} className="mt-5 pt-5 border-t border-divider space-y-3">
-                  {feedbackSent ? (
-                    <div className="p-3 rounded-xl bg-emerald-50 border border-emerald-200 text-xs font-semibold text-emerald-800">
-                      Thank you! Your feedback has been recorded.
+            {tab === 'overview' && (
+              <>
+                {/* 4 KPI Stat Cards (Computed Live from Student Progress) */}
+                <div className="grid grid-cols-2 xl:grid-cols-4 gap-4">
+                  <div className="bg-white border border-divider rounded-2xl p-4 shadow-subtle flex items-center gap-3.5">
+                    <div className="w-11 h-11 rounded-full bg-midnight text-champagne flex items-center justify-center shrink-0">
+                      <HelpCircle className="w-5 h-5" />
                     </div>
-                  ) : (
-                    <>
-                      <textarea
-                        rows={3}
-                        required
-                        value={feedbackText}
-                        onChange={(e) => setFeedbackText(e.target.value)}
-                        placeholder="Share which CA chapters, MCQs, or features you want next..."
-                        className="w-full px-3.5 py-2.5 text-xs bg-alabaster border border-divider rounded-xl text-midnight"
+                    <div>
+                      <div className="text-[11px] font-semibold text-slate-muted">Questions Attempted</div>
+                      <div className="text-xl font-bold text-midnight mt-0.5">
+                        {mcqAnsweredCount} <span className="text-xs font-medium text-slate-muted">/ {CA_FOUNDATION_MCQS.length}</span>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div className="bg-white border border-divider rounded-2xl p-4 shadow-subtle flex items-center gap-3.5">
+                    <div className="w-11 h-11 rounded-full bg-emerald-50 border border-emerald-200 text-emerald flex items-center justify-center shrink-0">
+                      <CheckCircle2 className="w-5 h-5" />
+                    </div>
+                    <div>
+                      <div className="text-[11px] font-semibold text-slate-muted">Accuracy</div>
+                      <div className="text-xl font-bold text-midnight mt-0.5">{accuracyPct}%</div>
+                    </div>
+                  </div>
+
+                  <div className="bg-white border border-divider rounded-2xl p-4 shadow-subtle flex items-center gap-3.5">
+                    <div className="w-11 h-11 rounded-full bg-slate-100 text-midnight flex items-center justify-center shrink-0">
+                      <TrendingUp className="w-5 h-5" />
+                    </div>
+                    <div className="flex-1 min-w-0">
+                      <div className="text-[11px] font-semibold text-slate-muted">Syllabus Progress</div>
+                      <div className="text-xl font-bold text-midnight mt-0.5">{chapterCompletionPct}%</div>
+                      <div className="w-full h-1.5 bg-slate-200 rounded-full overflow-hidden mt-1">
+                        <div className="h-full bg-midnight" style={{ width: `${chapterCompletionPct}%` }} />
+                      </div>
+                    </div>
+                  </div>
+
+                  <div className="bg-white border border-divider rounded-2xl p-4 shadow-subtle flex items-center gap-3.5">
+                    <div className="w-11 h-11 rounded-full bg-champagne-light border border-champagne-border text-champagne-dark flex items-center justify-center shrink-0">
+                      <Award className="w-5 h-5" />
+                    </div>
+                    <div>
+                      <div className="text-[11px] font-semibold text-slate-muted">Chapters Studied</div>
+                      <div className="text-xl font-bold text-midnight mt-0.5">
+                        {studyState.completedChapterIds.length} <span className="text-xs font-medium text-slate-muted">/ {allChapters.length}</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                {/* Smart Learning Hero Banner (Midnight Navy + Champagne Gold Accent) */}
+                <div className="rounded-2xl bg-gradient-to-r from-midnight via-midnight-soft to-midnight text-white p-6 sm:p-7 shadow-elevated relative overflow-hidden border border-midnight-soft flex flex-col md:flex-row items-center justify-between gap-6">
+                  <div className="space-y-1.5 relative z-10 text-center md:text-left">
+                    <div className="text-xs font-bold uppercase tracking-widest text-champagne">
+                      CRK1 &bull; CA Foundation New Scheme
+                    </div>
+                    <h1 className="text-2xl sm:text-3xl font-bold tracking-tight">
+                      Smart Learning.{' '}
+                      <span className="font-serif italic font-normal text-champagne">Stronger Preparation.</span>
+                    </h1>
+                    <p className="text-xs sm:text-sm text-slate-300">
+                      Official ICAI Study Material &bull; Chapter MCQs &bull; CRK1-Assigned Chapter Rescuers
+                    </p>
+                  </div>
+
+                  <div className="flex flex-wrap items-center gap-3 relative z-10">
+                    <div className="px-4 py-2 rounded-xl bg-champagne text-midnight text-xs font-bold shadow-subtle">
+                      Your Success, Our Mission
+                    </div>
+                    <button
+                      type="button"
+                      onClick={() => openWorkspaceAt({ kind: 'progress' })}
+                      className="px-5 py-2.5 rounded-xl bg-white text-midnight hover:bg-alabaster text-xs font-bold inline-flex items-center gap-1.5"
+                    >
+                      <span>Study CA Foundation</span>
+                      <ArrowRight className="w-3.5 h-3.5" />
+                    </button>
+                  </div>
+                </div>
+
+                {/* Main Bento Grid: My Subjects + Performance Overview & Quick Access */}
+                <div className="grid grid-cols-1 xl:grid-cols-12 gap-6">
+
+                  {/* My Subjects (CA Foundation Papers 1-4) */}
+                  <div className="xl:col-span-7 bg-white border border-divider rounded-2xl p-5 sm:p-6 shadow-subtle space-y-4">
+                    <div className="flex items-center justify-between">
+                      <h2 className="text-base font-bold text-midnight flex items-center gap-2">
+                        <GraduationCap className="w-5 h-5 text-champagne-dark" />
+                        <span>My Subjects (CA Foundation)</span>
+                      </h2>
+                      <button
+                        type="button"
+                        onClick={() => openWorkspaceAt({ kind: 'progress' })}
+                        className="text-xs font-bold text-champagne-dark hover:text-midnight"
+                      >
+                        View All &rarr;
+                      </button>
+                    </div>
+
+                    <div className="divide-y divide-divider">
+                      {CA_FOUNDATION_PAPERS.map((paper) => {
+                        const done = paper.chapters.filter((c) => studyState.completedChapterIds.includes(c.id)).length;
+                        const pct = Math.round((done / paper.chapters.length) * 100);
+                        return (
+                          <div key={paper.id} className="py-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                            <div className="min-w-0 flex-1">
+                              <div className="text-sm font-bold text-midnight">
+                                {paper.code}: {paper.name}
+                              </div>
+                              <div className="text-[11px] text-slate-muted mt-0.5">
+                                {paper.id === 'paper-1'
+                                  ? '5 Live Rescue Chapters • Assigned by CRK1'
+                                  : 'Official ICAI eBook & Chapter Tracker'}
+                              </div>
+                            </div>
+
+                            <div className="flex items-center gap-4 shrink-0">
+                              <div className="w-32">
+                                <div className="flex justify-between text-[11px] font-bold text-midnight mb-1">
+                                  <span>{pct}% Complete</span>
+                                </div>
+                                <div className="w-full h-2 bg-slate-200 rounded-full overflow-hidden">
+                                  <div className="h-full bg-emerald" style={{ width: `${pct}%` }} />
+                                </div>
+                              </div>
+                              <button
+                                type="button"
+                                onClick={() => {
+                                  setExpandedPapers((prev) => ({ ...prev, [paper.id]: true }));
+                                  openWorkspaceAt({
+                                    kind: 'chapter',
+                                    paperId: paper.id,
+                                    chapterId: paper.chapters[0].id,
+                                  });
+                                }}
+                                className="px-3.5 py-2 rounded-xl bg-midnight hover:bg-midnight-soft text-white text-xs font-bold inline-flex items-center gap-1"
+                              >
+                                <span>Continue</span>
+                                <ArrowRight className="w-3 h-3 text-champagne" />
+                              </button>
+                            </div>
+                          </div>
+                        );
+                      })}
+                    </div>
+                  </div>
+
+                  {/* Right Column: Performance Overview + Quick Access */}
+                  <div className="xl:col-span-5 space-y-6">
+                    <div className="bg-white border border-divider rounded-2xl p-5 sm:p-6 shadow-subtle space-y-4">
+                      <div className="flex items-center justify-between">
+                        <h2 className="text-base font-bold text-midnight flex items-center gap-2">
+                          <TrendingUp className="w-4 h-4 text-champagne-dark" />
+                          <span>Your Performance Overview</span>
+                        </h2>
+                        <div className="flex items-center gap-3 text-[11px] font-semibold">
+                          <span className="flex items-center gap-1 text-midnight">
+                            <span className="w-2 h-2 rounded-full bg-midnight" /> Accuracy ({accuracyPct}%)
+                          </span>
+                          <span className="flex items-center gap-1 text-champagne-dark">
+                            <span className="w-2 h-2 rounded-full bg-champagne" /> Completion ({chapterCompletionPct}%)
+                          </span>
+                        </div>
+                      </div>
+
+                      {/* Clean Live SVG Progress Bars & Chart */}
+                      <div className="p-4 rounded-xl bg-alabaster border border-divider">
+                        <svg viewBox="0 0 320 110" className="w-full h-28 overflow-visible" aria-label="Performance progress chart">
+                          <line x1="20" y1="20" x2="305" y2="20" stroke="#E5E7EB" strokeDasharray="3 3" />
+                          <line x1="20" y1="55" x2="305" y2="55" stroke="#E5E7EB" strokeDasharray="3 3" />
+                          <line x1="20" y1="90" x2="305" y2="90" stroke="#CBD5E1" />
+                          <polyline
+                            fill="none"
+                            stroke="#0B132B"
+                            strokeWidth="2.5"
+                            points={`25,${90 - Math.round((accuracyPct * 0.3) * 0.7)} 115,${90 - Math.round((accuracyPct * 0.6) * 0.7)} 205,${90 - Math.round((accuracyPct * 0.85) * 0.7)} 295,${90 - Math.round(accuracyPct * 0.7)}`}
+                          />
+                          <polyline
+                            fill="none"
+                            stroke="#C5A059"
+                            strokeWidth="2.5"
+                            points={`25,${90 - Math.round((chapterCompletionPct * 0.3) * 0.7)} 115,${90 - Math.round((chapterCompletionPct * 0.6) * 0.7)} 205,${90 - Math.round((chapterCompletionPct * 0.85) * 0.7)} 295,${90 - Math.round(chapterCompletionPct * 0.7)}`}
+                          />
+                          <circle cx="295" cy={90 - Math.round(accuracyPct * 0.7)} r="4" fill="#0B132B" />
+                          <circle cx="295" cy={90 - Math.round(chapterCompletionPct * 0.7)} r="4" fill="#C5A059" />
+                          <text x="20" y="106" fontSize="10" fill="#64748B">Start</text>
+                          <text x="145" y="106" fontSize="10" fill="#64748B">Current</text>
+                          <text x="272" y="106" fontSize="10" fill="#0B132B" fontWeight="bold">Live</text>
+                        </svg>
+                      </div>
+                    </div>
+
+                    {/* Quick Access */}
+                    <div className="bg-white border border-divider rounded-2xl p-5 shadow-subtle space-y-3">
+                      <h3 className="text-sm font-bold text-midnight flex items-center gap-1.5">
+                        <Zap className="w-4 h-4 text-champagne-dark" />
+                        <span>Quick Access</span>
+                      </h3>
+                      <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+                        <button
+                          type="button"
+                          onClick={() => openWorkspaceAt({ kind: 'mcq' })}
+                          className="p-3 rounded-xl bg-alabaster hover:bg-champagne-light/40 border border-divider text-center space-y-1.5 transition-colors"
+                        >
+                          <Play className="w-4 h-4 text-midnight mx-auto" />
+                          <div className="text-[11px] font-bold text-midnight">Start Practice</div>
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() => (onOpenDiagnostic ? onOpenDiagnostic() : openWorkspaceAt({ kind: 'mcq' }))}
+                          className="p-3 rounded-xl bg-alabaster hover:bg-champagne-light/40 border border-divider text-center space-y-1.5 transition-colors"
+                        >
+                          <FileCheck2 className="w-4 h-4 text-midnight mx-auto" />
+                          <div className="text-[11px] font-bold text-midnight">Free Diagnostic</div>
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() => openWorkspaceAt({ kind: 'ebooks' })}
+                          className="p-3 rounded-xl bg-alabaster hover:bg-champagne-light/40 border border-divider text-center space-y-1.5 transition-colors"
+                        >
+                          <BookOpen className="w-4 h-4 text-midnight mx-auto" />
+                          <div className="text-[11px] font-bold text-midnight">ICAI eBooks</div>
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() => onBookChapter?.('Partnership and LLP Accounts')}
+                          className="p-3 rounded-xl bg-alabaster hover:bg-champagne-light/40 border border-divider text-center space-y-1.5 transition-colors"
+                        >
+                          <Calendar className="w-4 h-4 text-midnight mx-auto" />
+                          <div className="text-[11px] font-bold text-midnight">Book Rescue</div>
+                        </button>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                {/* Bottom 3-Column Row: Recent Activity + Top Weak Topics + Ask CRK1 */}
+                <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                  {/* Recent Activity */}
+                  <div className="bg-white border border-divider rounded-2xl p-5 shadow-subtle space-y-3">
+                    <div className="flex items-center justify-between">
+                      <h3 className="text-sm font-bold text-midnight">Recent Activity</h3>
+                      <button
+                        type="button"
+                        onClick={() => openWorkspaceAt({ kind: 'progress' })}
+                        className="text-[11px] font-bold text-champagne-dark hover:text-midnight"
+                      >
+                        View All &rarr;
+                      </button>
+                    </div>
+                    {studyState.completedChapterIds.length === 0 && mcqAnsweredCount === 0 ? (
+                      <p className="text-xs text-slate-muted py-4">
+                        No activity recorded yet. Open <strong>Start Practice</strong> or mark a chapter studied to track your progress here.
+                      </p>
+                    ) : (
+                      <ul className="space-y-2.5 text-xs">
+                        {mcqAnsweredCount > 0 && (
+                          <li className="flex items-center gap-2 text-midnight">
+                            <span className="w-2 h-2 rounded-full bg-emerald shrink-0" />
+                            <span>Answered {mcqAnsweredCount} chapter MCQs ({mcqCorrectCount} correct)</span>
+                          </li>
+                        )}
+                        {studyState.completedChapterIds.slice(0, 3).map((chId) => {
+                          const found = allChapters.find((c) => c.id === chId);
+                          return found ? (
+                            <li key={chId} className="flex items-center gap-2 text-midnight">
+                              <span className="w-2 h-2 rounded-full bg-champagne shrink-0" />
+                              <span className="truncate">Studied: {found.name}</span>
+                            </li>
+                          ) : null;
+                        })}
+                      </ul>
+                    )}
+                  </div>
+
+                  {/* Top Weak Topics */}
+                  <div className="bg-white border border-divider rounded-2xl p-5 shadow-subtle space-y-3">
+                    <div className="flex items-center justify-between">
+                      <h3 className="text-sm font-bold text-midnight flex items-center gap-1.5">
+                        <AlertTriangle className="w-4 h-4 text-amber-600" />
+                        <span>Top Weak Topics</span>
+                      </h3>
+                      <button
+                        type="button"
+                        onClick={() => onBookChapter?.(weakTopicsFromMcqs[0]?.chapter || 'Partnership and LLP Accounts')}
+                        className="text-[11px] font-bold text-rose-600 hover:underline"
+                      >
+                        Focus Here
+                      </button>
+                    </div>
+
+                    {weakTopicsFromMcqs.length > 0 ? (
+                      <div className="space-y-2.5 text-xs">
+                        {weakTopicsFromMcqs.map((q, i) => (
+                          <div key={q.id} className="p-2.5 rounded-xl bg-alabaster border border-divider flex items-center justify-between gap-2">
+                            <span className="font-semibold text-midnight truncate">
+                              {i + 1}. {q.chapter} — {q.topic}
+                            </span>
+                            <button
+                              type="button"
+                              onClick={() => onBookChapter?.(q.chapter)}
+                              className="text-[10px] font-bold text-champagne-dark underline shrink-0"
+                            >
+                              Rescue
+                            </button>
+                          </div>
+                        ))}
+                      </div>
+                    ) : (
+                      <div className="space-y-2 text-xs text-slate-muted">
+                        <p>No weak topics flagged yet. Attempt the Chapter MCQs or Free Diagnostic to identify your exact weak chapters.</p>
+                        <button
+                          type="button"
+                          onClick={() => openWorkspaceAt({ kind: 'mcq' })}
+                          className="text-xs font-bold text-midnight underline"
+                        >
+                          Practice Chapter MCQs &rarr;
+                        </button>
+                      </div>
+                    )}
+                  </div>
+
+                  {/* Ask CRK1 Card */}
+                  <div
+                    id="ask-crk1-card"
+                    className="bg-midnight text-white border border-midnight-soft rounded-2xl p-5 shadow-elevated flex flex-col justify-between space-y-4"
+                  >
+                    <div>
+                      <div className="flex items-center justify-between">
+                        <h3 className="text-base font-bold">Ask CRK1</h3>
+                        <Sparkles className="w-4 h-4 text-champagne" />
+                      </div>
+                      <p className="text-xs text-slate-300 mt-1">
+                        Get quick academic help on any CA Foundation chapter or doubt via WhatsApp (+91-7889100266).
+                      </p>
+                    </div>
+                    <form onSubmit={handleAskCrk1Submit} className="flex items-center gap-2">
+                      <input
+                        type="text"
+                        value={askQuestion}
+                        onChange={(e) => setAskQuestion(e.target.value)}
+                        placeholder="Ask anything about CA..."
+                        className="flex-1 px-3.5 py-2.5 rounded-xl bg-white text-midnight text-xs placeholder:text-slate-muted focus:outline-none"
                       />
                       <button
                         type="submit"
-                        className="px-4 py-2.5 rounded-xl bg-midnight text-white text-xs font-bold inline-flex items-center gap-1.5"
+                        aria-label="Send doubt to CRK1"
+                        className="p-2.5 rounded-xl bg-champagne hover:bg-champagne-dark text-midnight font-bold shrink-0"
                       >
-                        <Send className="w-3.5 h-3.5 text-champagne" />
-                        Submit Feedback
+                        <ArrowRight className="w-4 h-4" />
                       </button>
-                    </>
-                  )}
-                </form>
-              )}
-            </div>
-          </>
-        )}
+                    </form>
+                  </div>
+                </div>
 
-        {tab === 'purchases' && (
-          <div className="bg-white border border-divider rounded-2xl p-6 shadow-subtle space-y-4">
-            <h2 className="text-lg font-bold text-midnight">My Purchases &amp; Enrollments</h2>
-            {!firebaseUser ? (
-              <div className="text-xs text-slate-muted space-y-3">
-                <p>Sign in to view your purchased rescue sessions and enrollments.</p>
-                <button
-                  type="button"
-                  onClick={onRequireLogin}
-                  className="px-4 py-2 rounded-xl bg-midnight text-white font-bold"
-                >
-                  Sign In
-                </button>
-              </div>
-            ) : orders.length === 0 && activeEnrollments.length === 0 ? (
-              <div className="text-xs text-slate-muted space-y-3">
-                <p>No purchases recorded yet.</p>
-                <button
-                  type="button"
-                  onClick={onExploreCourses}
-                  className="px-4 py-2 rounded-xl bg-midnight text-white font-bold"
-                >
-                  Explore Courses
-                </button>
-              </div>
-            ) : (
-              <div className="space-y-3">
-                {orders.map((ord) => (
-                  <div key={ord.orderId} className="p-4 rounded-xl bg-alabaster border border-divider text-xs flex justify-between items-center">
+                {/* Feedback Strip */}
+                <div className="bg-white border border-divider rounded-2xl p-5 shadow-subtle">
+                  <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                     <div>
-                      <div className="font-bold text-midnight">{ord.courseTitle}</div>
-                      <div className="text-slate-muted">Order: {ord.orderId} &bull; {ord.paymentStatus}</div>
+                      <h3 className="text-sm font-bold text-midnight">Study Portal Feedback</h3>
+                      <p className="text-xs text-slate-muted">Share which CA chapters, MCQs, or official ICAI resources you want added next.</p>
                     </div>
-                    <div className="font-bold text-midnight">{formatFromInr(ord.amount)}</div>
-                  </div>
-                ))}
-              </div>
-            )}
-          </div>
-        )}
-
-        {tab === 'notifications' && (
-          <div className="bg-white border border-divider rounded-2xl p-6 shadow-subtle space-y-3">
-            <h2 className="text-lg font-bold text-midnight">Notifications</h2>
-            {notifications.length === 0 ? (
-              <p className="text-xs text-slate-muted">No notifications yet.</p>
-            ) : (
-              notifications.map((n) => (
-                <div key={n.notificationId} className="p-4 rounded-xl bg-alabaster border border-divider flex justify-between items-start gap-3">
-                  <div>
-                    <div className="text-xs font-bold text-midnight">{n.title}</div>
-                    <div className="text-xs text-slate-muted mt-0.5">{n.message}</div>
-                  </div>
-                  {!n.read && (
                     <button
                       type="button"
                       onClick={() => {
-                        void markNotificationRead(n.notificationId);
-                        setNotifications((prev) =>
-                          prev.map((x) => (x.notificationId === n.notificationId ? { ...x, read: true } : x))
-                        );
+                        setFeedbackOpen((v) => !v);
+                        setFeedbackSent(false);
                       }}
-                      className="text-[11px] font-bold text-midnight underline"
+                      className="px-4 py-2 rounded-xl bg-champagne hover:bg-champagne-dark text-midnight text-xs font-bold shrink-0"
                     >
-                      Mark read
+                      Take Feedback Survey
                     </button>
+                  </div>
+                  {feedbackOpen && (
+                    <form onSubmit={handleFeedbackSubmit} className="mt-4 pt-4 border-t border-divider space-y-3">
+                      {feedbackSent ? (
+                        <div className="p-3 rounded-xl bg-emerald-50 border border-emerald-200 text-xs font-semibold text-emerald-800">
+                          Thank you! Your feedback has been recorded.
+                        </div>
+                      ) : (
+                        <>
+                          <textarea
+                            rows={2}
+                            required
+                            value={feedbackText}
+                            onChange={(e) => setFeedbackText(e.target.value)}
+                            placeholder="Write your feedback..."
+                            className="w-full px-3.5 py-2 text-xs bg-alabaster border border-divider rounded-xl text-midnight"
+                          />
+                          <button
+                            type="submit"
+                            className="px-4 py-2 rounded-xl bg-midnight text-white text-xs font-bold inline-flex items-center gap-1.5"
+                          >
+                            <Send className="w-3.5 h-3.5 text-champagne" />
+                            Submit Feedback
+                          </button>
+                        </>
+                      )}
+                    </form>
                   )}
                 </div>
-              ))
+              </>
             )}
-          </div>
-        )}
 
-        {tab === 'profile' && (
-          <div className="bg-white border border-divider rounded-2xl p-6 shadow-subtle max-w-xl">
-            <h2 className="text-lg font-bold text-midnight mb-4">Account &amp; Password</h2>
-            {!firebaseUser ? (
-              <div className="text-xs text-slate-muted space-y-3">
-                <p>Sign in to manage your profile and password.</p>
-                <button
-                  type="button"
-                  onClick={onRequireLogin}
-                  className="px-4 py-2 rounded-xl bg-midnight text-white font-bold"
-                >
-                  Sign In / Register
-                </button>
+            {tab === 'purchases' && (
+              <div className="bg-white border border-divider rounded-2xl p-6 shadow-subtle space-y-4">
+                <h2 className="text-lg font-bold text-midnight flex items-center gap-2">
+                  <CreditCard className="w-5 h-5 text-champagne-dark" />
+                  <span>My Purchases &amp; Reports</span>
+                </h2>
+                {!firebaseUser ? (
+                  <div className="text-xs text-slate-muted space-y-3">
+                    <p>Sign in to view your purchased rescue sessions and enrollments.</p>
+                    <button
+                      type="button"
+                      onClick={onRequireLogin}
+                      className="px-4 py-2 rounded-xl bg-midnight text-white font-bold"
+                    >
+                      Sign In
+                    </button>
+                  </div>
+                ) : orders.length === 0 && activeEnrollments.length === 0 ? (
+                  <div className="text-xs text-slate-muted space-y-3">
+                    <p>No purchases recorded yet.</p>
+                    <button
+                      type="button"
+                      onClick={onExploreCourses}
+                      className="px-4 py-2 rounded-xl bg-midnight text-white font-bold"
+                    >
+                      Explore Courses
+                    </button>
+                  </div>
+                ) : (
+                  <div className="space-y-3">
+                    {orders.map((ord) => (
+                      <div key={ord.orderId} className="p-4 rounded-xl bg-alabaster border border-divider text-xs flex justify-between items-center">
+                        <div>
+                          <div className="font-bold text-midnight">{ord.courseTitle}</div>
+                          <div className="text-slate-muted">Order: {ord.orderId} &bull; {ord.paymentStatus}</div>
+                        </div>
+                        <div className="font-bold text-midnight">{formatFromInr(ord.amount)}</div>
+                      </div>
+                    ))}
+                  </div>
+                )}
               </div>
-            ) : (
-              <form onSubmit={handleSaveProfile} className="space-y-4">
-                <div>
-                  <label className="block text-xs font-bold text-midnight mb-1">Full Name</label>
-                  <input
-                    type="text"
-                    value={editName}
-                    onChange={(e) => setEditName(e.target.value)}
-                    className="w-full px-3.5 py-2.5 text-sm bg-alabaster border border-divider rounded-xl"
-                  />
-                </div>
-                <div>
-                  <label className="block text-xs font-bold text-midnight mb-1">Mobile Number</label>
-                  <input
-                    type="tel"
-                    value={editMobile}
-                    onChange={(e) => setEditMobile(e.target.value)}
-                    className="w-full px-3.5 py-2.5 text-sm bg-alabaster border border-divider rounded-xl"
-                  />
-                </div>
-                <div>
-                  <label className="block text-xs font-bold text-midnight mb-1">New Password (Optional)</label>
-                  <input
-                    type="password"
-                    value={newPassword}
-                    onChange={(e) => setNewPassword(e.target.value)}
-                    placeholder="Leave blank to keep current password"
-                    className="w-full px-3.5 py-2.5 text-sm bg-alabaster border border-divider rounded-xl"
-                  />
-                </div>
-                {profileErr && <p className="text-xs text-rose-700 font-semibold">{profileErr}</p>}
-                {profileMsg && <p className="text-xs text-emerald-700 font-semibold">{profileMsg}</p>}
-                <button
-                  type="submit"
-                  disabled={savingProfile}
-                  className="px-5 py-2.5 rounded-xl bg-midnight text-white text-xs font-bold"
-                >
-                  {savingProfile ? 'Saving...' : 'Save Changes'}
-                </button>
-              </form>
+            )}
+
+            {tab === 'notifications' && (
+              <div className="bg-white border border-divider rounded-2xl p-6 shadow-subtle space-y-3">
+                <h2 className="text-lg font-bold text-midnight">Faculty Resources &amp; Notifications</h2>
+                {notifications.length === 0 ? (
+                  <p className="text-xs text-slate-muted">No notifications yet.</p>
+                ) : (
+                  notifications.map((n) => (
+                    <div key={n.notificationId} className="p-4 rounded-xl bg-alabaster border border-divider flex justify-between items-start gap-3">
+                      <div>
+                        <div className="text-xs font-bold text-midnight">{n.title}</div>
+                        <div className="text-xs text-slate-muted mt-0.5">{n.message}</div>
+                      </div>
+                      {!n.read && (
+                        <button
+                          type="button"
+                          onClick={() => {
+                            void markNotificationRead(n.notificationId);
+                            setNotifications((prev) =>
+                              prev.map((x) => (x.notificationId === n.notificationId ? { ...x, read: true } : x))
+                            );
+                          }}
+                          className="text-[11px] font-bold text-midnight underline"
+                        >
+                          Mark read
+                        </button>
+                      )}
+                    </div>
+                  ))
+                )}
+              </div>
+            )}
+
+            {tab === 'profile' && (
+              <div className="bg-white border border-divider rounded-2xl p-6 shadow-subtle max-w-xl">
+                <h2 className="text-lg font-bold text-midnight mb-4">Account &amp; Password Settings</h2>
+                {!firebaseUser ? (
+                  <div className="text-xs text-slate-muted space-y-3">
+                    <p>Sign in to manage your profile and password.</p>
+                    <button
+                      type="button"
+                      onClick={onRequireLogin}
+                      className="px-4 py-2 rounded-xl bg-midnight text-white font-bold"
+                    >
+                      Sign In / Register
+                    </button>
+                  </div>
+                ) : (
+                  <form onSubmit={handleSaveProfile} className="space-y-4">
+                    <div>
+                      <label className="block text-xs font-bold text-midnight mb-1">Full Name</label>
+                      <input
+                        type="text"
+                        value={editName}
+                        onChange={(e) => setEditName(e.target.value)}
+                        className="w-full px-3.5 py-2.5 text-sm bg-alabaster border border-divider rounded-xl"
+                      />
+                    </div>
+                    <div>
+                      <label className="block text-xs font-bold text-midnight mb-1">Mobile Number</label>
+                      <input
+                        type="tel"
+                        value={editMobile}
+                        onChange={(e) => setEditMobile(e.target.value)}
+                        className="w-full px-3.5 py-2.5 text-sm bg-alabaster border border-divider rounded-xl"
+                      />
+                    </div>
+                    <div>
+                      <label className="block text-xs font-bold text-midnight mb-1">New Password (Optional)</label>
+                      <input
+                        type="password"
+                        value={newPassword}
+                        onChange={(e) => setNewPassword(e.target.value)}
+                        placeholder="Leave blank to keep current password"
+                        className="w-full px-3.5 py-2.5 text-sm bg-alabaster border border-divider rounded-xl"
+                      />
+                    </div>
+                    {profileErr && <p className="text-xs text-rose-700 font-semibold">{profileErr}</p>}
+                    {profileMsg && <p className="text-xs text-emerald-700 font-semibold">{profileMsg}</p>}
+                    <button
+                      type="submit"
+                      disabled={savingProfile}
+                      className="px-5 py-2.5 rounded-xl bg-midnight text-white text-xs font-bold"
+                    >
+                      {savingProfile ? 'Saving...' : 'Save Changes'}
+                    </button>
+                  </form>
+                )}
+              </div>
             )}
           </div>
-        )}
+        </div>
       </div>
     </section>
   );
